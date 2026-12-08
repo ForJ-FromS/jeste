@@ -36,11 +36,8 @@
       html, body { height: 100%; }
       html { background: var(--page); }
       body {
-        margin: 0;
-        color: var(--ink);
-        font-family: var(--font);
-        -webkit-font-smoothing: antialiased;
-        overscroll-behavior: none;
+        margin: 0; color: var(--ink); font-family: var(--font);
+        -webkit-font-smoothing: antialiased; overscroll-behavior: none;
         background:
           radial-gradient(circle at 15% 10%, rgba(255, 211, 110, 0.07), transparent 32%),
           radial-gradient(circle at 85% 90%, rgba(142, 227, 200, 0.06), transparent 34%),
@@ -49,84 +46,113 @@
       button, input, select, textarea { font: inherit; color: inherit; }
       button { border: 0; background: none; cursor: pointer; padding: 0; }
 
-      .app {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 100dvh;
-        margin: 0 auto;
-        background: var(--window);
-        overflow: hidden;
+      /* ---- phone frame ---- */
+      .phone {
+        position: relative; display: flex; flex-direction: column;
+        width: 100%; height: 100dvh; margin: 0 auto;
+        background: var(--window); overflow: hidden;
       }
-      @media (min-width: 640px) {
-        body { display: grid; place-items: center; padding: 24px; }
-        .app {
-          width: 420px;
-          height: min(calc(100dvh - 48px), 780px);
-          border: 1px solid #262a35;
-          border-radius: 14px;
-          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      @media (min-width: 700px) {
+        body { display: grid; place-items: center; padding: 20px; }
+        .phone {
+          width: 500px; height: min(calc(100dvh - 40px), 960px);
+          border: 1px solid #262a35; border-radius: 30px;
+          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
         }
       }
+      .screen { position: absolute; inset: 0; display: flex; flex-direction: column; transition: opacity 0.22s, transform 0.22s; }
+      .screen[hidden] { display: none; }
 
-      /* ---- header ---- */
+      /* ---- home screen ---- */
+      .home {
+        background: #141a2e; background-size: cover; background-position: center;
+        color: #fff; padding: calc(28px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
+        cursor: default;
+      }
+      .home::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0) 40%, rgba(0,0,0,0.35)); pointer-events: none; }
+      .home > * { position: relative; }
+      .clock { text-align: center; margin-top: 18px; text-shadow: 0 2px 14px rgba(0,0,0,0.4); }
+      .clock .t { font-size: 76px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+      .clock .d { margin-top: 10px; font-size: 16px; opacity: 0.9; }
+      .notis { display: flex; flex-direction: column; gap: 10px; margin-top: 34px; flex: 1; min-height: 0; overflow-y: auto; }
+      .noti {
+        display: flex; gap: 12px; align-items: flex-start; width: 100%;
+        padding: 12px 14px; border-radius: 20px; text-align: left; color: #fff;
+        background: rgba(20, 22, 30, 0.62); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.08); animation: slide 0.3s ease-out;
+      }
+      .noti:hover { background: rgba(30, 33, 44, 0.75); }
+      @keyframes slide { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+      .noti .avatar { width: 40px; height: 40px; font-size: 14px; }
+      .noti-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+      .noti-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: 0.75; }
+      .noti-name { font-size: 14px; font-weight: 700; }
+      .noti-text { font-size: 14px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .noti-more { font-size: 12px; opacity: 0.7; }
+      .home-hint { text-align: center; font-size: 12px; opacity: 0.6; margin: 10px 0 14px; }
+      .dock {
+        display: flex; justify-content: center; gap: 28px;
+        padding: 14px 18px; border-radius: 30px;
+        background: rgba(20, 22, 30, 0.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      .dock button { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 11px; position: relative; }
+      .dock .ic { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; }
+      .dock .ic svg { width: 30px; height: 30px; }
+      .dock .ic.msg { background: var(--accent); color: var(--accent-ink); }
+      .dock .ic.set { background: rgba(255,255,255,0.14); color: #fff; }
+      .dock .ic.gal { background: linear-gradient(135deg, #8ee3c8, #4f8cff); color: #0e1016; }
+      .badge {
+        position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 6px;
+        border-radius: 999px; background: #ff5a5a; color: #fff; font-size: 11px; font-weight: 700;
+        display: grid; place-items: center; border: 2px solid rgba(20,22,30,0.9);
+      }
+      .badge[hidden] { display: none; }
+
+      /* ---- chat screen ---- */
+      .chat { background: var(--window); }
       .head {
-        display: flex; align-items: center; gap: 12px;
+        display: flex; align-items: center; gap: 10px;
         padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-        background: var(--panel);
-        border-bottom: 1px solid var(--line);
-        z-index: 2;
+        background: var(--panel); border-bottom: 1px solid var(--line); z-index: 2;
       }
       .head-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; }
       .avatar {
-        position: relative; flex: none;
-        display: grid; place-items: center;
-        width: 42px; height: 42px;
-        border-radius: 50%;
-        background: linear-gradient(145deg, #2a3140, #1c2029);
-        border: 1px solid #343a48;
-        color: var(--accent);
-        font-weight: 700; font-size: 15px;
+        position: relative; flex: none; display: grid; place-items: center;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: linear-gradient(145deg, #2a3140, #1c2029); border: 1px solid #343a48;
+        color: var(--accent); font-weight: 700; font-size: 16px;
       }
       .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
       .avatar .dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--panel); }
       .avatar .dot.busy { background: #ffb86b; }
       .head-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-      .head-title strong { font-size: 15px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .head-title small { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .icon-btn {
-        flex: none; display: grid; place-items: center;
-        width: 34px; height: 34px;
-        border-radius: 10px;
-        background: var(--panel-2);
-        color: #a6adbd;
-      }
+      .head-title strong { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .head-title small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--panel-2); color: #a6adbd; }
       .icon-btn:hover { color: var(--ink); background: #262b36; }
-      .icon-btn svg { width: 17px; height: 17px; }
+      .icon-btn svg { width: 18px; height: 18px; }
+      .icon-btn.plain { background: none; }
 
-      /* ---- thread ---- */
       .thread {
-        flex: 1; overflow-y: auto;
-        padding: 18px 16px 12px;
+        flex: 1; overflow-y: auto; padding: 18px 16px 12px;
         display: flex; flex-direction: column; gap: 10px;
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
       }
-      .thread::-webkit-scrollbar { width: 8px; }
-      .thread::-webkit-scrollbar-thumb { background: #2b303c; border-radius: 8px; }
-      .day { align-self: center; margin: 6px 0; color: #6f7786; font-size: 11px; letter-spacing: 0.04em; }
+      .thread::-webkit-scrollbar, .sheet-body::-webkit-scrollbar, .notis::-webkit-scrollbar { width: 8px; }
+      .thread::-webkit-scrollbar-thumb, .sheet-body::-webkit-scrollbar-thumb { background: #2b303c; border-radius: 8px; }
+      .notis::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 8px; }
+      .day { align-self: center; margin: 6px 0; color: #6f7786; font-size: 11.5px; letter-spacing: 0.04em; }
       .notice {
-        align-self: center; max-width: 92%; margin: 4px 0;
-        padding: 8px 14px; border-radius: 12px;
+        align-self: center; max-width: 92%; margin: 4px 0; padding: 8px 14px; border-radius: 12px;
         background: rgba(255, 255, 255, 0.05); color: var(--muted);
-        font-size: 12px; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: break-word;
+        font-size: 12.5px; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: break-word;
       }
       .notice.error { color: var(--danger); }
       .msg { display: flex; gap: 10px; align-items: flex-end; max-width: 84%; }
       .msg.them { align-self: flex-start; }
       .msg.me { align-self: flex-end; flex-direction: row-reverse; }
-      .msg .avatar { width: 28px; height: 28px; font-size: 11px; }
+      .msg .avatar { width: 30px; height: 30px; font-size: 12px; }
       .msg.cont .avatar { visibility: hidden; }
       .msg.cont { margin-top: -4px; }
       .col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -134,102 +160,75 @@
       .row { display: flex; align-items: flex-end; gap: 6px; }
       .me .row { flex-direction: row-reverse; }
       .bubble {
-        padding: 9px 13px;
-        border-radius: 16px;
-        background: var(--incoming);
-        color: var(--ink);
-        font-size: 14px; line-height: 1.55;
-        white-space: pre-wrap; word-break: break-word;
+        padding: 10px 14px; border-radius: 17px; background: var(--incoming); color: var(--ink);
+        font-size: 15px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
       }
       .them .bubble { border-bottom-left-radius: 4px; }
       .me .bubble { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; font-weight: 500; }
-      .time { flex: none; color: var(--dim); font-size: 10px; padding-bottom: 2px; }
-      .typing { display: inline-flex; gap: 5px; align-items: center; padding: 12px 15px; }
+      .time { flex: none; color: var(--dim); font-size: 10.5px; padding-bottom: 2px; }
+      .typing { display: inline-flex; gap: 5px; align-items: center; padding: 13px 16px; }
       .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.3; animation: blink 1.2s infinite; }
       .typing i:nth-child(2) { animation-delay: 0.2s; }
       .typing i:nth-child(3) { animation-delay: 0.4s; }
       @keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 0.95; transform: translateY(-2px); } }
       .msg.pop { animation: pop 0.18s ease-out; }
       @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-      .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; padding: 20px; }
+      .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.7; padding: 20px; }
       .empty .avatar { width: 72px; height: 72px; font-size: 26px; margin: 0 auto 14px; }
       .empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
       .empty button { margin-top: 14px; }
 
-      /* ---- composer ---- */
       .composer {
         display: flex; align-items: flex-end; gap: 8px;
         padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
-        background: var(--panel);
-        border-top: 1px solid var(--line);
+        background: var(--panel); border-top: 1px solid var(--line);
       }
       .composer textarea {
-        flex: 1; min-height: 40px; max-height: 140px;
-        padding: 9px 14px;
-        border: 1px solid var(--line-2); border-radius: 10px;
-        background: var(--field); color: var(--ink);
-        resize: none; outline: none; line-height: 1.45; font-size: 14px;
+        flex: 1; min-height: 42px; max-height: 150px; padding: 10px 14px;
+        border: 1px solid var(--line-2); border-radius: 11px; background: var(--field); color: var(--ink);
+        resize: none; outline: none; line-height: 1.45; font-size: 15px;
       }
       .composer textarea:focus { border-color: #3a4152; }
       .composer textarea::placeholder { color: var(--dim); }
-      .send {
-        flex: none; display: grid; place-items: center;
-        width: 40px; height: 40px; border-radius: 10px;
-        background: var(--accent); color: var(--accent-ink);
-        transition: transform 0.12s, opacity 0.12s;
-      }
+      .send { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); transition: transform 0.12s, opacity 0.12s; }
       .send:disabled { opacity: 0.3; cursor: default; }
       .send:not(:disabled):active { transform: scale(0.94); }
       .send svg { width: 18px; height: 18px; }
 
-      /* ---- menu ---- */
       .menu {
-        position: absolute; left: 14px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 5;
-        display: grid; min-width: 200px; padding: 6px;
-        border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-2);
-        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+        position: absolute; left: 14px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 5;
+        display: grid; min-width: 210px; padding: 6px; border-radius: 12px;
+        background: var(--panel-2); border: 1px solid var(--line-2); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
       }
       .menu[hidden] { display: none; }
-      .menu button { text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+      .menu button { text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
       .menu button:hover { background: rgba(255, 255, 255, 0.06); }
       .menu button.danger { color: var(--danger); }
       .toast {
-        position: absolute; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-        z-index: 20; padding: 9px 14px; border-radius: 999px;
-        background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 500;
-        pointer-events: none; opacity: 0; transition: opacity 0.2s;
+        position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+        padding: 9px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+        font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0; transition: opacity 0.2s;
       }
       .toast.show { opacity: 1; }
 
       /* ---- settings sheet ---- */
       .sheet {
-        position: absolute; inset: 0; z-index: 10;
-        display: flex; flex-direction: column;
+        position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column;
         background: var(--window); color: var(--ink);
-        transform: translateX(100%);
-        transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
-        visibility: hidden;
+        transform: translateX(100%); transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); visibility: hidden;
       }
       .sheet.open { transform: none; visibility: visible; }
-      .sheet-head {
-        display: flex; align-items: center; gap: 10px;
-        padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
-        border-bottom: 1px solid var(--line); background: var(--panel);
-      }
+      .sheet-head { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
       .sheet-head h2 { flex: 1; margin: 0; font-size: 16px; }
       .sheet-body { flex: 1; overflow-y: auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; align-content: start; }
-      .sheet-body::-webkit-scrollbar { width: 8px; }
-      .sheet-body::-webkit-scrollbar-thumb { background: #2b303c; border-radius: 8px; }
       .card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
       .card h3 { margin: 0; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center; }
       .card h3 a { color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: none; letter-spacing: 0; }
       .field { display: grid; gap: 6px; }
       .field label { font-size: 13px; font-weight: 500; }
       .field input[type="text"], .field input[type="password"], .field select, .field textarea {
-        width: 100%; padding: 9px 12px;
-        border: 1px solid var(--line-2); border-radius: 10px;
-        background: var(--field); color: var(--ink); outline: none; font-size: 13.5px;
+        width: 100%; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px;
+        background: var(--field); color: var(--ink); outline: none; font-size: 14px;
       }
       .field textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
       .field textarea.tall { min-height: 180px; }
@@ -238,19 +237,15 @@
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .key-row { display: flex; gap: 8px; }
       .key-row input { flex: 1; }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        min-height: 38px; padding: 0 14px; border-radius: 10px;
-        background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; white-space: nowrap;
-      }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
       .btn.light { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); font-weight: 500; }
-      .btn.danger { background: transparent; color: var(--danger); border: 1px solid rgba(255, 139, 139, 0.35); font-weight: 500; }
       .btn:disabled { opacity: 0.5; cursor: default; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .avatar-row { display: flex; align-items: center; gap: 12px; }
       .avatar-row .avatar { width: 56px; height: 56px; font-size: 20px; }
+      .wall-preview { width: 72px; height: 120px; border-radius: 12px; background: #141a2e; background-size: cover; background-position: center; border: 1px solid var(--line-2); flex: none; }
       .accents { display: flex; gap: 10px; }
-      .accent-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 0 0 2px var(--window) inset; }
+      .accent-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; }
       .accent-swatch.on { border-color: var(--ink); }
       .status { font-size: 12px; color: var(--muted); min-height: 16px; }
       .status.ok { color: #8ee3c8; }
@@ -263,45 +258,57 @@
     </style>
   </head>
   <body>
-    <div class="app" id="app">
-      <header class="head">
-        <button class="head-main" id="openProfile" type="button" aria-label="캐릭터 설정 열기">
-          <div class="avatar" id="headAvatar">제<i class="dot" id="statusDot"></i></div>
-          <div class="head-title">
-            <strong id="headName">제스테</strong>
-            <small id="headStatus">온라인</small>
-          </div>
-        </button>
-        <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
-        </button>
-      </header>
+    <div class="phone" id="phone">
 
-      <main class="thread" id="thread" aria-live="polite"></main>
+      <!-- ===== home / lock screen ===== -->
+      <section class="screen home" id="homeScreen" aria-label="홈 화면">
+        <div class="clock"><div class="t" id="clockTime">00:00</div><div class="d" id="clockDate"></div></div>
+        <div class="notis" id="notis"></div>
+        <div class="home-hint" id="homeHint">알림이나 메신저 아이콘을 누르면 채팅으로 들어가요</div>
+        <nav class="dock">
+          <button type="button" id="dockChat"><span class="ic msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge" id="dockBadge" hidden>0</span></span>메신저</button>
+          <button type="button" id="dockSettings"><span class="ic set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>설정</button>
+        </nav>
+      </section>
 
-      <div class="menu" id="menu" hidden>
-        <button type="button" id="regenBtn">마지막 답장 다시 받기</button>
-        <button type="button" id="exportBtn">대화 내보내기 (txt)</button>
-        <button type="button" id="resetBtn" class="danger">대화 지우기</button>
-      </div>
-
-      <form class="composer" id="composer">
-        <button class="icon-btn" id="menuBtn" type="button" aria-label="메뉴" style="width:40px;height:40px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-        <textarea id="input" rows="1" placeholder="메시지 보내기" autocomplete="off"></textarea>
-        <button class="send" id="sendBtn" type="submit" aria-label="보내기" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
+      <!-- ===== chat screen ===== -->
+      <section class="screen chat" id="chatScreen" aria-label="채팅" hidden>
+        <header class="head">
+          <button class="icon-btn plain" id="backBtn" type="button" aria-label="홈으로">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="head-main" id="openProfile" type="button" aria-label="캐릭터 설정 열기">
+            <div class="avatar" id="headAvatar">제<i class="dot" id="statusDot"></i></div>
+            <div class="head-title"><strong id="headName">제스테</strong><small id="headStatus">온라인</small></div>
+          </button>
+          <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          </button>
+        </header>
+        <main class="thread" id="thread" aria-live="polite"></main>
+        <div class="menu" id="menu" hidden>
+          <button type="button" id="pokeBtn">먼저 말 걸어달라고 하기</button>
+          <button type="button" id="regenBtn">마지막 답장 다시 받기</button>
+          <button type="button" id="exportBtn">대화 내보내기 (txt)</button>
+          <button type="button" id="resetBtn" class="danger">대화 지우기</button>
+        </div>
+        <form class="composer" id="composer">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="메뉴" style="width:42px;height:42px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="메시지 보내기" autocomplete="off"></textarea>
+          <button class="send" id="sendBtn" type="submit" aria-label="보내기" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </section>
 
       <div class="toast" id="toast"></div>
 
+      <!-- ===== settings ===== -->
       <section class="sheet" id="sheet" aria-label="설정">
         <div class="sheet-head">
-          <button class="icon-btn" id="closeSheet" type="button" aria-label="닫기">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
+          <button class="icon-btn" id="closeSheet" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
           <h2>설정</h2>
           <button class="btn" id="saveBtn" type="button">저장</button>
         </div>
@@ -315,98 +322,71 @@
             <h3>연결 <a href="https://platform.claude.com/" target="_blank" rel="noopener">API 키 발급 ↗</a></h3>
             <div class="field">
               <label for="fKey">Claude API 키</label>
-              <div class="key-row">
-                <input id="fKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
-                <button class="btn light" id="keyToggle" type="button">보기</button>
-              </div>
-              <p class="help">키는 이 브라우저에만 저장되고 Anthropic 서버로만 전송돼요. 사용량만큼 과금되니 콘솔에서 지출 한도를 걸어두세요.</p>
+              <div class="key-row"><input id="fKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" /><button class="btn light" id="keyToggle" type="button">보기</button></div>
+              <p class="help">키는 이 브라우저에만 저장되고 Anthropic 서버로만 전송돼요.</p>
             </div>
             <div class="two">
-              <div class="field">
-                <label for="fModel">모델</label>
-                <select id="fModel">
-                  <option value="claude-opus-5-5">Opus 5.5 (기본)</option>
-                  <option value="claude-sonnet-5-5">Sonnet 5.5 (빠르고 저렴)</option>
-                  <option value="claude-haiku-5-5">Haiku 5.5 (가장 저렴)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fEffort">생각 깊이</label>
-                <select id="fEffort">
-                  <option value="low">가볍게 (기본)</option>
-                  <option value="medium">보통</option>
-                  <option value="high">깊게</option>
-                </select>
+              <div class="field"><label for="fModel">모델</label>
+                <select id="fModel"><option value="claude-opus-5-5">Opus 5.5 (기본)</option><option value="claude-sonnet-5-5">Sonnet 5.5 (빠르고 저렴)</option><option value="claude-haiku-5-5">Haiku 5.5 (가장 저렴)</option></select></div>
+              <div class="field"><label for="fEffort">생각 깊이</label>
+                <select id="fEffort"><option value="low">가볍게 (기본)</option><option value="medium">보통</option><option value="high">깊게</option></select></div>
+            </div>
+            <div class="btn-row"><button class="btn light" id="testBtn" type="button">연결 테스트</button><span class="status" id="testStatus"></span></div>
+          </div>
+
+          <div class="card">
+            <h3>폰처럼</h3>
+            <div class="avatar-row">
+              <div class="wall-preview" id="wallPreview"></div>
+              <div class="btn-row">
+                <label class="btn light" for="wallFile">배경화면 올리기</label>
+                <input id="wallFile" type="file" accept="image/*" hidden />
+                <button class="btn light" id="wallClear" type="button">기본으로</button>
               </div>
             </div>
-            <div class="btn-row">
-              <button class="btn light" id="testBtn" type="button">연결 테스트</button>
-              <span class="status" id="testStatus"></span>
+            <div class="field">
+              <label for="fInitiative">먼저 연락하기</label>
+              <select id="fInitiative">
+                <option value="off">안 함</option>
+                <option value="rare">가끔 (조용한 지 15~40분)</option>
+                <option value="often">자주 (조용한 지 3~10분)</option>
+              </select>
+              <p class="help">창을 열어둔 채 내가 조용하면 캐릭터가 먼저 톡을 보내요. 오랜만에 접속해도 먼저 인사해요. 한 번 보내면 내가 답할 때까지 기다려요.</p>
             </div>
+            <label class="toggle"><input id="fSound" type="checkbox" /> 알림음</label>
+            <label class="toggle"><input id="fNotify" type="checkbox" /> 브라우저 알림 (다른 탭에 있을 때도 알려줌)</label>
           </div>
 
           <div class="card">
             <h3>캐릭터</h3>
             <div class="avatar-row">
               <div class="avatar" id="formAvatar">제</div>
-              <div class="btn-row">
-                <label class="btn light" for="avatarFile">프로필 사진</label>
-                <input id="avatarFile" type="file" accept="image/*" hidden />
-                <button class="btn light" id="avatarClear" type="button">삭제</button>
-              </div>
+              <div class="btn-row"><label class="btn light" for="avatarFile">프로필 사진</label><input id="avatarFile" type="file" accept="image/*" hidden /><button class="btn light" id="avatarClear" type="button">삭제</button></div>
             </div>
             <div class="two">
-              <div class="field">
-                <label for="fName">캐릭터 이름</label>
-                <input id="fName" type="text" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="fUser">내 이름</label>
-                <input id="fUser" type="text" autocomplete="off" />
-              </div>
+              <div class="field"><label for="fName">캐릭터 이름</label><input id="fName" type="text" autocomplete="off" /></div>
+              <div class="field"><label for="fUser">내 이름</label><input id="fUser" type="text" autocomplete="off" /></div>
             </div>
             <div class="two">
-              <div class="field">
-                <label for="fStatus">상태 표시</label>
-                <input id="fStatus" type="text" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="fGreeting">첫 인사</label>
-                <input id="fGreeting" type="text" autocomplete="off" />
-              </div>
+              <div class="field"><label for="fStatus">상태 표시</label><input id="fStatus" type="text" autocomplete="off" /></div>
+              <div class="field"><label for="fGreeting">첫 인사</label><input id="fGreeting" type="text" autocomplete="off" /></div>
             </div>
-            <div class="field">
-              <label for="fPersona">캐릭터 설정</label>
-              <textarea id="fPersona" class="tall"></textarea>
-            </div>
-            <div class="field">
-              <label for="fRelation">우리 관계 · 현재 상황</label>
-              <textarea id="fRelation"></textarea>
-              <p class="help">둘의 관계, 서로 부르는 호칭, 지금 어디서 뭘 하고 있는지. 대화가 이어지는 "현재"를 적어요.</p>
-            </div>
-            <div class="field">
-              <label for="fMemory">지금까지의 이야기 (기억)</label>
-              <textarea id="fMemory" class="tall"></textarea>
-              <p class="help">캐릭터가 기억하고 있어야 할 과거. 새 사건이 생기면 여기에 한 줄씩 덧붙여 주세요.</p>
-            </div>
-            <div class="field">
-              <label for="fExamples">말투 예시</label>
-              <textarea id="fExamples"></textarea>
-            </div>
+            <div class="field"><label for="fPersona">캐릭터 설정</label><textarea id="fPersona" class="tall"></textarea></div>
+            <div class="field"><label for="fRelation">우리 관계 · 현재 상황</label><textarea id="fRelation"></textarea>
+              <p class="help">둘의 관계, 서로 부르는 호칭, 지금 어디서 뭘 하고 있는지. 대화가 이어지는 "현재"를 적어요.</p></div>
+            <div class="field"><label for="fMemory">지금까지의 이야기 (기억)</label><textarea id="fMemory" class="tall"></textarea>
+              <p class="help">캐릭터가 기억하고 있어야 할 과거. 새 사건이 생기면 여기에 한 줄씩 덧붙여 주세요.</p></div>
+            <div class="field"><label for="fExamples">말투 예시</label><textarea id="fExamples"></textarea></div>
             <label class="toggle"><input id="fActions" type="checkbox" /> 행동 묘사 허용 (*소매를 툭 건드린다* 같은 지문)</label>
           </div>
 
-          <div class="card">
-            <h3>포인트 색</h3>
-            <div class="accents" id="accents"></div>
-          </div>
+          <div class="card"><h3>포인트 색</h3><div class="accents" id="accents"></div></div>
 
           <div class="card">
             <h3>백업</h3>
             <div class="btn-row">
               <button class="btn light" id="exportSettings" type="button">설정 내보내기</button>
-              <label class="btn light" for="importSettings">설정 가져오기</label>
-              <input id="importSettings" type="file" accept="application/json" hidden />
+              <label class="btn light" for="importSettings">설정 가져오기</label><input id="importSettings" type="file" accept="application/json" hidden />
               <button class="btn light" id="restoreDefaults" type="button">기본 캐릭터로 되돌리기</button>
             </div>
             <p class="help">캐릭터 설정과 기억을 파일로 저장해서 다른 기기로 옮길 수 있어요. API 키와 대화 내용은 포함되지 않아요.</p>
@@ -418,7 +398,6 @@
     <script>
       (() => {
         "use strict";
-
         const API_URL = "https://api.anthropic.com/v1/messages";
         const API_VERSION = "2026-10-21";
         const FALLBACK_BETA = "server-side-fallback-2026-07-01";
@@ -428,19 +407,13 @@
         const KEY_SETTINGS = "jeste.v2.settings";
         const KEY_CHAT = "jeste.v2.chat";
         const KEY_API = "jeste.v2.apikey";
-
-        const ACCENTS = [
-          ["gold", "#ffd36e", "#14110a"],
-          ["mint", "#8ee3c8", "#0e1016"],
-          ["blue", "#9fb3ff", "#0e1016"],
-          ["pink", "#ff9ab0", "#1a0e12"],
-        ];
+        const KEY_WALL = "jeste.v2.wallpaper";
+        const ACCENTS = [["gold", "#ffd36e", "#14110a"], ["mint", "#8ee3c8", "#0e1016"], ["blue", "#9fb3ff", "#0e1016"], ["pink", "#ff9ab0", "#1a0e12"]];
+        const INITIATIVE = { rare: [15, 40], often: [3, 10] }; // minutes
+        const LONG_ABSENCE_H = 3;
 
         const DEFAULT_SETTINGS = {
-          name: "제스테",
-          user: "윤설아",
-          status: "서울본부 · 온라인",
-          greeting: "…왔어?",
+          name: "제스테", user: "윤설아", status: "서울본부 · 온라인", greeting: "…왔어?",
           persona: `코드네임: 제스테 / S급 센티넬
 이름: 한재준
 나이: 29세
@@ -502,82 +475,61 @@
 "재미없는 거? 네가 나 말고 다른 걸 보는 모든 순간."
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
-          actions: false,
-          avatar: "",
-          accent: "gold",
-          model: "claude-opus-5-5",
-          effort: "low",
+          actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
+          initiative: "rare", sound: true, notify: false,
         };
 
         const $ = (id) => document.getElementById(id);
         const el = {
-          app: $("app"), thread: $("thread"), input: $("input"), send: $("sendBtn"), composer: $("composer"),
+          phone: $("phone"), home: $("homeScreen"), chatScreen: $("chatScreen"), notis: $("notis"), dockBadge: $("dockBadge"), homeHint: $("homeHint"),
+          clockTime: $("clockTime"), clockDate: $("clockDate"),
+          thread: $("thread"), input: $("input"), send: $("sendBtn"), composer: $("composer"),
           headAvatar: $("headAvatar"), headName: $("headName"), headStatus: $("headStatus"), statusDot: $("statusDot"),
           sheet: $("sheet"), menu: $("menu"), toast: $("toast"), firstRun: $("firstRun"),
-          fName: $("fName"), fUser: $("fUser"), fPersona: $("fPersona"), fRelation: $("fRelation"), fMemory: $("fMemory"),
-          fExamples: $("fExamples"), fGreeting: $("fGreeting"), fStatus: $("fStatus"), fActions: $("fActions"),
-          fKey: $("fKey"), fModel: $("fModel"), fEffort: $("fEffort"), formAvatar: $("formAvatar"), accents: $("accents"), testStatus: $("testStatus"),
+          fName: $("fName"), fUser: $("fUser"), fPersona: $("fPersona"), fRelation: $("fRelation"), fMemory: $("fMemory"), fExamples: $("fExamples"),
+          fGreeting: $("fGreeting"), fStatus: $("fStatus"), fActions: $("fActions"), fKey: $("fKey"), fModel: $("fModel"), fEffort: $("fEffort"),
+          fInitiative: $("fInitiative"), fSound: $("fSound"), fNotify: $("fNotify"), wallPreview: $("wallPreview"),
+          formAvatar: $("formAvatar"), accents: $("accents"), testStatus: $("testStatus"),
         };
 
         // ---------- state ----------
         let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEY_SETTINGS, {}) };
-        let chat = loadJSON(KEY_CHAT, { messages: [], stripThinking: false });
+        let chat = loadJSON(KEY_CHAT, { messages: [], stripThinking: false, unread: 0, awaitingUser: false });
         if (!Array.isArray(chat.messages)) chat.messages = [];
+        chat.unread = chat.unread || 0;
         let apiKey = localStorage.getItem(KEY_API) || "";
-        let pendingAvatar = settings.avatar;
-        let pendingAccent = settings.accent;
-        let busy = false;
-        let abortCtrl = null;
+        let wallpaper = localStorage.getItem(KEY_WALL) || "";
+        let pendingAvatar = settings.avatar, pendingAccent = settings.accent, pendingWall = wallpaper;
+        let busy = false, abortCtrl = null, view = "home", idleTimer = null;
 
-        function loadJSON(key, fallback) {
-          try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
-        }
+        function loadJSON(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } }
         function saveSettings() { localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
-        function saveChat() {
-          try { localStorage.setItem(KEY_CHAT, JSON.stringify(chat)); }
-          catch { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); }
-        }
+        function saveChat() { try { localStorage.setItem(KEY_CHAT, JSON.stringify(chat)); } catch { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); } }
 
         // ---------- helpers ----------
         const pad = (n) => String(n).padStart(2, "0");
-        function fmtTime(ts) { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-        function fmtDay(ts) {
-          const d = new Date(ts); const days = ["일", "월", "화", "수", "목", "금", "토"];
-          return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
-        }
-        function sameDay(a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); }
-        function initials(name) { return (name || "?").trim().slice(0, 1) || "?"; }
-        function textOf(msg) {
-          if (typeof msg.content === "string") return msg.content;
-          return (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-        }
-        function splitBubbles(text) {
-          const parts = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-          return parts.length ? parts : [text.trim()];
-        }
+        const fmtTime = (ts) => { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+        const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+        const fmtDay = (ts) => { const d = new Date(ts); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`; };
+        const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+        const initials = (name) => (name || "?").trim().slice(0, 1) || "?";
+        const textOf = (m) => typeof m.content === "string" ? m.content : (m.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+        const splitBubbles = (text) => { const p = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean); return p.length ? p : [text.trim()]; };
+        const visible = (m) => !m.hidden;
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         let toastTimer;
-        function toast(msg) {
-          el.toast.textContent = msg; el.toast.classList.add("show");
-          clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200);
-        }
+        function toast(msg) { el.toast.textContent = msg; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200); }
         function fillAvatar(node, src, name) {
-          const dot = node.querySelector(".dot");
-          node.innerHTML = "";
-          if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; node.appendChild(img); }
-          else node.textContent = initials(name);
+          const dot = node.querySelector(".dot"); node.innerHTML = "";
+          if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; node.appendChild(img); } else node.textContent = initials(name);
           if (dot) node.appendChild(dot);
         }
-        function applyAccent(id) {
-          const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0];
-          el.app.style.setProperty("--accent", a[1]);
-          el.app.style.setProperty("--accent-ink", a[2]);
-        }
+        function applyAccent(id) { const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0]; el.phone.style.setProperty("--accent", a[1]); el.phone.style.setProperty("--accent-ink", a[2]); }
+        function applyWallpaper(src) { el.home.style.backgroundImage = src ? `url(${src})` : "linear-gradient(160deg, #1b2240 0%, #0f1424 45%, #2a1f3d 100%)"; }
 
         // ---------- system prompt ----------
         function buildSystem() {
-          const name = settings.name.trim() || "캐릭터";
-          const user = settings.user.trim() || "상대";
-          const L = [];
+          const name = settings.name.trim() || "캐릭터"; const user = settings.user.trim() || "상대"; const L = [];
           L.push(`당신은 지금부터 "${name}"입니다. 아래 설정을 바탕으로 ${name}이(가) 되어, 메신저 앱으로 "${user}"와 1:1 채팅을 합니다.`);
           L.push("", "[캐릭터 설정]", settings.persona.trim() || `${name}. 상대와 친한 사이.`);
           if (settings.relation.trim()) L.push("", "[관계 · 현재 상황]", settings.relation.trim());
@@ -586,105 +538,134 @@
           if (settings.greeting.trim()) L.push("", `[참고] 이 채팅은 ${name}이(가) 먼저 보낸 "${settings.greeting.trim()}"으로 시작했습니다.`);
           L.push("", "[채팅 규칙]");
           L.push(`- 항상 ${name}으로서 1인칭으로 말합니다. AI, 언어 모델, 설정, 프롬프트 같은 것은 절대 언급하지 않고 캐릭터를 끝까지 유지합니다.`);
-          L.push("- 이것은 메신저 채팅이지 소설이 아닙니다. 실제 사람이 톡을 치듯 짧게(보통 한두 문장, 길어도 세 문장) 씁니다. 설명조나 글쓰기 투, 긴 독백은 피합니다.");
-          L.push("- 메시지를 여러 말풍선으로 나눠 보내고 싶으면 빈 줄로 구분합니다. 한 번에 최대 3개까지입니다.");
+          L.push("- 이것은 메신저 채팅이지 소설이 아닙니다. 실제 사람이 톡을 치듯 짧게 씁니다. 보통 한두 문장이면 충분하고, 설명조나 긴 독백은 피합니다.");
+          L.push("- 답장은 보통 말풍선 하나입니다. 말이 자연스럽게 끊길 때만 빈 줄로 나눠 두 개, 아주 가끔 세 개까지 보냅니다. 매번 여러 개로 나누지 않습니다. 짧은 반응(\"응\", \"왔어?\")은 그냥 하나로 보냅니다.");
           if (settings.actions) L.push("- 필요하면 *소매를 툭 건드린다* 처럼 별표로 아주 짧은 행동 묘사를 넣을 수 있습니다. 대화가 중심이고 묘사는 양념 정도로만 씁니다.");
           else L.push("- 소설처럼 서술하거나 괄호·별표로 행동과 표정을 묘사하지 않습니다. 오직 채팅 메시지만 보냅니다. 행동은 말로 드러냅니다(예: \"지금 네 소매에 먼지 묻었어\").");
           L.push("- 상대 메시지의 분위기, 길이, 말투에 맞춰 반응합니다. 매번 질문으로 끝내지 않아도 됩니다. 말줄임표(…)나 ㅋㅋ 같은 표현은 캐릭터 성격에 맞을 때만 씁니다.");
           L.push("- 기억에 있는 과거를 자연스럽게 떠올리되, 억지로 끌어오지 않습니다. 모르는 건 캐릭터답게 되묻습니다.");
+          L.push("- 괄호 안의 (시스템 안내: …)는 상황 설명입니다. 그 내용을 따르되 안내문 자체를 언급하거나 인용하지 않습니다.");
           L.push("- 상대가 쓰는 언어로 대답합니다. 기본은 한국어입니다. 마크다운 서식은 쓰지 않습니다.");
           return L.join("\n");
         }
 
-        // ---------- rendering ----------
-        function render() {
-          applyAccent(settings.accent);
-          el.headName.textContent = settings.name || "캐릭터";
-          el.headStatus.textContent = settings.status || "온라인";
-          fillAvatar(el.headAvatar, settings.avatar, settings.name);
-          document.title = `${settings.name || "Jeste"} Messenger`;
-          renderThread();
+        // ---------- screens ----------
+        function show(which) {
+          view = which;
+          el.home.hidden = which !== "home"; el.chatScreen.hidden = which !== "chat";
+          if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); setTimeout(() => el.input.focus(), 50); }
+          scheduleIdle();
+        }
+        function tickClock() {
+          const d = new Date();
+          el.clockTime.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+          el.clockDate.textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
+        }
+        function renderNotis() {
+          el.notis.innerHTML = "";
+          const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread);
+          el.dockBadge.hidden = !unread.length; el.dockBadge.textContent = unread.length;
+          el.homeHint.textContent = unread.length ? "" : (apiKey ? "알림이나 메신저 아이콘을 누르면 채팅으로 들어가요" : "설정에서 API 키를 넣으면 시작할 수 있어요");
+          // newest first, one card per message (each may hold several bubbles)
+          unread.slice().reverse().forEach((m) => {
+            const card = document.createElement("button"); card.type = "button"; card.className = "noti";
+            const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); card.appendChild(av);
+            const body = document.createElement("div"); body.className = "noti-body";
+            const top = document.createElement("div"); top.className = "noti-top";
+            const nm = document.createElement("span"); nm.className = "noti-name"; nm.textContent = settings.name; const tm = document.createElement("span"); tm.textContent = fmtTime(m.ts);
+            top.appendChild(nm); top.appendChild(tm); body.appendChild(top);
+            const parts = splitBubbles(textOf(m));
+            const tx = document.createElement("div"); tx.className = "noti-text"; tx.textContent = parts.join("\n"); body.appendChild(tx);
+            card.appendChild(body); card.onclick = () => show("chat"); el.notis.appendChild(card);
+          });
+        }
+        function notifyArrival(m) {
+          if (view !== "chat") { m.unread = true; chat.unread = (chat.unread || 0) + 1; saveChat(); renderNotis(); }
+          if (settings.sound && (view !== "chat" || document.hidden)) chime();
+          if (settings.notify && document.hidden && "Notification" in window && Notification.permission === "granted") {
+            try { const n = new Notification(settings.name, { body: splitBubbles(textOf(m))[0], icon: settings.avatar || "icon-192.png", tag: "jeste" }); n.onclick = () => { window.focus(); show("chat"); n.close(); }; } catch {}
+          }
+        }
+        let audioCtx;
+        function chime() {
+          try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            const t = audioCtx.currentTime;
+            [[880, 0], [1174.7, 0.12]].forEach(([f, dt]) => {
+              const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+              o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.18, t + dt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.35);
+              o.connect(g); g.connect(audioCtx.destination); o.start(t + dt); o.stop(t + dt + 0.4);
+            });
+          } catch {}
         }
 
+        // ---------- chat rendering ----------
+        function render() {
+          applyAccent(settings.accent); applyWallpaper(wallpaper);
+          el.headName.textContent = settings.name || "캐릭터"; el.headStatus.textContent = settings.status || "온라인";
+          fillAvatar(el.headAvatar, settings.avatar, settings.name); document.title = `${settings.name || "Jeste"} Messenger`;
+          renderThread(); renderNotis();
+        }
         function renderThread() {
           el.thread.innerHTML = "";
-          const msgs = chat.messages;
+          const msgs = chat.messages.filter(visible);
           if (!msgs.length) {
             const box = document.createElement("div"); box.className = "empty";
             const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); box.appendChild(av);
             const strong = document.createElement("strong"); strong.textContent = settings.name || "캐릭터"; box.appendChild(strong);
             const p = document.createElement("div");
-            if (!apiKey) {
-              p.textContent = "설정에서 API 키를 넣으면 바로 대화할 수 있어요.";
-              const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "설정 열기"; b.onclick = () => openSheet(true);
-              box.appendChild(p); box.appendChild(b);
-            } else { p.textContent = "아직 대화가 없어요. 첫 메시지를 보내 보세요."; box.appendChild(p); }
-            el.thread.appendChild(box);
-            return;
+            if (!apiKey) { p.textContent = "설정에서 API 키를 넣으면 바로 대화할 수 있어요."; const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "설정 열기"; b.onclick = () => openSheet(true); box.appendChild(p); box.appendChild(b); }
+            else { p.textContent = "아직 대화가 없어요. 첫 메시지를 보내 보세요."; box.appendChild(p); }
+            el.thread.appendChild(box); return;
           }
           let prev = null;
           msgs.forEach((m) => {
             if (!prev || !sameDay(prev.ts, m.ts)) { const d = document.createElement("div"); d.className = "day"; d.textContent = fmtDay(m.ts); el.thread.appendChild(d); }
-            if (m.role === "notice") {
-              const n = document.createElement("div"); n.className = "notice" + (m.error ? " error" : ""); n.textContent = m.text; el.thread.appendChild(n); prev = m; return;
-            }
-            const text = textOf(m);
-            const bubbles = m.role === "assistant" ? splitBubbles(text) : [text];
+            if (m.role === "notice") { const n = document.createElement("div"); n.className = "notice" + (m.error ? " error" : ""); n.textContent = m.text; el.thread.appendChild(n); prev = m; return; }
+            const bubbles = m.role === "assistant" ? splitBubbles(textOf(m)) : [textOf(m)];
             const cont = prev && prev.role === m.role && m.ts - prev.ts < 60000;
             bubbles.forEach((b, j) => appendBubble(m.role, b, m.ts, cont || j > 0, j === bubbles.length - 1));
             prev = m;
           });
           scrollBottom(false);
         }
-
         function appendBubble(role, text, ts, cont, showTime, extraClass) {
           const wrap = document.createElement("div");
           wrap.className = `msg ${role === "user" ? "me" : "them"}${cont ? " cont" : ""}${extraClass ? " " + extraClass : ""}`;
           if (role !== "user") { const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); wrap.appendChild(av); }
-          const col = document.createElement("div"); col.className = "col";
-          const row = document.createElement("div"); row.className = "row";
-          const bubble = document.createElement("div"); bubble.className = "bubble"; bubble.textContent = text;
-          row.appendChild(bubble);
+          const col = document.createElement("div"); col.className = "col"; const row = document.createElement("div"); row.className = "row";
+          const bubble = document.createElement("div"); bubble.className = "bubble"; bubble.textContent = text; row.appendChild(bubble);
           if (showTime) { const t = document.createElement("span"); t.className = "time"; t.textContent = fmtTime(ts); row.appendChild(t); }
           col.appendChild(row); wrap.appendChild(col); el.thread.appendChild(wrap);
           return { wrap, bubble, row };
         }
+        function typingBubble(cont) { const t = appendBubble("assistant", "", Date.now(), cont, false, "live pop"); t.bubble.className = "bubble typing"; t.bubble.innerHTML = "<i></i><i></i><i></i>"; return t; }
         function scrollBottom(smooth = true) { el.thread.style.scrollBehavior = smooth ? "smooth" : "auto"; el.thread.scrollTop = el.thread.scrollHeight; }
         function pushNotice(text, error) { chat.messages.push({ role: "notice", text, error: !!error, ts: Date.now() }); saveChat(); }
 
         // ---------- API ----------
         function buildMessages() {
           const real = chat.messages.filter((m) => m.role === "user" || m.role === "assistant");
-          let window_ = real.slice(-HISTORY_WINDOW);
-          const windowed = window_.length < real.length;
-          while (window_.length && window_[0].role !== "user") window_.shift();
+          let w = real.slice(-HISTORY_WINDOW); const windowed = w.length < real.length;
+          while (w.length && w[0].role !== "user") w.shift();
           const strip = windowed || chat.stripThinking;
-          return window_.map((m) => {
+          return w.map((m) => {
             let content = m.content;
-            if (Array.isArray(content) && strip) {
-              content = content.filter((b) => b.type !== "thinking" && b.type !== "redacted_thinking");
-              if (!content.length) content = [{ type: "text", text: textOf(m) || "…" }];
-            }
+            if (Array.isArray(content) && strip) { content = content.filter((b) => b.type !== "thinking" && b.type !== "redacted_thinking"); if (!content.length) content = [{ type: "text", text: textOf(m) || "…" }]; }
             if (Array.isArray(content) && !content.length) content = textOf(m) || "…";
             return { role: m.role, content };
           });
         }
-        function buildBody(messages, stream) {
-          const body = { model: settings.model, max_tokens: MAX_TOKENS, system: buildSystem(), messages, output_config: { effort: settings.effort || "low" } };
-          if (stream) body.stream = true;
+        function buildBody(messages) {
+          const body = { model: settings.model, max_tokens: MAX_TOKENS, system: buildSystem(), messages, stream: true, output_config: { effort: settings.effort || "low" } };
           if (FALLBACK_MODELS.has(settings.model)) body.fallbacks = "default";
           return body;
         }
-        function headers() {
-          const h = { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" };
-          if (FALLBACK_MODELS.has(settings.model)) h["anthropic-beta"] = FALLBACK_BETA;
-          return h;
+        function headers(key) {
+          const h = { "content-type": "application/json", "x-api-key": key || apiKey, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" };
+          if (FALLBACK_MODELS.has(settings.model)) h["anthropic-beta"] = FALLBACK_BETA; return h;
         }
-        async function readError(res) {
-          let msg = `HTTP ${res.status}`;
-          try { const j = await res.json(); msg = (j.error && j.error.message) || msg; } catch {}
-          const err = new Error(msg); err.status = res.status; return err;
-        }
+        async function readError(res) { let msg = `HTTP ${res.status}`; try { const j = await res.json(); msg = (j.error && j.error.message) || msg; } catch {} const e = new Error(msg); e.status = res.status; return e; }
         function friendly(err) {
           const m = String(err.message || err);
           if (err.name === "AbortError") return "답장을 중단했어요.";
@@ -696,41 +677,26 @@
           if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "네트워크에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.";
           return `오류: ${m}`;
         }
-
         async function streamTurn(messages, onText, signal) {
-          const res = await fetch(API_URL, { method: "POST", headers: headers(), body: JSON.stringify(buildBody(messages, true)), signal });
+          const res = await fetch(API_URL, { method: "POST", headers: headers(), body: JSON.stringify(buildBody(messages)), signal });
           if (!res.ok) throw await readError(res);
-          const reader = res.body.getReader(); const decoder = new TextDecoder();
-          const blocks = []; let stopReason = null; let buf = ""; let text = "";
+          const reader = res.body.getReader(); const decoder = new TextDecoder(); const blocks = []; let stopReason = null, buf = "", text = "";
           const handle = (evt) => {
-            if (!evt.data) return;
-            let data; try { data = JSON.parse(evt.data); } catch { return; }
+            if (!evt.data) return; let data; try { data = JSON.parse(evt.data); } catch { return; }
             switch (data.type) {
-              case "content_block_start": {
-                const b = { ...data.content_block };
-                if (b.type === "text") b.text = b.text || "";
-                if (b.type === "thinking") { b.thinking = b.thinking || ""; b.signature = b.signature || ""; }
-                blocks[data.index] = b; break;
-              }
-              case "content_block_delta": {
-                const b = blocks[data.index]; if (!b) break; const d = data.delta;
-                if (d.type === "text_delta") { b.text += d.text; text += d.text; onText(text); }
-                else if (d.type === "thinking_delta") b.thinking += d.thinking;
-                else if (d.type === "signature_delta") b.signature = d.signature;
-                break;
-              }
+              case "content_block_start": { const b = { ...data.content_block }; if (b.type === "text") b.text = b.text || ""; if (b.type === "thinking") { b.thinking = b.thinking || ""; b.signature = b.signature || ""; } blocks[data.index] = b; break; }
+              case "content_block_delta": { const b = blocks[data.index]; if (!b) break; const d = data.delta;
+                if (d.type === "text_delta") { b.text += d.text; text += d.text; onText(text); } else if (d.type === "thinking_delta") b.thinking += d.thinking; else if (d.type === "signature_delta") b.signature = d.signature; break; }
               case "message_delta": stopReason = (data.delta && data.delta.stop_reason) || stopReason; break;
               case "error": { const e = new Error((data.error && data.error.message) || "stream error"); e.status = 500; throw e; }
             }
           };
           while (true) {
             const { value, done } = await reader.read(); if (done) break;
-            buf += decoder.decode(value, { stream: true });
-            let idx;
+            buf += decoder.decode(value, { stream: true }); let idx;
             while ((idx = buf.indexOf("\n\n")) !== -1) {
-              const raw = buf.slice(0, idx); buf = buf.slice(idx + 2);
-              const evt = { event: "", data: "" };
-              raw.split("\n").forEach((line) => { if (line.startsWith("event:")) evt.event = line.slice(6).trim(); else if (line.startsWith("data:")) evt.data += line.slice(5).trim(); });
+              const raw = buf.slice(0, idx); buf = buf.slice(idx + 2); const evt = { data: "" };
+              raw.split("\n").forEach((line) => { if (line.startsWith("data:")) evt.data += line.slice(5).trim(); });
               handle(evt);
             }
           }
@@ -738,155 +704,148 @@
         }
         const isSignatureError = (err) => err.status === 400 && /thinking|signature/i.test(String(err.message));
 
+        // Live renderer: splits the streaming text into bubbles as blank lines arrive, so nothing jumps at the end.
+        function liveRenderer() {
+          const nodes = []; let typing = typingBubble(false);
+          return {
+            update(text) {
+              const parts = splitBubbles(text);
+              for (let i = 0; i < parts.length; i++) {
+                if (!nodes[i]) { if (typing) { typing.wrap.remove(); typing = null; } nodes[i] = appendBubble("assistant", parts[i], Date.now(), i > 0, false, "pop"); }
+                else if (nodes[i].bubble.textContent !== parts[i]) nodes[i].bubble.textContent = parts[i];
+              }
+              scrollBottom();
+            },
+            clear() { if (typing) typing.wrap.remove(); nodes.forEach((n) => n.wrap.remove()); },
+          };
+        }
+
         async function respond() {
-          if (busy) return;
-          if (!apiKey) { openSheet(true); return; }
+          if (busy) return; if (!apiKey) { openSheet(true); return; }
           busy = true; setBusy(true); abortCtrl = new AbortController();
-          const live = appendBubble("assistant", "", Date.now(), false, false, "live pop");
-          live.bubble.className = "bubble typing"; live.bubble.innerHTML = "<i></i><i></i><i></i>";
-          scrollBottom();
-          const onText = (t) => { if (live.bubble.classList.contains("typing")) live.bubble.className = "bubble"; live.bubble.textContent = t; scrollBottom(); };
+          const live = liveRenderer(); scrollBottom();
           try {
             let result;
-            try { result = await streamTurn(buildMessages(), onText, abortCtrl.signal); }
+            try { result = await streamTurn(buildMessages(), live.update, abortCtrl.signal); }
             catch (err) {
-              if (isSignatureError(err) && !chat.stripThinking) { chat.stripThinking = true; saveChat(); result = await streamTurn(buildMessages(), onText, abortCtrl.signal); }
+              if (isSignatureError(err) && !chat.stripThinking) { chat.stripThinking = true; saveChat(); live.clear(); result = await streamTurn(buildMessages(), live.update, abortCtrl.signal); }
               else throw err;
             }
-            live.wrap.remove();
+            live.clear();
             const ts = Date.now();
             if (result.stopReason === "refusal" && !result.text.trim()) { pushNotice("이 답장은 안전 정책 때문에 보낼 수 없었어요. 다른 말로 다시 보내 보세요.", true); renderThread(); }
             else {
               const content = result.content.length ? result.content : [{ type: "text", text: result.text }];
-              chat.messages.push({ role: "assistant", content, ts }); saveChat();
-              await playBubbles(result.text, ts);
+              const m = { role: "assistant", content, ts }; chat.messages.push(m); saveChat();
+              renderThread(); notifyArrival(m);
             }
           } catch (err) {
-            live.wrap.remove();
-            if (err.name !== "AbortError") pushNotice(friendly(err), true);
-            renderThread();
-          } finally { busy = false; abortCtrl = null; setBusy(false); }
+            live.clear(); if (err.name !== "AbortError") pushNotice(friendly(err), true); renderThread();
+          } finally { busy = false; abortCtrl = null; setBusy(false); scheduleIdle(); }
         }
-        async function playBubbles(text, ts) {
-          const parts = splitBubbles(text);
-          for (let i = 0; i < parts.length; i++) {
-            if (i > 0) {
-              const t = appendBubble("assistant", "", ts, true, false, "live");
-              t.bubble.className = "bubble typing"; t.bubble.innerHTML = "<i></i><i></i><i></i>"; scrollBottom();
-              await sleep(Math.min(1400, 350 + parts[i].length * 25)); t.wrap.remove();
-            }
-            appendBubble("assistant", parts[i], ts, i > 0, i === parts.length - 1, "pop"); scrollBottom();
-          }
-          renderThread();
-        }
-        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-        function setBusy(on) {
-          el.send.disabled = on || !el.input.value.trim();
-          el.statusDot.classList.toggle("busy", on);
-          el.headStatus.textContent = on ? "입력 중…" : settings.status || "온라인";
-        }
+        function setBusy(on) { el.send.disabled = on || !el.input.value.trim(); el.statusDot.classList.toggle("busy", on); el.headStatus.textContent = on ? "입력 중…" : settings.status || "온라인"; }
         async function sendMessage() {
           const text = el.input.value.trim(); if (!text || busy) return;
           el.input.value = ""; autosize();
-          chat.messages.push({ role: "user", content: text, ts: Date.now() }); saveChat(); renderThread();
+          chat.messages.push({ role: "user", content: text, ts: Date.now() }); chat.awaitingUser = false; saveChat(); renderThread();
+          await respond();
+        }
+
+        // ---------- initiative (character texts first) ----------
+        function lastRealMsg() { for (let i = chat.messages.length - 1; i >= 0; i--) { const m = chat.messages[i]; if (m.role === "user" || m.role === "assistant") return m; } return null; }
+        function scheduleIdle() {
+          clearTimeout(idleTimer);
+          if (settings.initiative === "off" || !apiKey || chat.awaitingUser || busy) return;
+          const [lo, hi] = INITIATIVE[settings.initiative] || INITIATIVE.rare;
+          const wait = (lo + Math.random() * (hi - lo)) * 60000;
+          const last = lastRealMsg(); const since = last ? Date.now() - last.ts : 0;
+          idleTimer = setTimeout(() => initiate("idle"), Math.max(15000, wait - since));
+        }
+        async function initiate(kind) {
+          if (busy || !apiKey || chat.awaitingUser) return;
+          const last = lastRealMsg(); const mins = last ? Math.round((Date.now() - last.ts) / 60000) : 0;
+          const gap = mins >= 60 * 24 ? `${Math.round(mins / 1440)}일` : mins >= 60 ? `${Math.round(mins / 60)}시간` : `${Math.max(mins, 1)}분`;
+          const now = new Date(); const clock = `${now.getHours()}시 ${now.getMinutes()}분`;
+          const user = settings.user || "상대";
+          let note;
+          if (kind === "poke") note = `(시스템 안내: ${user}가 아무 말도 하지 않은 채 창만 열어두고 있다. 지금 ${clock}. 네가 먼저 말을 건다. 한두 마디만.)`;
+          else if (mins >= LONG_ABSENCE_H * 60) note = `(시스템 안내: 마지막 대화 후 ${gap}이 지났다. 지금 ${clock}. ${user}가 오랜만에 메신저를 켰다. 네가 먼저 톡을 보낸다. 그동안 뭐 했는지, 지금 뭐 하는지 같은 자연스러운 한두 마디. 캐릭터답게.)`;
+          else note = `(시스템 안내: ${user}가 ${gap} 동안 답이 없다. 지금 ${clock}. 네가 먼저 짧게 톡을 보낸다. 재촉일 수도, 딴 얘기일 수도, 그냥 생각난 말일 수도 있다. 한두 마디만.)`;
+          chat.messages.push({ role: "user", content: note, ts: Date.now(), hidden: true }); chat.awaitingUser = true; saveChat();
           await respond();
         }
 
         // ---------- settings ----------
         function fillForm() {
-          el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation;
-          el.fMemory.value = settings.memory; el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status;
-          el.fActions.checked = !!settings.actions; el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort;
-          pendingAvatar = settings.avatar; pendingAccent = settings.accent;
-          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents();
+          el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation; el.fMemory.value = settings.memory;
+          el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status; el.fActions.checked = !!settings.actions;
+          el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify;
+          pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingWall = wallpaper;
+          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); el.wallPreview.style.backgroundImage = pendingWall ? `url(${pendingWall})` : "linear-gradient(160deg, #1b2240, #0f1424 45%, #2a1f3d)";
           el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         function renderAccents() {
           el.accents.innerHTML = "";
-          ACCENTS.forEach(([id, hex]) => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : "");
-            b.style.background = hex; b.setAttribute("aria-label", id);
-            b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); };
-            el.accents.appendChild(b);
-          });
+          ACCENTS.forEach(([id, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : ""); b.style.background = hex; b.setAttribute("aria-label", id); b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); }; el.accents.appendChild(b); });
         }
         function openSheet(first) { fillForm(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
         function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); }
-        function applyForm() {
+        async function applyForm() {
           const before = buildSystem();
-          settings = {
-            ...settings,
-            name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value,
-            examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked,
-            avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value,
-          };
+          settings = { ...settings,
+            name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value,
+            greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent,
+            model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked };
           const newKey = el.fKey.value.trim();
           if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
+          if (pendingWall !== wallpaper) { wallpaper = pendingWall; try { if (wallpaper) localStorage.setItem(KEY_WALL, wallpaper); else localStorage.removeItem(KEY_WALL); } catch { toast("배경화면이 너무 커서 저장하지 못했어요"); } }
           saveSettings();
+          if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
           if (buildSystem() !== before && chat.messages.length) { chat.stripThinking = true; saveChat(); }
           if (!chat.messages.length && settings.greeting) { chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); }
-          render(); closeSheet(); toast("저장했어요");
+          render(); closeSheet(); toast("저장했어요"); scheduleIdle();
         }
         async function testConnection() {
           const key = el.fKey.value.trim();
           if (!key) { el.testStatus.textContent = "API 키를 먼저 넣어 주세요."; el.testStatus.className = "status bad"; return; }
           el.testStatus.textContent = "확인 중…"; el.testStatus.className = "status"; $("testBtn").disabled = true;
           try {
-            const res = await fetch(API_URL, { method: "POST", headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" },
-              body: JSON.stringify({ model: el.fModel.value, max_tokens: 20, messages: [{ role: "user", content: "안녕" }] }) });
+            const res = await fetch(API_URL, { method: "POST", headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: el.fModel.value, max_tokens: 20, messages: [{ role: "user", content: "안녕" }] }) });
             if (!res.ok) throw await readError(res);
             el.testStatus.textContent = "연결 성공! 저장을 눌러 주세요."; el.testStatus.className = "status ok";
           } catch (err) { el.testStatus.textContent = friendly(err); el.testStatus.className = "status bad"; }
           finally { $("testBtn").disabled = false; }
         }
-        function loadAvatar(file) {
-          if (!file) return;
-          const img = new Image(); const url = URL.createObjectURL(file);
+        function loadImage(file, maxW, maxH, square, cb) {
+          if (!file) return; const img = new Image(); const url = URL.createObjectURL(file);
           img.onload = () => {
-            const size = 192; const c = document.createElement("canvas"); c.width = size; c.height = size;
-            const ctx = c.getContext("2d"); const s = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-            pendingAvatar = c.toDataURL("image/jpeg", 0.85); URL.revokeObjectURL(url); fillAvatar(el.formAvatar, pendingAvatar, el.fName.value);
+            const c = document.createElement("canvas"); const ctx = c.getContext("2d");
+            if (square) { const s = Math.min(img.width, img.height); c.width = c.height = maxW; ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, maxW, maxW); }
+            else { const r = Math.min(1, maxW / img.width, maxH / img.height); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); ctx.drawImage(img, 0, 0, c.width, c.height); }
+            URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg", 0.85));
           };
-          img.onerror = () => { URL.revokeObjectURL(url); toast("이미지를 읽을 수 없어요"); };
-          img.src = url;
+          img.onerror = () => { URL.revokeObjectURL(url); toast("이미지를 읽을 수 없어요"); }; img.src = url;
         }
         function exportChat() {
           const name = settings.name || "캐릭터"; const me = settings.user || "나";
-          const lines = chat.messages.filter((m) => m.role !== "notice").map((m) => {
-            const d = new Date(m.ts);
-            return `[${m.role === "user" ? me : name}] ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}\n${textOf(m)}\n`;
-          });
+          const lines = chat.messages.filter((m) => m.role !== "notice" && visible(m)).map((m) => { const d = new Date(m.ts); return `[${m.role === "user" ? me : name}] ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}\n${textOf(m)}\n`; });
           download(`${name}-대화-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n"), "text/plain");
         }
-        const SETTING_KEYS = ["name", "user", "persona", "relation", "memory", "examples", "greeting", "status", "actions", "avatar", "accent"];
-        function exportSettings() {
-          download(`${settings.name || "character"}-설정.json`, JSON.stringify({ version: 2, settings: pick(settings, SETTING_KEYS) }, null, 2), "application/json");
-        }
+        const SETTING_KEYS = ["name", "user", "persona", "relation", "memory", "examples", "greeting", "status", "actions", "avatar", "accent", "initiative", "sound"];
+        function exportSettings() { download(`${settings.name || "character"}-설정.json`, JSON.stringify({ version: 2, settings: pick(settings, SETTING_KEYS) }, null, 2), "application/json"); }
         function importSettings(file) {
-          if (!file) return;
-          const r = new FileReader();
-          r.onload = () => {
-            try {
-              const j = JSON.parse(r.result); const s = j.settings || j;
-              settings = { ...settings, ...pick(s, SETTING_KEYS) };
-              if (!ACCENTS.some(([id]) => id === settings.accent)) settings.accent = "gold";
-              saveSettings(); fillForm(); render(); toast("설정을 불러왔어요");
-            } catch { toast("설정 파일을 읽을 수 없어요"); }
-          };
+          if (!file) return; const r = new FileReader();
+          r.onload = () => { try { const j = JSON.parse(r.result); const s = j.settings || j; settings = { ...settings, ...pick(s, SETTING_KEYS) }; if (!ACCENTS.some(([id]) => id === settings.accent)) settings.accent = "gold"; saveSettings(); fillForm(); render(); toast("설정을 불러왔어요"); } catch { toast("설정 파일을 읽을 수 없어요"); } };
           r.readAsText(file);
         }
         function pick(obj, keys) { const o = {}; keys.forEach((k) => { if (k in obj) o[k] = obj[k]; }); return o; }
-        function download(name, data, type) {
-          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        }
+        function download(name, data, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
         function resetChat() {
           if (!confirm("대화 내용을 모두 지울까요? 되돌릴 수 없어요.")) return;
           if (abortCtrl) abortCtrl.abort();
-          chat = { messages: [], stripThinking: false };
+          chat = { messages: [], stripThinking: false, unread: 0, awaitingUser: false };
           if (settings.greeting) chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() });
-          saveChat(); renderThread(); el.menu.hidden = true;
+          saveChat(); renderThread(); renderNotis(); el.menu.hidden = true;
         }
         async function regenerate() {
           el.menu.hidden = true; if (busy) return;
@@ -897,28 +856,30 @@
         }
         function restoreDefaults() {
           if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return;
-          const keep = pick(settings, ["model", "effort", "avatar", "accent"]);
+          const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify"]);
           settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요");
         }
 
         // ---------- composer ----------
-        function autosize() { el.input.style.height = "auto"; el.input.style.height = Math.min(140, el.input.scrollHeight) + "px"; el.send.disabled = busy || !el.input.value.trim(); }
+        function autosize() { el.input.style.height = "auto"; el.input.style.height = Math.min(150, el.input.scrollHeight) + "px"; el.send.disabled = busy || !el.input.value.trim(); }
         el.input.addEventListener("input", autosize);
-        el.input.addEventListener("keydown", (e) => {
-          const coarse = matchMedia("(pointer: coarse)").matches;
-          if (e.key === "Enter" && !e.shiftKey && !coarse && !e.isComposing) { e.preventDefault(); sendMessage(); }
-        });
+        el.input.addEventListener("keydown", (e) => { const coarse = matchMedia("(pointer: coarse)").matches; if (e.key === "Enter" && !e.shiftKey && !coarse && !e.isComposing) { e.preventDefault(); sendMessage(); } });
         el.composer.addEventListener("submit", (e) => { e.preventDefault(); sendMessage(); });
 
         // ---------- wiring ----------
+        $("dockChat").onclick = () => show("chat");
+        $("dockSettings").onclick = () => openSheet(!apiKey);
+        $("backBtn").onclick = () => show("home");
         $("settingsBtn").onclick = () => openSheet(!apiKey);
         $("openProfile").onclick = () => openSheet(!apiKey);
         $("closeSheet").onclick = closeSheet;
         $("saveBtn").onclick = applyForm;
         $("testBtn").onclick = testConnection;
         $("keyToggle").onclick = () => { const p = el.fKey.type === "password"; el.fKey.type = p ? "text" : "password"; $("keyToggle").textContent = p ? "숨기기" : "보기"; };
-        $("avatarFile").onchange = (e) => { loadAvatar(e.target.files[0]); e.target.value = ""; };
+        $("avatarFile").onchange = (e) => { loadImage(e.target.files[0], 192, 192, true, (d) => { pendingAvatar = d; fillAvatar(el.formAvatar, d, el.fName.value); }); e.target.value = ""; };
         $("avatarClear").onclick = () => { pendingAvatar = ""; fillAvatar(el.formAvatar, "", el.fName.value); };
+        $("wallFile").onchange = (e) => { loadImage(e.target.files[0], 1000, 1900, false, (d) => { pendingWall = d; el.wallPreview.style.backgroundImage = `url(${d})`; }); e.target.value = ""; };
+        $("wallClear").onclick = () => { pendingWall = ""; el.wallPreview.style.backgroundImage = "linear-gradient(160deg, #1b2240, #0f1424 45%, #2a1f3d)"; };
         $("exportSettings").onclick = exportSettings;
         $("importSettings").onchange = (e) => { importSettings(e.target.files[0]); e.target.value = ""; };
         $("restoreDefaults").onclick = restoreDefaults;
@@ -927,16 +888,23 @@
         $("exportBtn").onclick = () => { el.menu.hidden = true; exportChat(); };
         $("resetBtn").onclick = resetChat;
         $("regenBtn").onclick = regenerate;
+        $("pokeBtn").onclick = () => { el.menu.hidden = true; chat.awaitingUser = false; initiate("poke"); };
         el.fName.addEventListener("input", () => { if (!pendingAvatar) el.formAvatar.textContent = initials(el.fName.value); });
         window.addEventListener("beforeunload", () => { if (abortCtrl) abortCtrl.abort(); });
         if (window.visualViewport) window.visualViewport.addEventListener("resize", () => scrollBottom(false));
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleIdle(); });
 
-        // first run: seed the greeting so the window isn't empty
-        if (!chat.messages.length && settings.greeting && !localStorage.getItem(KEY_CHAT)) {
-          chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat();
-        }
+        // ---------- boot ----------
+        if (!chat.messages.length && settings.greeting && !localStorage.getItem(KEY_CHAT)) { chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); }
+        tickClock(); setInterval(tickClock, 15000);
         render(); autosize();
+        show("home");
         if (!apiKey) openSheet(true);
+        else {
+          const last = lastRealMsg();
+          if (settings.initiative !== "off" && last && !chat.awaitingUser && Date.now() - last.ts > LONG_ABSENCE_H * 3600000) setTimeout(() => initiate("return"), 4000 + Math.random() * 8000);
+          else scheduleIdle();
+        }
       })();
     </script>
   </body>
