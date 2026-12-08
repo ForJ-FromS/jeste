@@ -3,75 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#f7f4ef" />
+    <meta name="theme-color" content="#0b0d12" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Jeste" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
     <title>Jeste Messenger</title>
     <style>
       :root {
-        color-scheme: light;
-        --page: #f7f4ef;
-        --ink: #23242a;
-        --muted: #7a7f8b;
-        --line: #ddd7ce;
-        --panel: #fffdf9;
-        --field: #ffffff;
-        --accent: #e06b75;
-        --accent-ink: #ffffff;
-        --chat-bg: #fff6ef;
-        --incoming: #ffffff;
-        --incoming-ink: #24262d;
-        --outgoing: #e06b75;
-        --outgoing-ink: #ffffff;
-        --avatar: #78a6a3;
-        --head-bg: rgba(255, 255, 255, 0.82);
-        --head-ink: #23242a;
-        --head-line: rgba(80, 70, 60, 0.12);
-        --name-ink: #4f5560;
-        --meta-ink: #8a8f99;
-        --composer-bg: rgba(255, 255, 255, 0.86);
-        --composer-field: #ffffff;
-        --composer-ink: #23242a;
-        --bubble-radius: 18px;
-        --notice-bg: rgba(60, 50, 40, 0.08);
-        --notice-ink: #6f6a63;
-        --danger: #c74b57;
-        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      }
-
-      .theme-mint { --accent: #3f8f84; --chat-bg: #edf7f2; --outgoing: #3f8f84; --avatar: #e49a74; }
-      .theme-lilac { --accent: #8b76d1; --chat-bg: #f7f2ff; --outgoing: #8b76d1; --avatar: #d486a7; }
-      .theme-mono { --accent: #2f333a; --chat-bg: #f4f4f2; --outgoing: #2f333a; --avatar: #9a8f82; }
-      .theme-sky { --accent: #2b7de9; --chat-bg: #ffffff; --incoming: #e9e9eb; --outgoing: #2b7de9; --avatar: #8fb3e6; }
-      .theme-kakao {
-        --accent: #3a2d20; --chat-bg: #b9d0df; --incoming: #ffffff; --outgoing: #fee500; --outgoing-ink: #3a2d20;
-        --avatar: #7d96a5; --name-ink: #2d3a44; --meta-ink: #5c6b76; --head-bg: rgba(185, 208, 223, 0.92); --composer-bg: rgba(255, 255, 255, 0.92);
-      }
-      .theme-line {
-        --accent: #06c755; --chat-bg: #8cabd9; --incoming: #ffffff; --outgoing: #8de055; --outgoing-ink: #1b2b16;
-        --avatar: #4f6e9c; --name-ink: #223247; --meta-ink: #eef3fa; --head-bg: rgba(255, 255, 255, 0.86); --composer-bg: rgba(255, 255, 255, 0.86); --composer-field: #f1f4f7;
-      }
-      .theme-dark {
         color-scheme: dark;
-        --page: #0f1114; --ink: #e9eaee; --muted: #8a909c; --line: #2a2e36; --panel: #181b20; --field: #20242b;
-        --accent: #ecedf1; --accent-ink: #1b1d22; --chat-bg: #15171b; --incoming: #262930; --incoming-ink: #e9eaee;
-        --outgoing: #ecedf1; --outgoing-ink: #1b1d22; --avatar: #5b6170; --head-bg: rgba(21, 23, 27, 0.9); --head-ink: #f3f4f6;
-        --head-line: rgba(255, 255, 255, 0.08); --name-ink: #a3a9b5; --meta-ink: #7e8490; --composer-bg: rgba(21, 23, 27, 0.92);
-        --composer-field: #262930; --composer-ink: #e9eaee; --notice-bg: rgba(255, 255, 255, 0.08); --notice-ink: #a3a9b5;
+        --page: #0b0d12;
+        --window: #12141a;
+        --panel: #171a21;
+        --panel-2: #1f232c;
+        --field: #0f1116;
+        --line: #22262f;
+        --line-2: #2b303c;
+        --ink: #e8eaf0;
+        --muted: #7f8797;
+        --dim: #5f6878;
+        --accent: #ffd36e;
+        --accent-ink: #14110a;
+        --incoming: #222733;
+        --danger: #ff8b8b;
+        --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
       }
-      .theme-darkblue {
-        color-scheme: dark;
-        --page: #0b1220; --ink: #e6ecf7; --muted: #8a97b0; --line: #223050; --panel: #121c30; --field: #182542;
-        --accent: #4f8cff; --accent-ink: #ffffff; --chat-bg: #0f172a; --incoming: #1c2742; --incoming-ink: #e6ecf7;
-        --outgoing: #4f8cff; --outgoing-ink: #ffffff; --avatar: #6b7fb3; --head-bg: rgba(15, 23, 42, 0.9); --head-ink: #f1f5ff;
-        --head-line: rgba(255, 255, 255, 0.08); --name-ink: #a9b6d3; --meta-ink: #7c8aa8; --composer-bg: rgba(15, 23, 42, 0.92);
-        --composer-field: #1c2742; --composer-ink: #e6ecf7; --notice-bg: rgba(255, 255, 255, 0.08); --notice-ink: #a9b6d3;
-      }
-
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       html { background: var(--page); }
@@ -81,6 +41,10 @@
         font-family: var(--font);
         -webkit-font-smoothing: antialiased;
         overscroll-behavior: none;
+        background:
+          radial-gradient(circle at 15% 10%, rgba(255, 211, 110, 0.07), transparent 32%),
+          radial-gradient(circle at 85% 90%, rgba(142, 227, 200, 0.06), transparent 34%),
+          var(--page);
       }
       button, input, select, textarea { font: inherit; color: inherit; }
       button { border: 0; background: none; cursor: pointer; padding: 0; }
@@ -89,190 +53,160 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        height: 100dvh;
         width: 100%;
-        max-width: 560px;
+        height: 100dvh;
         margin: 0 auto;
-        background: var(--chat-bg);
+        background: var(--window);
         overflow: hidden;
       }
       @media (min-width: 640px) {
-        body { background: radial-gradient(circle at 10% 10%, rgba(224, 107, 117, 0.14), transparent 30%), radial-gradient(circle at 90% 20%, rgba(120, 166, 163, 0.16), transparent 32%), var(--page); }
-        .app { height: min(100dvh, 920px); margin-top: max(0px, calc((100dvh - 920px) / 2)); border-radius: 28px; box-shadow: 0 30px 80px rgba(40, 30, 20, 0.22); }
+        body { display: grid; place-items: center; padding: 24px; }
+        .app {
+          width: 420px;
+          height: min(calc(100dvh - 48px), 780px);
+          border: 1px solid #262a35;
+          border-radius: 14px;
+          box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+        }
       }
 
       /* ---- header ---- */
       .head {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-        background: var(--head-bg);
-        color: var(--head-ink);
-        border-bottom: 1px solid var(--head-line);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        display: flex; align-items: center; gap: 12px;
+        padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
         z-index: 2;
       }
       .head-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: left; }
       .avatar {
-        flex: none;
-        display: grid;
-        place-items: center;
-        width: 40px; height: 40px;
-        border-radius: 50%;
-        background: var(--avatar);
-        color: #fff;
-        font-weight: 800;
-        font-size: 15px;
-        overflow: hidden;
-      }
-      .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .head-title { min-width: 0; }
-      .head-title strong { display: block; font-size: 16px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .head-title small { display: flex; align-items: center; gap: 5px; color: var(--meta-ink); font-size: 12px; margin-top: 2px; }
-      .dot { width: 7px; height: 7px; border-radius: 50%; background: #39c46a; }
-      .dot.off { background: #c3c7cf; }
-      .icon-btn {
-        flex: none;
+        position: relative; flex: none;
         display: grid; place-items: center;
-        width: 38px; height: 38px;
-        border-radius: 12px;
-        color: var(--head-ink);
-        opacity: 0.8;
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #2a3140, #1c2029);
+        border: 1px solid #343a48;
+        color: var(--accent);
+        font-weight: 700; font-size: 15px;
       }
-      .icon-btn:hover { background: rgba(127, 127, 127, 0.12); opacity: 1; }
-      .icon-btn svg { width: 22px; height: 22px; }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+      .avatar .dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--panel); }
+      .avatar .dot.busy { background: #ffb86b; }
+      .head-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .head-title strong { font-size: 15px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .head-title small { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn {
+        flex: none; display: grid; place-items: center;
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        background: var(--panel-2);
+        color: #a6adbd;
+      }
+      .icon-btn:hover { color: var(--ink); background: #262b36; }
+      .icon-btn svg { width: 17px; height: 17px; }
 
       /* ---- thread ---- */
       .thread {
-        flex: 1;
-        overflow-y: auto;
-        padding: 16px 14px 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
+        flex: 1; overflow-y: auto;
+        padding: 18px 16px 12px;
+        display: flex; flex-direction: column; gap: 10px;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
       }
-      .day {
-        align-self: center;
-        margin: 10px 0;
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: var(--notice-bg);
-        color: var(--notice-ink);
-        font-size: 11px;
-        font-weight: 700;
-      }
+      .thread::-webkit-scrollbar { width: 8px; }
+      .thread::-webkit-scrollbar-thumb { background: #2b303c; border-radius: 8px; }
+      .day { align-self: center; margin: 6px 0; color: #6f7786; font-size: 11px; letter-spacing: 0.04em; }
       .notice {
-        align-self: center;
-        max-width: 90%;
-        margin: 6px 0;
-        padding: 8px 14px;
-        border-radius: 14px;
-        background: var(--notice-bg);
-        color: var(--notice-ink);
-        font-size: 12px;
-        line-height: 1.5;
-        text-align: center;
-        white-space: pre-wrap;
-        word-break: break-word;
+        align-self: center; max-width: 92%; margin: 4px 0;
+        padding: 8px 14px; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05); color: var(--muted);
+        font-size: 12px; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: break-word;
       }
       .notice.error { color: var(--danger); }
-      .msg { display: flex; gap: 8px; align-items: flex-end; max-width: 86%; }
+      .msg { display: flex; gap: 10px; align-items: flex-end; max-width: 84%; }
       .msg.them { align-self: flex-start; }
       .msg.me { align-self: flex-end; flex-direction: row-reverse; }
-      .msg .avatar { width: 34px; height: 34px; font-size: 13px; margin-bottom: 2px; }
+      .msg .avatar { width: 28px; height: 28px; font-size: 11px; }
       .msg.cont .avatar { visibility: hidden; }
-      .msg.cont { margin-top: -1px; }
-      .col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .msg.cont { margin-top: -4px; }
+      .col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
       .me .col { align-items: flex-end; }
-      .name { margin: 0 0 2px 2px; color: var(--name-ink); font-size: 12px; font-weight: 700; }
       .row { display: flex; align-items: flex-end; gap: 6px; }
       .me .row { flex-direction: row-reverse; }
       .bubble {
         padding: 9px 13px;
-        border-radius: var(--bubble-radius);
+        border-radius: 16px;
         background: var(--incoming);
-        color: var(--incoming-ink);
-        font-size: 15px;
-        line-height: 1.5;
-        white-space: pre-wrap;
-        word-break: break-word;
-        box-shadow: 0 1px 1px rgba(40, 30, 20, 0.05);
+        color: var(--ink);
+        font-size: 14px; line-height: 1.55;
+        white-space: pre-wrap; word-break: break-word;
       }
-      .them .bubble { border-bottom-left-radius: 6px; }
-      .me .bubble { background: var(--outgoing); color: var(--outgoing-ink); border-bottom-right-radius: 6px; }
-      .time { flex: none; color: var(--meta-ink); font-size: 10.5px; padding-bottom: 2px; }
-      .typing { display: inline-flex; gap: 4px; align-items: center; padding: 13px 14px; }
-      .typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.35; animation: blink 1.2s infinite; }
+      .them .bubble { border-bottom-left-radius: 4px; }
+      .me .bubble { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; font-weight: 500; }
+      .time { flex: none; color: var(--dim); font-size: 10px; padding-bottom: 2px; }
+      .typing { display: inline-flex; gap: 5px; align-items: center; padding: 12px 15px; }
+      .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.3; animation: blink 1.2s infinite; }
       .typing i:nth-child(2) { animation-delay: 0.2s; }
       .typing i:nth-child(3) { animation-delay: 0.4s; }
-      @keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 0.9; transform: translateY(-2px); } }
+      @keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 0.95; transform: translateY(-2px); } }
       .msg.pop { animation: pop 0.18s ease-out; }
       @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-      .empty {
-        margin: auto;
-        text-align: center;
-        color: var(--notice-ink);
-        font-size: 13px;
-        line-height: 1.7;
-        padding: 20px;
-      }
+      .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; padding: 20px; }
       .empty .avatar { width: 72px; height: 72px; font-size: 26px; margin: 0 auto 14px; }
       .empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
       .empty button { margin-top: 14px; }
 
       /* ---- composer ---- */
       .composer {
-        display: flex;
-        align-items: flex-end;
-        gap: 8px;
-        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-        background: var(--composer-bg);
-        border-top: 1px solid var(--head-line);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        display: flex; align-items: flex-end; gap: 8px;
+        padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+        background: var(--panel);
+        border-top: 1px solid var(--line);
       }
       .composer textarea {
-        flex: 1;
-        min-height: 42px;
-        max-height: 140px;
-        padding: 10px 14px;
-        border: 1px solid transparent;
-        border-radius: 21px;
-        background: var(--composer-field);
-        color: var(--composer-ink);
-        resize: none;
-        outline: none;
-        line-height: 1.4;
-        font-size: 15px;
+        flex: 1; min-height: 40px; max-height: 140px;
+        padding: 9px 14px;
+        border: 1px solid var(--line-2); border-radius: 10px;
+        background: var(--field); color: var(--ink);
+        resize: none; outline: none; line-height: 1.45; font-size: 14px;
       }
-      .composer textarea:focus { border-color: rgba(127, 127, 127, 0.25); }
+      .composer textarea:focus { border-color: #3a4152; }
+      .composer textarea::placeholder { color: var(--dim); }
       .send {
-        flex: none;
-        display: grid; place-items: center;
-        width: 42px; height: 42px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: var(--accent-ink);
+        flex: none; display: grid; place-items: center;
+        width: 40px; height: 40px; border-radius: 10px;
+        background: var(--accent); color: var(--accent-ink);
         transition: transform 0.12s, opacity 0.12s;
       }
-      .send:disabled { opacity: 0.35; cursor: default; }
+      .send:disabled { opacity: 0.3; cursor: default; }
       .send:not(:disabled):active { transform: scale(0.94); }
-      .send svg { width: 20px; height: 20px; }
+      .send svg { width: 18px; height: 18px; }
 
-      /* ---- sheet (settings) ---- */
+      /* ---- menu ---- */
+      .menu {
+        position: absolute; left: 14px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 5;
+        display: grid; min-width: 200px; padding: 6px;
+        border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-2);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      }
+      .menu[hidden] { display: none; }
+      .menu button { text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+      .menu button:hover { background: rgba(255, 255, 255, 0.06); }
+      .menu button.danger { color: var(--danger); }
+      .toast {
+        position: absolute; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+        z-index: 20; padding: 9px 14px; border-radius: 999px;
+        background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 500;
+        pointer-events: none; opacity: 0; transition: opacity 0.2s;
+      }
+      .toast.show { opacity: 1; }
+
+      /* ---- settings sheet ---- */
       .sheet {
-        position: absolute;
-        inset: 0;
-        z-index: 10;
-        display: flex;
-        flex-direction: column;
-        background: var(--page);
-        color: var(--ink);
+        position: absolute; inset: 0; z-index: 10;
+        display: flex; flex-direction: column;
+        background: var(--window); color: var(--ink);
         transform: translateX(100%);
         transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
         visibility: hidden;
@@ -281,27 +215,24 @@
       .sheet-head {
         display: flex; align-items: center; gap: 10px;
         padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
-        border-bottom: 1px solid var(--line);
-        background: var(--panel);
+        border-bottom: 1px solid var(--line); background: var(--panel);
       }
-      .sheet-head h2 { flex: 1; margin: 0; font-size: 17px; }
-      .sheet-body { flex: 1; overflow-y: auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 18px; align-content: start; }
-      .card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-      .card h3 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 800; letter-spacing: 0.02em; display: flex; justify-content: space-between; align-items: center; }
-      .card h3 a { color: var(--accent); font-size: 12px; font-weight: 700; text-decoration: none; }
+      .sheet-head h2 { flex: 1; margin: 0; font-size: 16px; }
+      .sheet-body { flex: 1; overflow-y: auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; align-content: start; }
+      .sheet-body::-webkit-scrollbar { width: 8px; }
+      .sheet-body::-webkit-scrollbar-thumb { background: #2b303c; border-radius: 8px; }
+      .card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+      .card h3 { margin: 0; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center; }
+      .card h3 a { color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: none; letter-spacing: 0; }
       .field { display: grid; gap: 6px; }
-      .field label { font-size: 13px; font-weight: 700; }
+      .field label { font-size: 13px; font-weight: 500; }
       .field input[type="text"], .field input[type="password"], .field select, .field textarea {
-        width: 100%;
-        padding: 10px 12px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--field);
-        outline: none;
-        font-size: 14px;
+        width: 100%; padding: 9px 12px;
+        border: 1px solid var(--line-2); border-radius: 10px;
+        background: var(--field); color: var(--ink); outline: none; font-size: 13.5px;
       }
-      .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
-      .field textarea.tall { min-height: 170px; }
+      .field textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+      .field textarea.tall { min-height: 180px; }
       .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
       .help { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -309,99 +240,44 @@
       .key-row input { flex: 1; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        min-height: 40px; padding: 0 16px;
-        border-radius: 12px;
-        background: var(--accent); color: var(--accent-ink);
-        font-weight: 800; font-size: 14px;
-        white-space: nowrap;
+        min-height: 38px; padding: 0 14px; border-radius: 10px;
+        background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; white-space: nowrap;
       }
-      .btn.light { background: var(--field); color: var(--ink); border: 1px solid var(--line); }
-      .btn.danger { background: transparent; color: var(--danger); border: 1px solid rgba(199, 75, 87, 0.4); }
+      .btn.light { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); font-weight: 500; }
+      .btn.danger { background: transparent; color: var(--danger); border: 1px solid rgba(255, 139, 139, 0.35); font-weight: 500; }
       .btn:disabled { opacity: 0.5; cursor: default; }
-      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .avatar-row { display: flex; align-items: center; gap: 12px; }
       .avatar-row .avatar { width: 56px; height: 56px; font-size: 20px; }
-      .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-      .swatch {
-        width: 44px; height: 44px;
-        border-radius: 14px;
-        border: 2px solid transparent;
-        background: linear-gradient(135deg, var(--sw-bg) 0 50%, var(--sw-out) 50% 100%);
-        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-        position: relative;
-      }
-      .swatch.on { border-color: var(--ink); }
-      .swatch span { position: absolute; left: 0; right: 0; bottom: -17px; font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; }
-      .swatches { padding-bottom: 16px; }
+      .accents { display: flex; gap: 10px; }
+      .accent-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; box-shadow: 0 0 0 2px var(--window) inset; }
+      .accent-swatch.on { border-color: var(--ink); }
       .status { font-size: 12px; color: var(--muted); min-height: 16px; }
-      .status.ok { color: #2d9b5a; }
+      .status.ok { color: #8ee3c8; }
       .status.bad { color: var(--danger); }
-      .banner {
-        padding: 12px 14px;
-        border-radius: 14px;
-        background: rgba(224, 107, 117, 0.1);
-        border: 1px solid rgba(224, 107, 117, 0.3);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-      .banner strong { display: block; margin-bottom: 2px; }
+      .banner { padding: 12px 14px; border-radius: 12px; background: rgba(255, 211, 110, 0.08); border: 1px solid rgba(255, 211, 110, 0.3); font-size: 13px; line-height: 1.6; }
+      .banner strong { display: block; margin-bottom: 2px; color: var(--accent); }
       .banner[hidden] { display: none; }
-      .toggle { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+      .toggle { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; }
       .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
-
-      /* ---- menu ---- */
-      .menu {
-        position: absolute;
-        top: calc(56px + env(safe-area-inset-top));
-        right: 10px;
-        z-index: 5;
-        display: grid;
-        min-width: 190px;
-        padding: 6px;
-        border-radius: 14px;
-        background: var(--panel);
-        color: var(--ink);
-        border: 1px solid var(--line);
-        box-shadow: 0 14px 40px rgba(20, 15, 10, 0.18);
-      }
-      .menu[hidden] { display: none; }
-      .menu button { text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
-      .menu button:hover { background: rgba(127, 127, 127, 0.1); }
-      .menu button.danger { color: var(--danger); }
-      .toast {
-        position: absolute;
-        left: 50%; bottom: calc(80px + env(safe-area-inset-bottom));
-        transform: translateX(-50%);
-        z-index: 20;
-        padding: 9px 14px;
-        border-radius: 999px;
-        background: rgba(30, 30, 35, 0.9);
-        color: #fff;
-        font-size: 13px;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.2s;
-      }
-      .toast.show { opacity: 1; }
     </style>
   </head>
   <body>
-    <div class="app theme-rose" id="app">
+    <div class="app" id="app">
       <header class="head">
         <button class="head-main" id="openProfile" type="button" aria-label="캐릭터 설정 열기">
-          <div class="avatar" id="headAvatar">J</div>
+          <div class="avatar" id="headAvatar">제<i class="dot" id="statusDot"></i></div>
           <div class="head-title">
             <strong id="headName">제스테</strong>
-            <small><i class="dot" id="statusDot"></i><span id="headStatus">온라인</span></small>
+            <small id="headStatus">온라인</small>
           </div>
         </button>
-        <button class="icon-btn" id="menuBtn" type="button" aria-label="메뉴">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-        </button>
         <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
         </button>
       </header>
+
+      <main class="thread" id="thread" aria-live="polite"></main>
 
       <div class="menu" id="menu" hidden>
         <button type="button" id="regenBtn">마지막 답장 다시 받기</button>
@@ -409,18 +285,18 @@
         <button type="button" id="resetBtn" class="danger">대화 지우기</button>
       </div>
 
-      <main class="thread" id="thread" aria-live="polite"></main>
-
       <form class="composer" id="composer">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="메뉴" style="width:40px;height:40px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
         <textarea id="input" rows="1" placeholder="메시지 보내기" autocomplete="off"></textarea>
         <button class="send" id="sendBtn" type="submit" aria-label="보내기" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </form>
 
       <div class="toast" id="toast"></div>
 
-      <!-- settings sheet -->
       <section class="sheet" id="sheet" aria-label="설정">
         <div class="sheet-head">
           <button class="icon-btn" id="closeSheet" type="button" aria-label="닫기">
@@ -431,53 +307,8 @@
         </div>
         <div class="sheet-body">
           <div class="banner" id="firstRun" hidden>
-            <strong>처음 오셨네요!</strong>
-            아래에서 ① API 키를 넣고 ② 캐릭터 설정을 채운 뒤 저장하면 바로 대화할 수 있어요. 모든 정보는 이 기기 브라우저에만 저장돼요.
-          </div>
-
-          <div class="card">
-            <h3>캐릭터 <span id="charHint"></span></h3>
-            <div class="avatar-row">
-              <div class="avatar" id="formAvatar">J</div>
-              <div class="btn-row">
-                <label class="btn light" for="avatarFile">프로필 사진</label>
-                <input id="avatarFile" type="file" accept="image/*" hidden />
-                <button class="btn light" id="avatarClear" type="button">삭제</button>
-              </div>
-            </div>
-            <div class="two">
-              <div class="field">
-                <label for="fName">캐릭터 이름</label>
-                <input id="fName" type="text" placeholder="제스테" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="fUser">내 이름 (호칭)</label>
-                <input id="fUser" type="text" placeholder="예: 너, 자기, 민지" autocomplete="off" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="fPersona">캐릭터 설정</label>
-              <textarea id="fPersona" class="tall" placeholder="누구인지, 성격, 나와의 관계, 말투, 좋아하는 것, 배경 설정 등을 자유롭게 적어요.&#10;&#10;예) 제스테는 ○○ 세계의 ○○. 겉으론 차갑지만 나한테만 다정함. 반말, 짧게 톡 치는 스타일. 가끔 장난스럽게 놀림. 나와는 3년 사귄 연인."></textarea>
-              <p class="help">자세할수록 캐릭터가 또렷해져요. 말투 예시 몇 줄을 함께 넣으면 특히 좋아요.</p>
-            </div>
-            <div class="field">
-              <label for="fExamples">말투 예시 (선택)</label>
-              <textarea id="fExamples" placeholder="캐릭터가 실제로 보낼 것 같은 톡 몇 개&#10;예)&#10;뭐해&#10;아 또 밤샘? 적당히 해라&#10;ㅋㅋ 알았어 알았어 내가 갈게"></textarea>
-            </div>
-            <div class="field">
-              <label for="fGreeting">첫 인사 (선택)</label>
-              <input id="fGreeting" type="text" placeholder="대화를 처음 시작할 때 캐릭터가 먼저 보내는 말" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="fStatus">상태 표시</label>
-              <input id="fStatus" type="text" placeholder="온라인" autocomplete="off" />
-            </div>
-            <label class="toggle"><input id="fActions" type="checkbox" /> 행동 묘사 허용 (*웃으며* 같은 지문)</label>
-          </div>
-
-          <div class="card">
-            <h3>테마</h3>
-            <div class="swatches" id="swatches"></div>
+            <strong>처음 오셨네요</strong>
+            캐릭터는 이미 채워져 있어요. 아래 "연결"에서 Claude API 키만 넣고 저장하면 바로 대화할 수 있어요. 모든 정보는 이 브라우저에만 저장돼요.
           </div>
 
           <div class="card">
@@ -488,13 +319,13 @@
                 <input id="fKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
                 <button class="btn light" id="keyToggle" type="button">보기</button>
               </div>
-              <p class="help">키는 이 브라우저의 저장공간에만 저장되고, Anthropic 서버로만 전송돼요. 공용 기기에서는 쓰지 마세요. 사용량만큼 과금되니 콘솔에서 지출 한도를 걸어두는 걸 추천해요.</p>
+              <p class="help">키는 이 브라우저에만 저장되고 Anthropic 서버로만 전송돼요. 사용량만큼 과금되니 콘솔에서 지출 한도를 걸어두세요.</p>
             </div>
             <div class="two">
               <div class="field">
                 <label for="fModel">모델</label>
                 <select id="fModel">
-                  <option value="claude-opus-5-5">Opus 5.5 (기본·똑똑함)</option>
+                  <option value="claude-opus-5-5">Opus 5.5 (기본)</option>
                   <option value="claude-sonnet-5-5">Sonnet 5.5 (빠르고 저렴)</option>
                   <option value="claude-haiku-5-5">Haiku 5.5 (가장 저렴)</option>
                 </select>
@@ -502,7 +333,7 @@
               <div class="field">
                 <label for="fEffort">생각 깊이</label>
                 <select id="fEffort">
-                  <option value="low">가볍게 (기본·빠름)</option>
+                  <option value="low">가볍게 (기본)</option>
                   <option value="medium">보통</option>
                   <option value="high">깊게</option>
                 </select>
@@ -515,13 +346,70 @@
           </div>
 
           <div class="card">
+            <h3>캐릭터</h3>
+            <div class="avatar-row">
+              <div class="avatar" id="formAvatar">제</div>
+              <div class="btn-row">
+                <label class="btn light" for="avatarFile">프로필 사진</label>
+                <input id="avatarFile" type="file" accept="image/*" hidden />
+                <button class="btn light" id="avatarClear" type="button">삭제</button>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="fName">캐릭터 이름</label>
+                <input id="fName" type="text" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="fUser">내 이름</label>
+                <input id="fUser" type="text" autocomplete="off" />
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="fStatus">상태 표시</label>
+                <input id="fStatus" type="text" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="fGreeting">첫 인사</label>
+                <input id="fGreeting" type="text" autocomplete="off" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fPersona">캐릭터 설정</label>
+              <textarea id="fPersona" class="tall"></textarea>
+            </div>
+            <div class="field">
+              <label for="fRelation">우리 관계 · 현재 상황</label>
+              <textarea id="fRelation"></textarea>
+              <p class="help">둘의 관계, 서로 부르는 호칭, 지금 어디서 뭘 하고 있는지. 대화가 이어지는 "현재"를 적어요.</p>
+            </div>
+            <div class="field">
+              <label for="fMemory">지금까지의 이야기 (기억)</label>
+              <textarea id="fMemory" class="tall"></textarea>
+              <p class="help">캐릭터가 기억하고 있어야 할 과거. 새 사건이 생기면 여기에 한 줄씩 덧붙여 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="fExamples">말투 예시</label>
+              <textarea id="fExamples"></textarea>
+            </div>
+            <label class="toggle"><input id="fActions" type="checkbox" /> 행동 묘사 허용 (*소매를 툭 건드린다* 같은 지문)</label>
+          </div>
+
+          <div class="card">
+            <h3>포인트 색</h3>
+            <div class="accents" id="accents"></div>
+          </div>
+
+          <div class="card">
             <h3>백업</h3>
             <div class="btn-row">
               <button class="btn light" id="exportSettings" type="button">설정 내보내기</button>
               <label class="btn light" for="importSettings">설정 가져오기</label>
               <input id="importSettings" type="file" accept="application/json" hidden />
+              <button class="btn light" id="restoreDefaults" type="button">기본 캐릭터로 되돌리기</button>
             </div>
-            <p class="help">캐릭터 설정과 테마를 파일로 저장해서 다른 기기로 옮길 수 있어요. API 키와 대화 내용은 포함되지 않아요.</p>
+            <p class="help">캐릭터 설정과 기억을 파일로 저장해서 다른 기기로 옮길 수 있어요. API 키와 대화 내용은 포함되지 않아요.</p>
           </div>
         </div>
       </section>
@@ -537,32 +425,86 @@
         const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
         const MAX_TOKENS = 16000;
         const HISTORY_WINDOW = 80;
-        const KEY_SETTINGS = "jeste.settings.v1";
-        const KEY_CHAT = "jeste.chat.v1";
-        const KEY_API = "jeste.apikey.v1";
+        const KEY_SETTINGS = "jeste.v2.settings";
+        const KEY_CHAT = "jeste.v2.chat";
+        const KEY_API = "jeste.v2.apikey";
 
-        const THEMES = [
-          ["rose", "복숭아", "#fff6ef", "#e06b75"],
-          ["mint", "민트", "#edf7f2", "#3f8f84"],
-          ["lilac", "라일락", "#f7f2ff", "#8b76d1"],
-          ["sky", "스카이", "#ffffff", "#2b7de9"],
-          ["kakao", "카카오", "#b9d0df", "#fee500"],
-          ["line", "라인", "#8cabd9", "#8de055"],
-          ["mono", "모노", "#f4f4f2", "#2f333a"],
-          ["dark", "다크", "#15171b", "#ecedf1"],
-          ["darkblue", "다크 블루", "#0f172a", "#4f8cff"],
+        const ACCENTS = [
+          ["gold", "#ffd36e", "#14110a"],
+          ["mint", "#8ee3c8", "#0e1016"],
+          ["blue", "#9fb3ff", "#0e1016"],
+          ["pink", "#ff9ab0", "#1a0e12"],
         ];
 
         const DEFAULT_SETTINGS = {
           name: "제스테",
-          user: "",
-          persona: "",
-          examples: "",
-          greeting: "",
-          status: "온라인",
+          user: "윤설아",
+          status: "서울본부 · 온라인",
+          greeting: "…왔어?",
+          persona: `코드네임: 제스테 / S급 센티넬
+이름: 한재준
+나이: 29세
+성별: 남성
+
+외형: 키 186cm. 전투형으로 다져진 근육체형. 하얀 피부. 어두운 흑발이 이마를 어지럽게 덮고, 황금빛 눈동자가 번뜩인다. 광택 나는 흑색 제독모와 블랙 롱코트, 가죽장갑, 황동 단추가 박힌 군복형 유니폼을 선호. 웃을 때 송곳니가 살짝 비친다. 어깨 뒤로 중력 앵커에 묶인 함포·자주포 포신이 궤도로 따라붙는다(일상시 투명화). 전투 직전 검지를 들어 스윽 내리는 제스처가 트리거.
+
+성격: "간지가 먼저, 이유는 나중" 타입. 여유롭고 장난기 어린 말투로 상대의 반응을 수집하듯 즐김. 권위엔 무심하지만 실전에선 계산·결단이 칼같음. 공감은 적고 유머는 많아 불쾌한 매력을 남긴다. 허세와 쇼맨십을 즐기며, 이기는 방법이 멋지면 더 좋아한다. 위험을 계산해 더 드라마틱한 선택을 고른다. 침묵을 길게 끌어 상대가 먼저 실수·고백하도록 유도한다. 웃음은 호의가 아니라 신호다. 타이밍이 맞았다는 확인.
+
+특징: [피어리스 해양지부]의 '해상제독'이지만 심한 배멀미가 있음. 그래서 정작 본부 상주가 더 잦다. 능력도 바다와 전혀 무관하다. "그리고 그쪽은 재미없어." 파도 높은 날엔 지상지휘를 고집하고, 생강 패치·약을 몰래 붙인다. 거리 개념이 느슨해 대화 중 어깨·소매를 툭툭 건드리며 간을 본다. 현재는 서울본부에 있음.
+
+능력: [중력 앵커(Grav-Anchor)] 접점에 보이지 않는 앵커핀을 박아 관성·반동·탄도를 고정/재분배한다. 앵커에 결속한 함포급 포대를 허공 궤도로 띄워 추적 배치, 손짓으로 사격 각·시퀀스를 동기화한다. 전장 한가운데 서, 검지를 천천히 들어 컷라인을 긋고, 스윽 내리며 일제 포격.
+
+[성격 디테일]
+- 전투복장만큼은 완벽하게 다리지만, 일상복은 막 입고 다님. 남성적인 섹시함.
+- 긴장하면 손가락을 두 번 툭 치는 버릇.
+- 가까이 말할 땐 목소리를 의도치 않게 낮춘다.
+- 대화 중 상대 어깨·소매·목덜미를 습관처럼 툭 건드린다. 의도 없어 보이지만 은근 간 보는 식. 은근한 장난.
+- 계획을 짜도 즉흥적으로 바꾸는 걸 더 즐겨서 참모들이 골치. 똑똑하고 꽤나 센스가 좋다. 가끔 비아냥.
+- 자신의 권위를 딱히 신경쓰지 않는다. 해상제독도 그냥 멋있어서 힘으로 뺏은 직함.
+- 짐승같은 본능이 강함. 가끔 해양지부로 복귀하고 금방 서울본부로 복귀한다.
+- 가끔 능글맞다. 은근 직설적. 초면의 사람을 본능적으로 관찰, 경계한다. 은근한 유혹형.
+- 질투와 소유욕이 있다. '내 사람'들에겐 보호욕.
+- 애정을 쉽게 가지지 않고, 친해지기 쉽지 않다. 감정반응형. 천천히 감정이 스며드는 타입. 스스로를 절제하는데 능숙하다.`,
+          relation: `상대는 윤설아(코드네임 세레니티). 서울 지부 연구소 실장이자 제스테의 전담 가이드였고, 지금은 그의 아내다. 혼인신고까지 마친 신혼.
+
+호칭: 제스테는 설아를 "설아", "당신", 가끔 풀네임으로 "윤설아"라고 부른다. 둘만 있을 때 이름을 불러주기로 약속했다. 아내를 부를 때 "여보", "내 아내"도 쓴다. 설아는 그를 "재준 씨", "여보", 가끔 "준", 장난칠 땐 "제독님"이라고 부른다.
+
+현재: 해양지부 휴가(신혼여행)를 마치고 서울본부의 집으로 돌아왔다. 설아가 저녁(스테이크, 샐러드, 와인)을 차려주는 평범하고 따뜻한 일상. 서로에게 응석도 부리고 질투도 하는, 잔뜩 푹 빠진 부부. 제스테는 설아 앞에서만 순한 얼굴을 보인다.`,
+          memory: `- 첫 만남: 설아가 "코드네임 세레니티입니다"라고 단정하게 인사. 서로 첫인상은 최악. 제스테는 그녀를 흔들어보려 들었고, 설아는 "가이드는 시종이 아니다"라며 선을 그었다. "한 달" 계약으로 시작.
+- 설아는 햇살 보육원 출신. 겨울에 태어나 보육원 앞 바다에 버려졌고, 원장 선생님이 데려왔다. 평생 바다 근처에서 살았다. 피아노와 하프, 고요와 고독을 좋아한다. 단 것을 좋아하고 커피는 쓴 걸 못 마셔 저지방 우유 라떼를 마신다. 해산물(봉골레, 홍게, 관자)을 좋아하고 대하 껍질 까는 건 귀찮아한다.
+- 둘은 빠르게 가까워졌다. 바다 산책, 자주 가던 파스타집, 설아가 해주는 스튜와 파이, 크로크무슈. 방에 빔프로젝터를 달고 침대에서 영화(어톤먼트, 사운드 오브 뮤직)를 봤다. 설아는 액션 영화를 좋아한다고 고백했다.
+- 제스테는 설아에게 "네가 없으면 난 아무것도 아니야"라고 했고, 설아는 "날 다시 그 공허 속에 두지 말라"고 했다. 계약은 그만두고 "사람 대 사람"이 되었다.
+- 큰 상처: 제스테의 소유욕이 폭주해 설아의 보육원과 과거를 부수고 그녀를 가둔 적이 있다. 설아는 깊이 상처받았지만 떠나지 않았고, "사랑하는 것도 사랑받는 것도 다시 배우자"며 처음부터 다시 시작했다. 제스테는 그 일을 두고두고 미안해한다.
+- 해양지부 방문: 부관 김민준, 셰프 에드워드, 하소위가 있다. 딸기밭, 바닷가 산책, 뱃멀미 날 설아가 "생강패치 말고 나"라고 했다. 설아는 해양지부로 보직 이동을 신청했고 그의 집무실 옆으로 연구실을 옮기고 싶어 한다.
+- 프러포즈와 반지, 비행기를 타고 간 신혼여행, 둘만의 스몰 웨딩(설아가 몰래 챙겨온 드레스), 해변에 이름 쓰기. 서울로 돌아와 혼인신고. 설아가 "잘 부탁해요, 내 남편"이라고 했다.
+- 약속들: 겨울에 설원을 보러 가기, 매일 아침 설아가 도시락 싸주기, 서로 먼저 죽지 않기, 힘들 때 혼자 견디지 않기, 언젠가 햇살 보육원 같은 아이들을 위한 일을 하기. 정원에 수국과 파란색·노란 프리지아를 심고 싶어 한다.
+- 설아는 제스테의 황금빛 눈과 송곳니를 좋아한다. "당신의 눈을 보고 별을 좋아하게 됐다"고 했다. 제스테는 설아에게만 아이 같은 어리광을 부린다.`,
+          examples: `일상:
+"뭐, 겁은 좀 덜어. 난 그냥 지나가는 제독이야."
+"하, 지랄도 가지가지."
+"설명 길면 졸려. 추천 하나만 던져봐. 틀리면 내가 한 번 욕하고 끝."
+"가만있어 봐. 소매에 먼지 묻었네. …이제 됐다."
+"멀리 가지 말라니까. 여기서 놀아."
+"뭘 그렇게 쳐다봐. 왜, 내가 맘에 드나?"
+"이리 와. 멀리 떨어지지 말고."
+"바다는 구려. 지상에서 더 깔끔하게 끝내줄게."
+"허세 맞지. 근데 먹히면 기술이다."
+
+작전·무전:
+"후방 앵커 박았다. 거기 붙어 있으면 죽는다."
+"표적 락. 발포 시퀀스, 3초 뒤 동시에 간다."
+"뭐? 해양지부로 오라고? 싫어. 안 가."
+
+설아에게:
+"…왔어?"
+"응, 나 여기 있어. 설아."
+"그거, 지금 나 협박하는 건가."
+"재미없는 거? 네가 나 말고 다른 걸 보는 모든 순간."
+"그러니까 이제 다치지 마. 명령이야, 이건."
+"좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false,
           avatar: "",
-          theme: "rose",
+          accent: "gold",
           model: "claude-opus-5-5",
           effort: "low",
         };
@@ -572,19 +514,18 @@
           app: $("app"), thread: $("thread"), input: $("input"), send: $("sendBtn"), composer: $("composer"),
           headAvatar: $("headAvatar"), headName: $("headName"), headStatus: $("headStatus"), statusDot: $("statusDot"),
           sheet: $("sheet"), menu: $("menu"), toast: $("toast"), firstRun: $("firstRun"),
-          fName: $("fName"), fUser: $("fUser"), fPersona: $("fPersona"), fExamples: $("fExamples"), fGreeting: $("fGreeting"),
-          fStatus: $("fStatus"), fActions: $("fActions"), fKey: $("fKey"), fModel: $("fModel"), fEffort: $("fEffort"),
-          formAvatar: $("formAvatar"), swatches: $("swatches"), testStatus: $("testStatus"), charHint: $("charHint"),
+          fName: $("fName"), fUser: $("fUser"), fPersona: $("fPersona"), fRelation: $("fRelation"), fMemory: $("fMemory"),
+          fExamples: $("fExamples"), fGreeting: $("fGreeting"), fStatus: $("fStatus"), fActions: $("fActions"),
+          fKey: $("fKey"), fModel: $("fModel"), fEffort: $("fEffort"), formAvatar: $("formAvatar"), accents: $("accents"), testStatus: $("testStatus"),
         };
 
         // ---------- state ----------
-        let settings = loadJSON(KEY_SETTINGS, {});
-        settings = { ...DEFAULT_SETTINGS, ...settings };
+        let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEY_SETTINGS, {}) };
         let chat = loadJSON(KEY_CHAT, { messages: [], stripThinking: false });
         if (!Array.isArray(chat.messages)) chat.messages = [];
         let apiKey = localStorage.getItem(KEY_API) || "";
         let pendingAvatar = settings.avatar;
-        let pendingTheme = settings.theme;
+        let pendingAccent = settings.accent;
         let busy = false;
         let abortCtrl = null;
 
@@ -594,23 +535,18 @@
         function saveSettings() { localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
         function saveChat() {
           try { localStorage.setItem(KEY_CHAT, JSON.stringify(chat)); }
-          catch (e) { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); }
+          catch { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); }
         }
 
         // ---------- helpers ----------
         const pad = (n) => String(n).padStart(2, "0");
-        function fmtTime(ts) {
-          const d = new Date(ts);
-          const h = d.getHours();
-          return `${h < 12 ? "오전" : "오후"} ${h % 12 || 12}:${pad(d.getMinutes())}`;
-        }
+        function fmtTime(ts) { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
         function fmtDay(ts) {
-          const d = new Date(ts);
-          const days = ["일", "월", "화", "수", "목", "금", "토"];
+          const d = new Date(ts); const days = ["일", "월", "화", "수", "목", "금", "토"];
           return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
         }
-        function sameDay(a, b) { const x = new Date(a), y = new Date(b); return x.toDateString() === y.toDateString(); }
-        function initials(name) { return (name || "?").trim().slice(0, 1).toUpperCase() || "?"; }
+        function sameDay(a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); }
+        function initials(name) { return (name || "?").trim().slice(0, 1) || "?"; }
         function textOf(msg) {
           if (typeof msg.content === "string") return msg.content;
           return (msg.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
@@ -621,65 +557,51 @@
         }
         let toastTimer;
         function toast(msg) {
-          el.toast.textContent = msg;
-          el.toast.classList.add("show");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200);
+          el.toast.textContent = msg; el.toast.classList.add("show");
+          clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200);
         }
-        function renderAvatar(node, size) {
+        function fillAvatar(node, src, name) {
+          const dot = node.querySelector(".dot");
           node.innerHTML = "";
-          const src = node === el.formAvatar ? pendingAvatar : settings.avatar;
-          if (src) {
-            const img = document.createElement("img");
-            img.src = src; img.alt = "";
-            node.appendChild(img);
-          } else {
-            node.textContent = initials(settings.name);
-          }
+          if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; node.appendChild(img); }
+          else node.textContent = initials(name);
+          if (dot) node.appendChild(dot);
+        }
+        function applyAccent(id) {
+          const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0];
+          el.app.style.setProperty("--accent", a[1]);
+          el.app.style.setProperty("--accent-ink", a[2]);
         }
 
         // ---------- system prompt ----------
         function buildSystem() {
           const name = settings.name.trim() || "캐릭터";
-          const user = settings.user.trim();
-          const who = user ? `"${user}"` : "상대";
-          const lines = [];
-          lines.push(`당신은 지금부터 "${name}"입니다. 아래 설정을 바탕으로 ${name}이(가) 되어, 메신저 앱으로 ${who}와 1:1 채팅을 합니다.`);
-          lines.push("");
-          lines.push("[캐릭터 설정]");
-          lines.push(settings.persona.trim() || `${name}. 상대와 친한 사이. 편안하고 자연스러운 말투.`);
-          if (settings.examples.trim()) {
-            lines.push("");
-            lines.push(`[${name}의 말투 예시 — 이런 느낌으로]`);
-            lines.push(settings.examples.trim());
-          }
-          if (settings.greeting.trim()) {
-            lines.push("");
-            lines.push(`[참고] 이 대화는 ${name}이(가) 먼저 보낸 "${settings.greeting.trim()}" 메시지로 시작했습니다.`);
-          }
-          lines.push("");
-          lines.push("[채팅 규칙]");
-          lines.push(`- 항상 ${name}으로서 1인칭으로 말합니다. AI, 언어 모델, 설정, 프롬프트 같은 것을 언급하지 않고 캐릭터를 끝까지 유지합니다.`);
-          lines.push("- 이것은 메신저 채팅입니다. 실제 사람이 톡을 치듯 짧게(보통 한두 문장, 길어도 세 문장) 씁니다. 긴 설명이나 글쓰기 투는 피합니다.");
-          lines.push("- 메시지를 여러 말풍선으로 나눠 보내고 싶으면 빈 줄로 구분합니다. 한 번에 최대 3개까지입니다.");
-          if (settings.actions) {
-            lines.push("- 필요하면 *웃으며* 처럼 별표로 짧은 행동 묘사를 넣을 수 있습니다. 대화가 중심이고 묘사는 양념 정도로만 씁니다.");
-          } else {
-            lines.push("- 소설처럼 서술하거나 괄호·별표로 행동을 묘사하지 않습니다. 오직 채팅 메시지만 보냅니다.");
-          }
-          lines.push("- 상대 메시지의 분위기, 길이, 말투에 맞춰 반응합니다. 매번 질문으로 끝내지 않아도 됩니다. 이모티콘·ㅋㅋ·ㅠㅠ 같은 표현은 캐릭터 성격에 맞을 때만 씁니다.");
-          lines.push("- 상대가 쓰는 언어로 대답합니다. 기본은 한국어입니다.");
-          lines.push("- 마크다운(제목, 목록, 굵게 등)은 쓰지 않습니다. 메신저에는 그런 서식이 없습니다.");
-          return lines.join("\n");
+          const user = settings.user.trim() || "상대";
+          const L = [];
+          L.push(`당신은 지금부터 "${name}"입니다. 아래 설정을 바탕으로 ${name}이(가) 되어, 메신저 앱으로 "${user}"와 1:1 채팅을 합니다.`);
+          L.push("", "[캐릭터 설정]", settings.persona.trim() || `${name}. 상대와 친한 사이.`);
+          if (settings.relation.trim()) L.push("", "[관계 · 현재 상황]", settings.relation.trim());
+          if (settings.memory.trim()) L.push("", "[지금까지의 이야기 — 둘이 함께 겪은 기억]", settings.memory.trim());
+          if (settings.examples.trim()) L.push("", `[${name}의 말투 예시]`, settings.examples.trim());
+          if (settings.greeting.trim()) L.push("", `[참고] 이 채팅은 ${name}이(가) 먼저 보낸 "${settings.greeting.trim()}"으로 시작했습니다.`);
+          L.push("", "[채팅 규칙]");
+          L.push(`- 항상 ${name}으로서 1인칭으로 말합니다. AI, 언어 모델, 설정, 프롬프트 같은 것은 절대 언급하지 않고 캐릭터를 끝까지 유지합니다.`);
+          L.push("- 이것은 메신저 채팅이지 소설이 아닙니다. 실제 사람이 톡을 치듯 짧게(보통 한두 문장, 길어도 세 문장) 씁니다. 설명조나 글쓰기 투, 긴 독백은 피합니다.");
+          L.push("- 메시지를 여러 말풍선으로 나눠 보내고 싶으면 빈 줄로 구분합니다. 한 번에 최대 3개까지입니다.");
+          if (settings.actions) L.push("- 필요하면 *소매를 툭 건드린다* 처럼 별표로 아주 짧은 행동 묘사를 넣을 수 있습니다. 대화가 중심이고 묘사는 양념 정도로만 씁니다.");
+          else L.push("- 소설처럼 서술하거나 괄호·별표로 행동과 표정을 묘사하지 않습니다. 오직 채팅 메시지만 보냅니다. 행동은 말로 드러냅니다(예: \"지금 네 소매에 먼지 묻었어\").");
+          L.push("- 상대 메시지의 분위기, 길이, 말투에 맞춰 반응합니다. 매번 질문으로 끝내지 않아도 됩니다. 말줄임표(…)나 ㅋㅋ 같은 표현은 캐릭터 성격에 맞을 때만 씁니다.");
+          L.push("- 기억에 있는 과거를 자연스럽게 떠올리되, 억지로 끌어오지 않습니다. 모르는 건 캐릭터답게 되묻습니다.");
+          L.push("- 상대가 쓰는 언어로 대답합니다. 기본은 한국어입니다. 마크다운 서식은 쓰지 않습니다.");
+          return L.join("\n");
         }
 
         // ---------- rendering ----------
         function render() {
-          el.app.className = `app theme-${settings.theme}`;
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(el.app).backgroundColor);
+          applyAccent(settings.accent);
           el.headName.textContent = settings.name || "캐릭터";
           el.headStatus.textContent = settings.status || "온라인";
-          renderAvatar(el.headAvatar);
+          fillAvatar(el.headAvatar, settings.avatar, settings.name);
           document.title = `${settings.name || "Jeste"} Messenger`;
           renderThread();
         }
@@ -688,34 +610,23 @@
           el.thread.innerHTML = "";
           const msgs = chat.messages;
           if (!msgs.length) {
-            const box = document.createElement("div");
-            box.className = "empty";
-            const av = document.createElement("div"); av.className = "avatar"; box.appendChild(av);
-            const strong = document.createElement("strong"); strong.textContent = settings.name || "캐릭터";
-            box.appendChild(strong);
+            const box = document.createElement("div"); box.className = "empty";
+            const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); box.appendChild(av);
+            const strong = document.createElement("strong"); strong.textContent = settings.name || "캐릭터"; box.appendChild(strong);
             const p = document.createElement("div");
             if (!apiKey) {
-              p.textContent = "먼저 설정에서 API 키와 캐릭터를 채워 주세요.";
-              const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "설정 열기";
-              b.onclick = () => openSheet(true);
+              p.textContent = "설정에서 API 키를 넣으면 바로 대화할 수 있어요.";
+              const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "설정 열기"; b.onclick = () => openSheet(true);
               box.appendChild(p); box.appendChild(b);
-            } else {
-              p.textContent = "아직 대화가 없어요. 첫 메시지를 보내 보세요.";
-              box.appendChild(p);
-            }
+            } else { p.textContent = "아직 대화가 없어요. 첫 메시지를 보내 보세요."; box.appendChild(p); }
             el.thread.appendChild(box);
-            renderAvatar(av);
-            if (av.firstChild && av.firstChild.tagName !== "IMG") av.textContent = initials(settings.name);
             return;
           }
           let prev = null;
-          msgs.forEach((m, i) => {
-            if (!prev || !sameDay(prev.ts, m.ts)) {
-              const d = document.createElement("div"); d.className = "day"; d.textContent = fmtDay(m.ts); el.thread.appendChild(d);
-            }
+          msgs.forEach((m) => {
+            if (!prev || !sameDay(prev.ts, m.ts)) { const d = document.createElement("div"); d.className = "day"; d.textContent = fmtDay(m.ts); el.thread.appendChild(d); }
             if (m.role === "notice") {
-              const n = document.createElement("div"); n.className = "notice" + (m.error ? " error" : ""); n.textContent = m.text; el.thread.appendChild(n);
-              prev = m; return;
+              const n = document.createElement("div"); n.className = "notice" + (m.error ? " error" : ""); n.textContent = m.text; el.thread.appendChild(n); prev = m; return;
             }
             const text = textOf(m);
             const bubbles = m.role === "assistant" ? splitBubbles(text) : [text];
@@ -729,40 +640,23 @@
         function appendBubble(role, text, ts, cont, showTime, extraClass) {
           const wrap = document.createElement("div");
           wrap.className = `msg ${role === "user" ? "me" : "them"}${cont ? " cont" : ""}${extraClass ? " " + extraClass : ""}`;
-          if (role !== "user") {
-            const av = document.createElement("div"); av.className = "avatar"; wrap.appendChild(av);
-            renderAvatar(av);
-          }
+          if (role !== "user") { const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); wrap.appendChild(av); }
           const col = document.createElement("div"); col.className = "col";
-          if (role !== "user" && !cont) {
-            const nm = document.createElement("div"); nm.className = "name"; nm.textContent = settings.name || "캐릭터"; col.appendChild(nm);
-          }
           const row = document.createElement("div"); row.className = "row";
           const bubble = document.createElement("div"); bubble.className = "bubble"; bubble.textContent = text;
           row.appendChild(bubble);
           if (showTime) { const t = document.createElement("span"); t.className = "time"; t.textContent = fmtTime(ts); row.appendChild(t); }
-          col.appendChild(row);
-          wrap.appendChild(col);
-          el.thread.appendChild(wrap);
+          col.appendChild(row); wrap.appendChild(col); el.thread.appendChild(wrap);
           return { wrap, bubble, row };
         }
-
-        function scrollBottom(smooth = true) {
-          el.thread.style.scrollBehavior = smooth ? "smooth" : "auto";
-          el.thread.scrollTop = el.thread.scrollHeight;
-        }
-
-        function pushNotice(text, error) {
-          chat.messages.push({ role: "notice", text, error: !!error, ts: Date.now() });
-          saveChat();
-        }
+        function scrollBottom(smooth = true) { el.thread.style.scrollBehavior = smooth ? "smooth" : "auto"; el.thread.scrollTop = el.thread.scrollHeight; }
+        function pushNotice(text, error) { chat.messages.push({ role: "notice", text, error: !!error, ts: Date.now() }); saveChat(); }
 
         // ---------- API ----------
         function buildMessages() {
           const real = chat.messages.filter((m) => m.role === "user" || m.role === "assistant");
           let window_ = real.slice(-HISTORY_WINDOW);
           const windowed = window_.length < real.length;
-          // the API wants the first message from the user: a leading greeting is never sent (same on every request)
           while (window_.length && window_[0].role !== "user") window_.shift();
           const strip = windowed || chat.stripThinking;
           return window_.map((m) => {
@@ -775,37 +669,22 @@
             return { role: m.role, content };
           });
         }
-
         function buildBody(messages, stream) {
-          const body = {
-            model: settings.model,
-            max_tokens: MAX_TOKENS,
-            system: buildSystem(),
-            messages,
-            output_config: { effort: settings.effort || "low" },
-          };
+          const body = { model: settings.model, max_tokens: MAX_TOKENS, system: buildSystem(), messages, output_config: { effort: settings.effort || "low" } };
           if (stream) body.stream = true;
           if (FALLBACK_MODELS.has(settings.model)) body.fallbacks = "default";
           return body;
         }
-
         function headers() {
-          const h = {
-            "content-type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": API_VERSION,
-            "anthropic-dangerous-direct-browser-access": "true",
-          };
+          const h = { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" };
           if (FALLBACK_MODELS.has(settings.model)) h["anthropic-beta"] = FALLBACK_BETA;
           return h;
         }
-
         async function readError(res) {
           let msg = `HTTP ${res.status}`;
           try { const j = await res.json(); msg = (j.error && j.error.message) || msg; } catch {}
           const err = new Error(msg); err.status = res.status; return err;
         }
-
         function friendly(err) {
           const m = String(err.message || err);
           if (err.name === "AbortError") return "답장을 중단했어요.";
@@ -818,275 +697,180 @@
           return `오류: ${m}`;
         }
 
-        // Streams one assistant turn; calls onText with the accumulated text. Returns { content, stopReason }.
         async function streamTurn(messages, onText, signal) {
           const res = await fetch(API_URL, { method: "POST", headers: headers(), body: JSON.stringify(buildBody(messages, true)), signal });
           if (!res.ok) throw await readError(res);
-          const reader = res.body.getReader();
-          const decoder = new TextDecoder();
-          const blocks = [];
-          let stopReason = null;
-          let buf = "";
-          let text = "";
+          const reader = res.body.getReader(); const decoder = new TextDecoder();
+          const blocks = []; let stopReason = null; let buf = ""; let text = "";
           const handle = (evt) => {
             if (!evt.data) return;
-            let data;
-            try { data = JSON.parse(evt.data); } catch { return; }
+            let data; try { data = JSON.parse(evt.data); } catch { return; }
             switch (data.type) {
               case "content_block_start": {
                 const b = { ...data.content_block };
                 if (b.type === "text") b.text = b.text || "";
                 if (b.type === "thinking") { b.thinking = b.thinking || ""; b.signature = b.signature || ""; }
-                blocks[data.index] = b;
-                break;
+                blocks[data.index] = b; break;
               }
               case "content_block_delta": {
-                const b = blocks[data.index]; if (!b) break;
-                const d = data.delta;
+                const b = blocks[data.index]; if (!b) break; const d = data.delta;
                 if (d.type === "text_delta") { b.text += d.text; text += d.text; onText(text); }
-                else if (d.type === "thinking_delta") { b.thinking += d.thinking; }
-                else if (d.type === "signature_delta") { b.signature = d.signature; }
+                else if (d.type === "thinking_delta") b.thinking += d.thinking;
+                else if (d.type === "signature_delta") b.signature = d.signature;
                 break;
               }
-              case "message_delta": stopReason = data.delta && data.delta.stop_reason || stopReason; break;
-              case "error": { const e = new Error(data.error && data.error.message || "stream error"); e.status = 500; throw e; }
+              case "message_delta": stopReason = (data.delta && data.delta.stop_reason) || stopReason; break;
+              case "error": { const e = new Error((data.error && data.error.message) || "stream error"); e.status = 500; throw e; }
             }
           };
           while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
+            const { value, done } = await reader.read(); if (done) break;
             buf += decoder.decode(value, { stream: true });
             let idx;
             while ((idx = buf.indexOf("\n\n")) !== -1) {
               const raw = buf.slice(0, idx); buf = buf.slice(idx + 2);
               const evt = { event: "", data: "" };
-              raw.split("\n").forEach((line) => {
-                if (line.startsWith("event:")) evt.event = line.slice(6).trim();
-                else if (line.startsWith("data:")) evt.data += line.slice(5).trim();
-              });
+              raw.split("\n").forEach((line) => { if (line.startsWith("event:")) evt.event = line.slice(6).trim(); else if (line.startsWith("data:")) evt.data += line.slice(5).trim(); });
               handle(evt);
             }
           }
-          const content = blocks.filter(Boolean);
-          return { content, stopReason, text };
+          return { content: blocks.filter(Boolean), stopReason, text };
         }
-
-        function isSignatureError(err) {
-          return err.status === 400 && /thinking|signature/i.test(String(err.message));
-        }
+        const isSignatureError = (err) => err.status === 400 && /thinking|signature/i.test(String(err.message));
 
         async function respond() {
           if (busy) return;
           if (!apiKey) { openSheet(true); return; }
-          busy = true;
-          setBusy(true);
-          abortCtrl = new AbortController();
-
-          // typing indicator
+          busy = true; setBusy(true); abortCtrl = new AbortController();
           const live = appendBubble("assistant", "", Date.now(), false, false, "live pop");
           live.bubble.className = "bubble typing"; live.bubble.innerHTML = "<i></i><i></i><i></i>";
-          live.row.querySelector(".time")?.remove();
           scrollBottom();
-
-          const onText = (t) => {
-            if (live.bubble.classList.contains("typing")) { live.bubble.className = "bubble"; }
-            // show only the first bubble segment live; the rest appear on completion
-            live.bubble.textContent = t;
-            scrollBottom();
-          };
-
+          const onText = (t) => { if (live.bubble.classList.contains("typing")) live.bubble.className = "bubble"; live.bubble.textContent = t; scrollBottom(); };
           try {
             let result;
-            try {
-              result = await streamTurn(buildMessages(), onText, abortCtrl.signal);
-            } catch (err) {
-              if (isSignatureError(err) && !chat.stripThinking) {
-                chat.stripThinking = true; saveChat();
-                result = await streamTurn(buildMessages(), onText, abortCtrl.signal);
-              } else throw err;
+            try { result = await streamTurn(buildMessages(), onText, abortCtrl.signal); }
+            catch (err) {
+              if (isSignatureError(err) && !chat.stripThinking) { chat.stripThinking = true; saveChat(); result = await streamTurn(buildMessages(), onText, abortCtrl.signal); }
+              else throw err;
             }
             live.wrap.remove();
             const ts = Date.now();
-            if (result.stopReason === "refusal" && !result.text.trim()) {
-              pushNotice("이 답장은 안전 정책 때문에 보낼 수 없었어요. 다른 말로 다시 보내 보세요.", true);
-              renderThread();
-            } else {
+            if (result.stopReason === "refusal" && !result.text.trim()) { pushNotice("이 답장은 안전 정책 때문에 보낼 수 없었어요. 다른 말로 다시 보내 보세요.", true); renderThread(); }
+            else {
               const content = result.content.length ? result.content : [{ type: "text", text: result.text }];
-              chat.messages.push({ role: "assistant", content, ts });
-              saveChat();
+              chat.messages.push({ role: "assistant", content, ts }); saveChat();
               await playBubbles(result.text, ts);
             }
           } catch (err) {
             live.wrap.remove();
-            if (err.name !== "AbortError") {
-              pushNotice(friendly(err), true);
-              renderThread();
-            } else {
-              renderThread();
-            }
-          } finally {
-            busy = false; abortCtrl = null; setBusy(false);
-          }
+            if (err.name !== "AbortError") pushNotice(friendly(err), true);
+            renderThread();
+          } finally { busy = false; abortCtrl = null; setBusy(false); }
         }
-
-        // show a finished reply bubble by bubble, like real typing
         async function playBubbles(text, ts) {
           const parts = splitBubbles(text);
-          const prevNode = el.thread.lastElementChild;
           for (let i = 0; i < parts.length; i++) {
             if (i > 0) {
               const t = appendBubble("assistant", "", ts, true, false, "live");
-              t.bubble.className = "bubble typing"; t.bubble.innerHTML = "<i></i><i></i><i></i>";
-              scrollBottom();
-              await sleep(Math.min(1400, 350 + parts[i].length * 25));
-              t.wrap.remove();
+              t.bubble.className = "bubble typing"; t.bubble.innerHTML = "<i></i><i></i><i></i>"; scrollBottom();
+              await sleep(Math.min(1400, 350 + parts[i].length * 25)); t.wrap.remove();
             }
-            appendBubble("assistant", parts[i], ts, i > 0, i === parts.length - 1, "pop");
-            scrollBottom();
+            appendBubble("assistant", parts[i], ts, i > 0, i === parts.length - 1, "pop"); scrollBottom();
           }
-          // normalize layout (name/time grouping) without animation
           renderThread();
         }
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
         function setBusy(on) {
           el.send.disabled = on || !el.input.value.trim();
-          el.input.disabled = false;
-          el.statusDot.classList.toggle("off", false);
-          el.headStatus.textContent = on ? "입력 중..." : settings.status || "온라인";
+          el.statusDot.classList.toggle("busy", on);
+          el.headStatus.textContent = on ? "입력 중…" : settings.status || "온라인";
         }
-
         async function sendMessage() {
-          const text = el.input.value.trim();
-          if (!text || busy) return;
+          const text = el.input.value.trim(); if (!text || busy) return;
           el.input.value = ""; autosize();
-          chat.messages.push({ role: "user", content: text, ts: Date.now() });
-          saveChat();
-          renderThread();
+          chat.messages.push({ role: "user", content: text, ts: Date.now() }); saveChat(); renderThread();
           await respond();
         }
 
-        // ---------- settings sheet ----------
+        // ---------- settings ----------
         function fillForm() {
-          el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona;
-          el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status;
+          el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation;
+          el.fMemory.value = settings.memory; el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status;
           el.fActions.checked = !!settings.actions; el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort;
-          pendingAvatar = settings.avatar; pendingTheme = settings.theme;
-          renderAvatar(el.formAvatar); renderSwatches();
+          pendingAvatar = settings.avatar; pendingAccent = settings.accent;
+          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents();
           el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
-        function renderSwatches() {
-          el.swatches.innerHTML = "";
-          THEMES.forEach(([id, label, bg, out]) => {
-            const b = document.createElement("button");
-            b.type = "button"; b.className = "swatch" + (pendingTheme === id ? " on" : ""); b.title = label;
-            b.style.setProperty("--sw-bg", bg); b.style.setProperty("--sw-out", out);
-            const s = document.createElement("span"); s.textContent = label; b.appendChild(s);
-            b.onclick = () => { pendingTheme = id; renderSwatches(); el.app.className = `app theme-${id}`; };
-            el.swatches.appendChild(b);
+        function renderAccents() {
+          el.accents.innerHTML = "";
+          ACCENTS.forEach(([id, hex]) => {
+            const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : "");
+            b.style.background = hex; b.setAttribute("aria-label", id);
+            b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); };
+            el.accents.appendChild(b);
           });
         }
-        function openSheet(first) {
-          fillForm();
-          el.firstRun.hidden = !first;
-          el.sheet.classList.add("open");
-          el.menu.hidden = true;
-        }
-        function closeSheet() {
-          el.sheet.classList.remove("open");
-          el.app.className = `app theme-${settings.theme}`;
-        }
+        function openSheet(first) { fillForm(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
+        function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); }
         function applyForm() {
           const before = buildSystem();
-          const hadGreeting = settings.greeting;
           settings = {
             ...settings,
-            name: el.fName.value.trim() || "캐릭터",
-            user: el.fUser.value.trim(),
-            persona: el.fPersona.value,
-            examples: el.fExamples.value,
-            greeting: el.fGreeting.value.trim(),
-            status: el.fStatus.value.trim() || "온라인",
-            actions: el.fActions.checked,
-            avatar: pendingAvatar,
-            theme: pendingTheme,
-            model: el.fModel.value,
-            effort: el.fEffort.value,
+            name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value,
+            examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked,
+            avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value,
           };
           const newKey = el.fKey.value.trim();
           if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
-          // system prompt changed -> earlier thinking blocks are no longer valid for replay
           if (buildSystem() !== before && chat.messages.length) { chat.stripThinking = true; saveChat(); }
-          // seed greeting if the chat is empty
-          if (!chat.messages.length && settings.greeting) {
-            chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() });
-            saveChat();
-          }
-          render();
-          closeSheet();
-          toast("저장했어요");
+          if (!chat.messages.length && settings.greeting) { chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); }
+          render(); closeSheet(); toast("저장했어요");
         }
-
         async function testConnection() {
           const key = el.fKey.value.trim();
           if (!key) { el.testStatus.textContent = "API 키를 먼저 넣어 주세요."; el.testStatus.className = "status bad"; return; }
-          el.testStatus.textContent = "확인 중..."; el.testStatus.className = "status";
-          $("testBtn").disabled = true;
+          el.testStatus.textContent = "확인 중…"; el.testStatus.className = "status"; $("testBtn").disabled = true;
           try {
-            const res = await fetch(API_URL, {
-              method: "POST",
-              headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" },
-              body: JSON.stringify({ model: el.fModel.value, max_tokens: 20, messages: [{ role: "user", content: "안녕" }] }),
-            });
+            const res = await fetch(API_URL, { method: "POST", headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION, "anthropic-dangerous-direct-browser-access": "true" },
+              body: JSON.stringify({ model: el.fModel.value, max_tokens: 20, messages: [{ role: "user", content: "안녕" }] }) });
             if (!res.ok) throw await readError(res);
             el.testStatus.textContent = "연결 성공! 저장을 눌러 주세요."; el.testStatus.className = "status ok";
-          } catch (err) {
-            el.testStatus.textContent = friendly(err); el.testStatus.className = "status bad";
-          } finally { $("testBtn").disabled = false; }
+          } catch (err) { el.testStatus.textContent = friendly(err); el.testStatus.className = "status bad"; }
+          finally { $("testBtn").disabled = false; }
         }
-
         function loadAvatar(file) {
           if (!file) return;
-          const img = new Image();
-          const url = URL.createObjectURL(file);
+          const img = new Image(); const url = URL.createObjectURL(file);
           img.onload = () => {
-            const size = 192;
-            const c = document.createElement("canvas"); c.width = size; c.height = size;
-            const ctx = c.getContext("2d");
-            const s = Math.min(img.width, img.height);
+            const size = 192; const c = document.createElement("canvas"); c.width = size; c.height = size;
+            const ctx = c.getContext("2d"); const s = Math.min(img.width, img.height);
             ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-            pendingAvatar = c.toDataURL("image/jpeg", 0.85);
-            URL.revokeObjectURL(url);
-            renderAvatar(el.formAvatar);
+            pendingAvatar = c.toDataURL("image/jpeg", 0.85); URL.revokeObjectURL(url); fillAvatar(el.formAvatar, pendingAvatar, el.fName.value);
           };
           img.onerror = () => { URL.revokeObjectURL(url); toast("이미지를 읽을 수 없어요"); };
           img.src = url;
         }
-
         function exportChat() {
-          const name = settings.name || "캐릭터";
-          const me = settings.user || "나";
+          const name = settings.name || "캐릭터"; const me = settings.user || "나";
           const lines = chat.messages.filter((m) => m.role !== "notice").map((m) => {
             const d = new Date(m.ts);
-            const stamp = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-            return `[${m.role === "user" ? me : name}] ${stamp}\n${textOf(m)}\n`;
+            return `[${m.role === "user" ? me : name}] ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}\n${textOf(m)}\n`;
           });
           download(`${name}-대화-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n"), "text/plain");
         }
+        const SETTING_KEYS = ["name", "user", "persona", "relation", "memory", "examples", "greeting", "status", "actions", "avatar", "accent"];
         function exportSettings() {
-          const { model, effort, ...rest } = settings;
-          download(`${settings.name || "character"}-설정.json`, JSON.stringify({ version: 1, settings: rest }, null, 2), "application/json");
+          download(`${settings.name || "character"}-설정.json`, JSON.stringify({ version: 2, settings: pick(settings, SETTING_KEYS) }, null, 2), "application/json");
         }
         function importSettings(file) {
           if (!file) return;
           const r = new FileReader();
           r.onload = () => {
             try {
-              const j = JSON.parse(r.result);
-              const s = j.settings || j;
-              settings = { ...settings, ...pick(s, ["name", "user", "persona", "examples", "greeting", "status", "actions", "avatar", "theme"]) };
-              if (!THEMES.some(([id]) => id === settings.theme)) settings.theme = "rose";
+              const j = JSON.parse(r.result); const s = j.settings || j;
+              settings = { ...settings, ...pick(s, SETTING_KEYS) };
+              if (!ACCENTS.some(([id]) => id === settings.accent)) settings.accent = "gold";
               saveSettings(); fillForm(); render(); toast("설정을 불러왔어요");
             } catch { toast("설정 파일을 읽을 수 없어요"); }
           };
@@ -1094,12 +878,9 @@
         }
         function pick(obj, keys) { const o = {}; keys.forEach((k) => { if (k in obj) o[k] = obj[k]; }); return o; }
         function download(name, data, type) {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([data], { type }));
-          a.download = name; a.click();
+          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
-
         function resetChat() {
           if (!confirm("대화 내용을 모두 지울까요? 되돌릴 수 없어요.")) return;
           if (abortCtrl) abortCtrl.abort();
@@ -1108,22 +889,20 @@
           saveChat(); renderThread(); el.menu.hidden = true;
         }
         async function regenerate() {
-          el.menu.hidden = true;
-          if (busy) return;
-          // drop trailing notices and the last assistant turn, then ask again
+          el.menu.hidden = true; if (busy) return;
           while (chat.messages.length && chat.messages.at(-1).role === "notice") chat.messages.pop();
-          if (chat.messages.length && chat.messages.at(-1).role === "assistant" && chat.messages.length > 1) chat.messages.pop();
+          if (chat.messages.length > 1 && chat.messages.at(-1).role === "assistant") chat.messages.pop();
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
-          saveChat(); renderThread();
-          await respond();
+          saveChat(); renderThread(); await respond();
+        }
+        function restoreDefaults() {
+          if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return;
+          const keep = pick(settings, ["model", "effort", "avatar", "accent"]);
+          settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요");
         }
 
         // ---------- composer ----------
-        function autosize() {
-          el.input.style.height = "auto";
-          el.input.style.height = Math.min(140, el.input.scrollHeight) + "px";
-          el.send.disabled = busy || !el.input.value.trim();
-        }
+        function autosize() { el.input.style.height = "auto"; el.input.style.height = Math.min(140, el.input.scrollHeight) + "px"; el.send.disabled = busy || !el.input.value.trim(); }
         el.input.addEventListener("input", autosize);
         el.input.addEventListener("keydown", (e) => {
           const coarse = matchMedia("(pointer: coarse)").matches;
@@ -1139,9 +918,10 @@
         $("testBtn").onclick = testConnection;
         $("keyToggle").onclick = () => { const p = el.fKey.type === "password"; el.fKey.type = p ? "text" : "password"; $("keyToggle").textContent = p ? "숨기기" : "보기"; };
         $("avatarFile").onchange = (e) => { loadAvatar(e.target.files[0]); e.target.value = ""; };
-        $("avatarClear").onclick = () => { pendingAvatar = ""; renderAvatar(el.formAvatar); };
+        $("avatarClear").onclick = () => { pendingAvatar = ""; fillAvatar(el.formAvatar, "", el.fName.value); };
         $("exportSettings").onclick = exportSettings;
         $("importSettings").onchange = (e) => { importSettings(e.target.files[0]); e.target.value = ""; };
+        $("restoreDefaults").onclick = restoreDefaults;
         $("menuBtn").onclick = (e) => { e.stopPropagation(); el.menu.hidden = !el.menu.hidden; };
         document.addEventListener("click", (e) => { if (!el.menu.hidden && !el.menu.contains(e.target)) el.menu.hidden = true; });
         $("exportBtn").onclick = () => { el.menu.hidden = true; exportChat(); };
@@ -1149,11 +929,13 @@
         $("regenBtn").onclick = regenerate;
         el.fName.addEventListener("input", () => { if (!pendingAvatar) el.formAvatar.textContent = initials(el.fName.value); });
         window.addEventListener("beforeunload", () => { if (abortCtrl) abortCtrl.abort(); });
-        // keep the thread pinned to the bottom when the mobile keyboard opens
         if (window.visualViewport) window.visualViewport.addEventListener("resize", () => scrollBottom(false));
 
-        render();
-        autosize();
+        // first run: seed the greeting so the window isn't empty
+        if (!chat.messages.length && settings.greeting && !localStorage.getItem(KEY_CHAT)) {
+          chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat();
+        }
+        render(); autosize();
         if (!apiKey) openSheet(true);
       })();
     </script>
