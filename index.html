@@ -24,6 +24,7 @@
       }
       @media (display-mode: standalone) { :root { --sb: 0px; } .statusbar { display: none !important; } .appscreen.light::before, .chat::before, .sheet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: rgba(0,0,0,0.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 40; pointer-events: none; } }
       @media (max-width: 699px) { :root { --sb: 48px; } }
+      @media (max-width: 699px) and (pointer: coarse) { :root { --sb: 0px; } .statusbar { display: none !important; } }
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       html { background: var(--page); }
@@ -127,15 +128,20 @@
       .lock .lockicon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
       .lock .date { text-align: center; font-size: 22px; font-weight: 600; margin-top: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
       .lock .time { color: rgba(236,244,255,0.92); text-align: center; font-size: 108px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: -2px; text-shadow: 0 1px 0 rgba(255,255,255,0.55), 0 10px 30px rgba(0,0,0,0.18); -webkit-text-stroke: 0.6px rgba(255,255,255,0.7); font-variant-numeric: tabular-nums; text-shadow: 0 2px 20px rgba(0,0,0,0.3); font-variant-numeric: tabular-nums; }
-      .notis { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; margin: 26px 12px 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+      .notis { display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; margin: 22px 12px 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 8px; }
       .notis::-webkit-scrollbar { display: none; }
       .noti { display: flex; gap: 12px; align-items: center; width: 100%; padding: 12px 16px 12px 12px; border-radius: 26px; text-align: left; color: #111; background: rgba(255,255,255,0.56); backdrop-filter: blur(34px) saturate(1.9); -webkit-backdrop-filter: blur(34px) saturate(1.9); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 0.5px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.10); animation: slide 0.32s cubic-bezier(0.2,0.8,0.2,1); }
       .noti:hover { background: rgba(255,255,255,0.68); }
-      .noti.compact { padding: 8px 16px 8px 12px; border-radius: 22px; margin: -14px 8px 0; width: auto; }
-      .noti.compact .noti-top { display: none; }
-      .noti.compact .noti-text { -webkit-line-clamp: 1; font-weight: 500; }
-      .noti.compact .avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; }
-      .noti.more { justify-content: center; padding: 8px; border-radius: 20px; margin: -12px 16px 0; width: auto; font-size: 14px; font-weight: 600; color: #222; }
+      .nstack { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+      .nstack .peek { height: 8px; margin-top: 3px; border-radius: 0 0 16px 16px; background: rgba(255,255,255,0.42); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 -1px 0 rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.08); }
+      .nstack .peek.p1 { width: calc(100% - 24px); }
+      .nstack .peek.p2 { width: calc(100% - 48px); height: 7px; background: rgba(255,255,255,0.3); }
+      .nhead { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 2px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.35); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+      .nhead span { display: flex; gap: 8px; }
+      .nhead button { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: #fff; text-shadow: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+      .nav { position: relative; flex: none; }
+      .nav .appbadge { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; border-radius: 6px; background: linear-gradient(180deg, #5cf277, #1fbf4a); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+      .nav .appbadge svg { width: 12px; height: 12px; fill: #fff; }
       @keyframes slide { from { opacity: 0; transform: translateY(-16px) scale(0.98); } to { opacity: 1; transform: none; } }
       .noti .avatar { width: 40px; height: 40px; font-size: 15px; border-radius: 10px; border: 0; background: #2a3140; }
       .noti .avatar img { border-radius: 10px; }
@@ -629,6 +635,7 @@
               <h3>테마</h3>
               <div class="field"><label>위젯 재질</label><div class="accents" id="themes"></div><p class="help">밝은 유리(슬레이트~그레이) 또는 어두운 유리(차콜·미드나잇). 배경 사진 톤에 맞춰 골라요.</p></div>
               <label class="toggle"><input id="fHomeBlur" type="checkbox" /> 홈 화면 배경 흐리게 (아이콘이 잘 보여요)</label>
+              <label class="toggle"><input id="fLockWidgets" type="checkbox" /> 잠금 화면 위젯 (배터리·날짜·D+·안 읽은 톡)</label>
               <div class="field"><label for="fClockFont">잠금 화면 시계 글꼴</label><select id="fClockFont"><option value="default">기본</option><option value="serif">세리프</option><option value="rounded">라운드</option><option value="mono">모노</option></select></div>
               <div class="field"><label>채팅 포인트 색</label><div class="accents" id="accents"></div></div>
             </div>
@@ -733,7 +740,7 @@
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT",
+          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false,
         };
 
         const $ = (id) => document.getElementById(id);
@@ -917,6 +924,7 @@
         setInterval(() => { if (view === "home") iconHands(); }, 1000);
         let batteryLevel = null;
         function renderLockWidgets() {
+          el.lockWidgets.hidden = !settings.lockWidgets; if (!settings.lockWidgets) return;
           const d = new Date(); const items = [];
           if (batteryLevel !== null) items.push({ p: Math.round(batteryLevel * 100), txt: `${Math.round(batteryLevel * 100)}<small>%</small>`, lbl: "배터리" });
           items.push({ plain: true, txt: `<span class="stack"><small>${DAYS[d.getDay()]}</small>${d.getDate()}</span>`, lbl: `${d.getMonth() + 1}월` });
@@ -926,22 +934,36 @@
           el.lockWidgets.innerHTML = items.map((it) => `<span class="lw"><span class="ring${it.plain ? " plain" : ""}" style="--p:${it.p || 0}%">${it.txt}</span>${it.lbl}</span>`).join("");
         }
         // ---------- notifications ----------
+        let notiExpanded = false;
+        function notiCard(m) {
+          const card = document.createElement("button"); card.type = "button"; card.className = "noti";
+          const nav = document.createElement("div"); nav.className = "nav"; const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); nav.appendChild(av);
+          const badge = document.createElement("i"); badge.className = "appbadge"; badge.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 5 3.6 6.5L4.8 21l3.8-1.9c1.1.3 2.2.4 3.4.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>'; nav.appendChild(badge); card.appendChild(nav);
+          const body = document.createElement("div"); body.className = "noti-body";
+          const top = document.createElement("div"); top.className = "noti-top";
+          const nm = document.createElement("span"); nm.className = "noti-name"; nm.textContent = settings.name; const tm = document.createElement("span"); tm.className = "noti-time"; tm.textContent = relTime(m.ts);
+          top.appendChild(nm); top.appendChild(tm); body.appendChild(top);
+          const tx = document.createElement("div"); tx.className = "noti-text"; tx.textContent = splitBubbles(textOf(m)).join("\n"); body.appendChild(tx);
+          card.appendChild(body); card.onclick = (e) => { e.stopPropagation(); tryUnlock("chat"); }; return card;
+        }
+        function clearNotis() { chat.messages.forEach((m) => { delete m.unread; }); chat.unread = 0; saveChat(); notiExpanded = false; renderNotis(); renderHome(); }
         function renderNotis() {
           renderLockWidgets(); el.notis.innerHTML = "";
           const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread);
           document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread.length; b.textContent = unread.length; });
-          const list = unread.slice().reverse();
-          list.slice(0, 2).forEach((m, i) => {
-            const card = document.createElement("button"); card.type = "button"; card.className = "noti" + (i === 1 ? " compact" : "");
-            const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); card.appendChild(av);
-            const body = document.createElement("div"); body.className = "noti-body";
-            const top = document.createElement("div"); top.className = "noti-top";
-            const nm = document.createElement("span"); nm.className = "noti-name"; nm.textContent = settings.name; const tm = document.createElement("span"); tm.className = "noti-time"; tm.textContent = relTime(m.ts);
-            top.appendChild(nm); top.appendChild(tm); body.appendChild(top);
-            const tx = document.createElement("div"); tx.className = "noti-text"; tx.textContent = splitBubbles(textOf(m)).join("\n"); body.appendChild(tx);
-            card.appendChild(body); card.onclick = (e) => { e.stopPropagation(); tryUnlock("chat"); }; el.notis.appendChild(card);
-          });
-          if (list.length > 2) { const more = document.createElement("button"); more.type = "button"; more.className = "noti more"; more.textContent = `+${list.length - 2}개의 ${settings.name} 알림`; more.onclick = (e) => { e.stopPropagation(); tryUnlock("chat"); }; el.notis.appendChild(more); }
+          const list = unread.slice().reverse(); if (!list.length) { notiExpanded = false; return; }
+          if (list.length > 1 && !notiExpanded) {
+            const stack = document.createElement("div"); stack.className = "nstack"; const card = notiCard(list[0]); card.onclick = (e) => { e.stopPropagation(); notiExpanded = true; renderNotis(); }; stack.appendChild(card);
+            const p1 = document.createElement("div"); p1.className = "peek p1"; stack.appendChild(p1);
+            if (list.length > 2) { const p2 = document.createElement("div"); p2.className = "peek p2"; stack.appendChild(p2); }
+            stack.onclick = (e) => { e.stopPropagation(); notiExpanded = true; renderNotis(); }; el.notis.appendChild(stack); return;
+          }
+          if (list.length > 1) {
+            const head = document.createElement("div"); head.className = "nhead"; const t = document.createElement("b"); t.textContent = "메신저"; head.appendChild(t);
+            const btns = document.createElement("span"); const less = document.createElement("button"); less.type = "button"; less.textContent = "간략히 보기"; less.onclick = (e) => { e.stopPropagation(); notiExpanded = false; renderNotis(); };
+            const clr = document.createElement("button"); clr.type = "button"; clr.textContent = "지우기"; clr.onclick = (e) => { e.stopPropagation(); clearNotis(); }; btns.appendChild(less); btns.appendChild(clr); head.appendChild(btns); el.notis.appendChild(head);
+          }
+          list.slice(0, 20).forEach((m) => el.notis.appendChild(notiCard(m)));
         }
         let bannerTimer;
         function showBanner(m) {
@@ -1290,7 +1312,7 @@
           el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation; el.fMemory.value = settings.memory;
           el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status; el.fActions.checked = !!settings.actions;
           el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
-          pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false; $("fCarrier").value = settings.carrier || "";
+          pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false; $("fLockWidgets").checked = !!settings.lockWidgets; $("fCarrier").value = settings.carrier || "";
           fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         let pendingTheme = settings.theme;
@@ -1301,7 +1323,7 @@
         async function applyForm() {
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
-          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, carrier: $("fCarrier").value.trim() || "SKT" };
+          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, lockWidgets: $("fLockWidgets").checked, carrier: $("fCarrier").value.trim() || "SKT" };
           const newKey = el.fKey.value.trim(); if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
           if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -1334,7 +1356,7 @@
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
           saveChat(); renderThread(); await respond();
         }
-        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier", "lockWidgets"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
 
         // ---------- auto lock ----------
         let lastActive = Date.now();
