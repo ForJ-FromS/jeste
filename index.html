@@ -22,9 +22,9 @@
         --ios-blue: #0a84ff; --ios-bg: #000; --ios-card: #1c1c1e; --ios-card-2: #2c2c2e; --ios-sep: #38383a; --ios-sub: #8e8e93;
         --sb: 59px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
       }
-      @media (display-mode: standalone) { :root { --sb: 0px; } .statusbar { display: none !important; } .appscreen.light::before, .chat::before, .sheet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: rgba(0,0,0,0.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 40; pointer-events: none; } }
       @media (max-width: 699px) { :root { --sb: 48px; } }
-      @media (max-width: 699px) and (pointer: coarse) { :root { --sb: 0px; } .statusbar { display: none !important; } }
+      @media (max-width: 699px) and (pointer: coarse) { :root { --sb: 16px; } .statusbar { display: none !important; } }
+      @media (display-mode: standalone) { :root { --sb: 0px; } .statusbar { display: none !important; } .appscreen.light::before, .sheet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: rgba(0,0,0,0.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 40; pointer-events: none; } }
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       html { background: var(--page); }
@@ -312,26 +312,27 @@
       .ck.wide { aspect-ratio: auto; grid-column: span 2; border-radius: 999px; justify-items: start; padding-left: 36px; }
 
       /* ===== chat screen (iOS 26 Messages) ===== */
-      .chat { background: #fff; color: #000; }
+      .chat { background: var(--window); color: var(--ink); }
+      .chat .glass { background: rgba(255,255,255,0.09); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.35); }
       .head { position: relative; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: calc(var(--sb) + env(safe-area-inset-top) + 6px) 16px 6px; }
-      .head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; color: #000; }
+      .head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; color: var(--ink); }
       .avatar { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, #b2b8c6, #8e94a3); border: 0; color: #fff; font-weight: 600; font-size: 16px; overflow: hidden; }
       .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
       .avatar .dot { display: none; }
       .head .avatar { width: 54px; height: 54px; font-size: 21px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
-      .head-title { display: flex; align-items: center; gap: 2px; font-size: 12px; color: #000; max-width: 100%; }
+      .head-title { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--ink); max-width: 100%; }
       .head-title strong { font-weight: 400; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .head-title svg { width: 9px; height: 9px; fill: none; stroke: #8e8e93; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-      .head-status { font-size: 11px; color: #8e8e93; min-height: 13px; line-height: 13px; }
+      .head-status { font-size: 11px; color: var(--muted); min-height: 13px; line-height: 13px; }
       .icon-btn { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--panel-2); color: #a6adbd; }
       .icon-btn svg { width: 18px; height: 18px; }
       .thread { flex: 1; overflow-y: auto; padding: 6px 16px calc(96px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
       .thread::-webkit-scrollbar, .sheet-body::-webkit-scrollbar, .appbody::-webkit-scrollbar { width: 8px; }
-      .thread::-webkit-scrollbar-thumb, .sheet-body::-webkit-scrollbar-thumb, .appbody::-webkit-scrollbar-thumb { background: #d1d1d6; border-radius: 8px; }
-      .day { align-self: center; margin: 14px 0 8px; color: #8e8e93; font-size: 11px; }
+      .thread::-webkit-scrollbar-thumb, .sheet-body::-webkit-scrollbar-thumb, .appbody::-webkit-scrollbar-thumb { background: #3a4152; border-radius: 8px; }
+      .day { align-self: center; margin: 14px 0 8px; color: #6f7786; font-size: 11px; }
       .day b { font-weight: 600; }
-      .notice { align-self: center; max-width: 92%; margin: 8px 0; padding: 8px 14px; border-radius: 14px; background: #f2f2f7; color: #8e8e93; font-size: 12.5px; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: break-word; }
-      .notice.error { color: #ff3b30; }
+      .notice { align-self: center; max-width: 92%; margin: 8px 0; padding: 8px 14px; border-radius: 14px; background: rgba(255,255,255,0.05); color: var(--muted); font-size: 12.5px; line-height: 1.5; text-align: center; white-space: pre-wrap; word-break: break-word; }
+      .notice.error { color: var(--danger); }
       .msg { display: flex; align-items: flex-end; max-width: 78%; margin-top: 8px; }
       .msg.cont { margin-top: 2px; }
       .msg.them { align-self: flex-start; }
@@ -341,44 +342,44 @@
       .me .col { align-items: flex-end; }
       .brow { display: flex; align-items: flex-end; gap: 6px; }
       .me .brow { flex-direction: row-reverse; }
-      .bubble { position: relative; isolation: isolate; padding: 8px 14px; border-radius: 20px; background: #e9e9eb; color: #000; font-size: 17px; line-height: 1.3; white-space: pre-wrap; word-break: break-word; letter-spacing: -0.01em; }
-      .me .bubble { background: linear-gradient(180deg, #3f9bff, #0a7aff); color: #fff; }
-      .them:not(:has(+ .msg.them.cont)) .bubble::before { content: ""; position: absolute; left: -7px; bottom: 0; width: 20px; height: 20px; background: #e9e9eb; border-bottom-right-radius: 15px; z-index: -1; }
-      .them:not(:has(+ .msg.them.cont)) .bubble::after { content: ""; position: absolute; left: -10px; bottom: 0; width: 10px; height: 20px; background: #fff; border-bottom-right-radius: 10px; }
-      .me:not(:has(+ .msg.me.cont)) .bubble::before { content: ""; position: absolute; right: -7px; bottom: 0; width: 20px; height: 20px; background: #0a7aff; border-bottom-left-radius: 15px; z-index: -1; }
-      .me:not(:has(+ .msg.me.cont)) .bubble::after { content: ""; position: absolute; right: -10px; bottom: 0; width: 10px; height: 20px; background: #fff; border-bottom-left-radius: 10px; }
-      .bubble.pic { padding: 0; background: #f2f2f7; overflow: hidden; border-radius: 18px; }
+      .bubble { position: relative; isolation: isolate; padding: 8px 14px; border-radius: 20px; background: var(--incoming); color: var(--ink); font-size: 17px; line-height: 1.3; white-space: pre-wrap; word-break: break-word; letter-spacing: -0.01em; }
+      .me .bubble { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+      .them:not(:has(+ .msg.them.cont)) .bubble::before { content: ""; position: absolute; left: -7px; bottom: 0; width: 20px; height: 20px; background: var(--incoming); border-bottom-right-radius: 15px; z-index: -1; }
+      .them:not(:has(+ .msg.them.cont)) .bubble::after { content: ""; position: absolute; left: -10px; bottom: 0; width: 10px; height: 20px; background: var(--window); border-bottom-right-radius: 10px; }
+      .me:not(:has(+ .msg.me.cont)) .bubble::before { content: ""; position: absolute; right: -7px; bottom: 0; width: 20px; height: 20px; background: var(--accent); border-bottom-left-radius: 15px; z-index: -1; }
+      .me:not(:has(+ .msg.me.cont)) .bubble::after { content: ""; position: absolute; right: -10px; bottom: 0; width: 10px; height: 20px; background: var(--window); border-bottom-left-radius: 10px; }
+      .bubble.pic { padding: 0; background: var(--panel-2); overflow: hidden; border-radius: 18px; }
       .bubble.pic::before, .bubble.pic::after { display: none; }
       .bubble.pic img { display: block; max-width: min(240px, 62vw); max-height: 320px; min-width: 80px; min-height: 60px; object-fit: cover; }
-      .time { flex: none; color: #8e8e93; font-size: 10.5px; padding-bottom: 2px; }
-      .receipt { align-self: flex-end; margin: 3px 4px 0 0; font-size: 11px; color: #8e8e93; }
+      .time { flex: none; color: var(--dim); font-size: 10.5px; padding-bottom: 2px; }
+      .receipt { align-self: flex-end; margin: 3px 4px 0 0; font-size: 11px; color: var(--dim); }
       .typing { display: inline-flex; gap: 5px; align-items: center; padding: 14px 16px; }
-      .typing i { width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; opacity: 0.4; animation: blink 1.2s infinite; }
+      .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.4; animation: blink 1.2s infinite; }
       .typing i:nth-child(2) { animation-delay: 0.2s; } .typing i:nth-child(3) { animation-delay: 0.4s; }
       @keyframes blink { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 0.9; transform: translateY(-2px); } }
       .msg.pop { animation: pop 0.18s ease-out; }
       @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-      .empty { margin: auto; text-align: center; color: #8e8e93; font-size: 13.5px; line-height: 1.7; padding: 20px; }
+      .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.7; padding: 20px; }
       .empty .avatar { width: 72px; height: 72px; font-size: 26px; margin: 0 auto 14px; }
-      .empty strong { display: block; color: #000; font-size: 17px; margin-bottom: 4px; }
-      .empty button { margin-top: 14px; background: var(--ios-blue); color: #fff; border-radius: 999px; }
-      .composer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 14px 12px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(255,255,255,0.96) 55%, rgba(255,255,255,0)); }
+      .empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+      .empty button { margin-top: 14px; border-radius: 999px; }
+      .composer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 14px 12px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(18,20,26,0.97) 55%, rgba(18,20,26,0)); }
       .attach { width: 100%; display: flex; gap: 10px; padding: 0 2px 2px; }
       .attach div { position: relative; }
       .attach img { width: 68px; height: 68px; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-      .attach button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: #1c1c1e; color: #fff; font-size: 13px; line-height: 1; display: grid; place-items: center; border: 2px solid #fff; }
+      .attach button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: #e8eaf0; color: #000; font-size: 13px; line-height: 1; display: grid; place-items: center; border: 2px solid var(--window); }
       .fieldpill { flex: 1; min-width: 0; display: flex; align-items: flex-end; border-radius: 22px; min-height: 44px; padding: 0 4px 0 0; }
-      .composer textarea { flex: 1; min-height: 44px; max-height: 150px; padding: 12px 6px 12px 16px; border: 0; background: transparent; color: #000; resize: none; outline: none; line-height: 1.3; font-size: 17px; }
-      .composer textarea::placeholder { color: #8e8e93; }
-      .send { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin: 5px 3px; border-radius: 50%; background: var(--ios-blue); color: #fff; transition: transform 0.12s, opacity 0.12s; }
+      .composer textarea { flex: 1; min-height: 44px; max-height: 150px; padding: 12px 6px 12px 16px; border: 0; background: transparent; color: var(--ink); resize: none; outline: none; line-height: 1.3; font-size: 17px; }
+      .composer textarea::placeholder { color: var(--dim); }
+      .send { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin: 5px 3px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); transition: transform 0.12s, opacity 0.12s; }
       .send:disabled { opacity: 0; transform: scale(0.6); cursor: default; }
       .send:not(:disabled):active { transform: scale(0.94); }
       .send svg { width: 18px; height: 18px; stroke-width: 2.8; }
-      .menu { position: absolute; left: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 6; display: grid; min-width: 230px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,0.78); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 40px rgba(0,0,0,0.18); color: #000; }
-      .menu button { text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: #000; display: flex; align-items: center; gap: 12px; }
+      .menu { position: absolute; left: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 6; display: grid; min-width: 230px; padding: 6px; border-radius: 18px; background: rgba(31,35,44,0.86); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 0 0.5px rgba(255,255,255,0.08), 0 14px 40px rgba(0,0,0,0.5); color: var(--ink); }
+      .menu button { text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 12px; }
       .menu button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-      .menu button:hover { background: rgba(0,0,0,0.05); }
-      .menu button.danger { color: #ff3b30; }
+      .menu button:hover { background: rgba(255,255,255,0.07); }
+      .menu button.danger { color: var(--danger); }
       .toast { position: absolute; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; padding: 9px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
       .toast.show { opacity: 1; }
 
@@ -566,7 +567,7 @@
         </section>
 
         <button class="banner" id="banner" type="button" aria-label="새 메시지">
-          <div class="avatar" id="bannerAvatar">제</div>
+          <div class="nav"><div class="avatar" id="bannerAvatar">제</div><i class="appbadge"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 5 3.6 6.5L4.8 21l3.8-1.9c1.1.3 2.2.4 3.4.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg></i></div>
           <div class="noti-body"><div class="noti-top"><span class="noti-name" id="bannerName">제스테</span><span class="noti-time">지금</span></div><div class="noti-text" id="bannerText" style="-webkit-line-clamp:2"></div></div>
         </button>
         <div class="toast" id="toast"></div>
@@ -826,7 +827,7 @@
           void SCREENS[which].offsetWidth; SCREENS[which].classList.add("enter");
           if (which !== "photos") closeViewer();
           el.homebar.hidden = which === "lock" || which === "pass";
-          el.phone.classList.toggle("darktext", ["photos", "notes", "cal", "chat"].includes(which));
+          el.phone.classList.toggle("darktext", ["photos", "notes", "cal"].includes(which));
           el.sbTime.textContent = which === "lock" ? (settings.carrier || "SKT") : el.sbTime.dataset.t || el.sbTime.textContent;
           el.homebar.classList.toggle("dark", false);
           if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); setTimeout(() => el.input.focus(), 50); }
@@ -899,7 +900,6 @@
         }
         (function buildHome() {
           const g = el.appGrid;
-          g.appendChild(jesteWidget());
           ["chat", "photos"].forEach((id) => g.appendChild(appButton(id))); g.appendChild(photoWidget(0)); ["notes", "cal"].forEach((id) => g.appendChild(appButton(id)));
           g.appendChild(photoWidget(1)); ["clock", "calc", "lock", "settings"].forEach((id) => g.appendChild(appButton(id)));
           ["chat", "notes", "photos", "settings"].forEach((id) => { const b = appButton(id); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
@@ -908,10 +908,12 @@
         function renderHome() {
           const last = chat.messages.filter((m) => (m.role === "assistant" || m.role === "user") && visible(m)).at(-1);
           const wa = $("widgetAvatar"), wn = $("widgetName"), wm = $("widgetMsg"), wt = $("widgetTime");
-          fillAvatar(wa, settings.avatar, settings.name); wn.textContent = settings.name; $("widgetLabel").textContent = settings.name;
+          if (wa) {
+            fillAvatar(wa, settings.avatar, settings.name); wn.textContent = settings.name; $("widgetLabel").textContent = settings.name;
+            if (last) { wm.textContent = (last.role === "user" ? "나: " : "") + splitBubbles(textOf(last)).join(" "); wm.className = "wm"; wt.textContent = relTime(last.ts); }
+            else { wm.textContent = apiKey ? "아직 대화가 없어요. 눌러서 시작해요." : "설정에서 API 키를 넣으면 시작할 수 있어요."; wm.className = "wm empty"; wt.textContent = ""; }
+          }
           const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread).length;
-          if (last) { wm.textContent = (last.role === "user" ? "나: " : "") + splitBubbles(textOf(last)).join(" "); wm.className = "wm"; wt.textContent = relTime(last.ts); }
-          else { wm.textContent = apiKey ? "아직 대화가 없어요. 눌러서 시작해요." : "설정에서 API 키를 넣으면 시작할 수 있어요."; wm.className = "wm empty"; wt.textContent = ""; }
           document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread; b.textContent = unread; });
           const pool = widgetPool();
           el.appGrid.querySelectorAll(".wgt.small").forEach((w) => { const i = settings.widgetPhotos[Number(w.dataset.slot)] || 0; const src = pool[i % pool.length] || ""; const img = w.querySelector("img"); if (img.getAttribute("src") !== src) img.src = src; });
@@ -972,11 +974,14 @@
         }
         function hideBanner() { el.banner.classList.remove("show"); }
         el.banner.onclick = () => { hideBanner(); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); };
+        (() => { let y0 = null; el.banner.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true }); el.banner.addEventListener("touchmove", (e) => { if (y0 !== null && y0 - e.touches[0].clientY > 24) { y0 = null; hideBanner(); } }, { passive: true }); })();
         function notifyArrival(m) {
-          if (view !== "chat") { m.unread = true; chat.unread = (chat.unread || 0) + 1; saveChat(); renderNotis(); if (view === "home") renderHome(); if (view !== "lock" && view !== "pass") showBanner(m); }
+          if (view !== "chat") { m.unread = true; chat.unread = (chat.unread || 0) + 1; saveChat(); renderNotis(); if (view === "home") renderHome(); if (view !== "pass") showBanner(m); }
           if (settings.sound && (view !== "chat" || document.hidden)) chime();
           if (settings.notify && document.hidden && "Notification" in window && Notification.permission === "granted") {
-            try { const n = new Notification(settings.name, { body: splitBubbles(textOf(m))[0], icon: settings.avatar || "icon-192.png", tag: "jeste" }); n.onclick = () => { window.focus(); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); n.close(); }; } catch {}
+            const opts = { body: splitBubbles(textOf(m)).join("\n"), icon: settings.avatar || "icon-192.png", badge: "icon-192.png", tag: "jeste-" + m.ts, renotify: true };
+            const fallback = () => { try { const n = new Notification(settings.name, opts); n.onclick = () => { window.focus(); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); n.close(); }; } catch {} };
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then((reg) => reg ? reg.showNotification(settings.name, opts).catch(fallback) : fallback()).catch(fallback); else fallback();
           }
         }
         let audioCtx;
@@ -1319,7 +1324,7 @@
         function renderThemes() { el.themes.innerHTML = ""; THEMES.forEach(([id, label, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingTheme === id ? " on" : ""); b.style.background = hex; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => { pendingTheme = id; renderThemes(); }; el.themes.appendChild(b); }); }
         function renderAccents() { el.accents.innerHTML = ""; ACCENTS.forEach(([id, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : ""); b.style.background = hex; b.setAttribute("aria-label", id); b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); }; el.accents.appendChild(b); }); }
         function openSheet(first) { el.phone.classList.add("darktext"); fillForm(); renderPresets(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
-        function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); el.phone.classList.toggle("darktext", ["photos", "notes", "cal", "chat"].includes(view)); }
+        function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); el.phone.classList.toggle("darktext", ["photos", "notes", "cal"].includes(view)); }
         async function applyForm() {
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
@@ -1400,6 +1405,8 @@
         idbAll().then((ps) => { userPhotos = ps.sort((a, b) => b.ts - a.ts); renderHome(); });
         render(); autosize(); show("lock");
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "open-chat") { if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); } });
+        if (location.hash === "#chat") { history.replaceState(null, "", location.pathname); setTimeout(() => tryUnlock("chat"), 300); }
         window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__installPrompt = e; const b = $("installBtn"); if (b) b.hidden = false; });
         $("installBtn").onclick = async () => { const p = window.__installPrompt; if (!p) return; p.prompt(); await p.userChoice; window.__installPrompt = null; $("installBtn").hidden = true; };
         if (!apiKey) { show("home"); openSheet(true); }
