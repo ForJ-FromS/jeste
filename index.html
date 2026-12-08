@@ -11,7 +11,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Nunito:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
     <title>Jeste Phone</title>
     <style>
       :root {
@@ -20,9 +20,10 @@
         --line: #22262f; --line-2: #2b303c; --ink: #e8eaf0; --muted: #7f8797; --dim: #5f6878;
         --accent: #ffd36e; --accent-ink: #14110a; --incoming: #222733; --danger: #ff8b8b;
         --ios-blue: #0a84ff; --ios-bg: #000; --ios-card: #1c1c1e; --ios-card-2: #2c2c2e; --ios-sep: #38383a; --ios-sub: #8e8e93;
-        --sb: 47px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+        --sb: 59px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
       }
       @media (display-mode: standalone) { :root { --sb: 0px; } .statusbar { display: none !important; } }
+      @media (max-width: 699px) { :root { --sb: 48px; } }
       * { box-sizing: border-box; }
       html, body { height: 100%; }
       html { background: var(--page); }
@@ -50,7 +51,9 @@
       .wall { background: #000 center / cover no-repeat; }
 
       /* ===== status bar ===== */
-      .statusbar { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--sb) + env(safe-area-inset-top)); z-index: 35; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 32px 12px 36px; font-size: 17px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35); letter-spacing: -0.01em; }
+      .statusbar { position: absolute; top: env(safe-area-inset-top); left: 0; right: 0; height: 59px; z-index: 35; pointer-events: none; display: grid; grid-template-columns: 1fr 126px 1fr; align-items: center; font-size: 17px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35); letter-spacing: -0.01em; }
+      .statusbar > * { display: flex; justify-content: center; }
+      @media (max-width: 699px) { .statusbar { grid-template-columns: 1fr 1fr; padding: 0 22px; height: 48px; } .statusbar > :first-child { justify-content: flex-start; } .statusbar > :last-child { justify-content: flex-end; } .statusbar > :nth-child(2) { display: none; } }
       .statusbar .ic { display: flex; align-items: center; gap: 6px; }
       .statusbar svg { height: 12px; width: auto; fill: #fff; }
       .statusbar .ic { gap: 7px; }
@@ -64,7 +67,7 @@
       .lock { color: #fff; cursor: pointer; padding-top: calc(var(--sb) + env(safe-area-inset-top)); user-select: none; }
       .lock .lockicon { text-align: center; margin-top: 8px; opacity: 0.9; }
       .lock .lockicon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
-      .lock .date { text-align: center; font-size: 22px; font-weight: 600; margin-top: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+      .lock .date { text-align: center; font-size: 17px; font-weight: 600; margin-top: 8px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
       .lock .time { color: #fff; text-align: center; font-size: 96px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin-top: 0; text-shadow: 0 2px 20px rgba(0,0,0,0.3); font-variant-numeric: tabular-nums; }
       .notis { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; margin: 26px 12px 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
       .notis::-webkit-scrollbar { display: none; }
@@ -102,74 +105,57 @@
       .pass .foot { display: flex; justify-content: space-between; width: 273px; margin-top: 34px; font-size: 17px; }
       .pass .foot button { color: #fff; padding: 8px; }
 
+      /* ===== theme (icon tint, widget material) ===== */
+      .phone { --ico: #8593a8; --glyph: #f6f8fb; --wbg: rgba(238,242,247,0.84); --wtext: #26303d; --wsub: rgba(38,48,61,0.6); --lockmat: rgba(255,255,255,0.16); }
+      .phone.dark-mat { --wbg: rgba(28,30,36,0.74); --wtext: #f2f3f5; --wsub: rgba(242,243,245,0.6); }
+      .lock .time.serif { font-family: "Playfair Display", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+      .lock .time.rounded { font-family: "Nunito", ui-rounded, "Noto Sans KR", sans-serif; font-weight: 700; }
+      .lock .time.mono { font-family: "Space Mono", ui-monospace, monospace; font-weight: 700; letter-spacing: -0.06em; font-size: 84px; }
+      .lockwidgets { display: flex; justify-content: center; gap: 18px; margin-top: 14px; }
+      .lw { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 11px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+      .lw .ring { width: 54px; height: 54px; border-radius: 50%; background: var(--lockmat); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: grid; place-items: center; position: relative; font-size: 15px; font-weight: 600; }
+      .lw .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#fff var(--p, 0%), rgba(255,255,255,0.22) 0); -webkit-mask: radial-gradient(circle, transparent 23px, #000 24px); mask: radial-gradient(circle, transparent 23px, #000 24px); }
+      .lw .ring.plain::before { display: none; }
+      .lw .ring small { font-size: 9px; font-weight: 600; opacity: 0.8; }
+      .lw .ring .stack { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 2px; }
       /* ===== home ===== */
-      .home { color: #fff; padding: calc(var(--sb) + env(safe-area-inset-top) + 6px) 20px calc(22px + env(safe-area-inset-bottom)); user-select: none; }
-      .widget { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: rgba(28,28,32,0.62); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.07); text-align: left; color: #fff; width: 100%; margin: 8px 0 22px; }
-      .widget .avatar { width: 54px; height: 54px; font-size: 20px; border-radius: 12px; }
-      .widget .avatar img { border-radius: 12px; }
-      .widget .wb { flex: 1; min-width: 0; }
-      .widget .wt { display: flex; justify-content: space-between; align-items: baseline; }
-      .widget .wt b { font-size: 15px; font-weight: 600; }
-      .widget .wt span { font-size: 11px; opacity: 0.55; }
-      .widget .wm { margin-top: 3px; font-size: 15px; line-height: 1.4; opacity: 0.9; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .widget .wm.empty { opacity: 0.55; }
-      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 6px; padding: 0 7px; }
-      .app { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.6); position: relative; }
-      .app .ico { position: relative; width: 60px; height: 60px; border-radius: 13.5px; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15); overflow: hidden; }
-      .app .ico svg { width: 34px; height: 34px; }
-      .app:active .ico { filter: brightness(0.7); }
-      .ico.msg { background: linear-gradient(160deg, #ffe08a, #f0b53a); color: #2b1d05; }
-      .ico.photos { background: #fff; }
-      .ico.photos .flower { width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(from 0deg, #ff6b6b, #ffb84d, #fff04d, #7dff6b, #4dd9ff, #6b8bff, #c86bff, #ff6bcf, #ff6b6b); filter: blur(0.3px); }
-      .ico.photos .flower::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fff 0, #fff 7px, transparent 8px), conic-gradient(from 0deg, transparent 0 10deg, rgba(255,255,255,0.35) 15deg 22deg, transparent 25deg 45deg, rgba(255,255,255,0.35) 50deg 57deg, transparent 60deg 80deg, rgba(255,255,255,0.35) 85deg 92deg, transparent 95deg 115deg, rgba(255,255,255,0.35) 120deg 127deg, transparent 130deg 150deg, rgba(255,255,255,0.35) 155deg 162deg, transparent 165deg 185deg, rgba(255,255,255,0.35) 190deg 197deg, transparent 200deg 220deg, rgba(255,255,255,0.35) 225deg 232deg, transparent 235deg 255deg, rgba(255,255,255,0.35) 260deg 267deg, transparent 270deg 290deg, rgba(255,255,255,0.35) 295deg 302deg, transparent 305deg 325deg, rgba(255,255,255,0.35) 330deg 337deg, transparent 340deg); }
-      .ico.notes { background: #fff; flex-direction: column; display: flex; align-items: stretch; }
-      .ico.notes .top { height: 16px; background: #ffd60a; }
-      .ico.notes .lines { flex: 1; background: repeating-linear-gradient(180deg, transparent 0 9px, #d8d8dc 9px 10px); margin: 8px 10px 6px; }
-      .ico.cal { background: #fff; color: #000; flex-direction: column; display: flex; align-items: stretch; }
-      .ico.cal .dow { text-align: center; font-size: 11px; font-weight: 600; color: #ff3b30; padding-top: 7px; text-transform: uppercase; }
-      .ico.cal .dnum { text-align: center; font-size: 32px; font-weight: 300; line-height: 1; margin-top: 1px; letter-spacing: -0.03em; }
-      .ico.clock { background: #000; }
-      .ico.clock svg { width: 54px; height: 54px; }
-      .ico.calc { background: #1c1c1e; }
-      .ico.calc .g { display: grid; grid-template-columns: repeat(3, 10px); gap: 4px; }
-      .ico.calc .g i { width: 10px; height: 10px; border-radius: 50%; background: #636366; }
-      .ico.calc .g i:nth-child(3n) { background: #ff9f0a; }
-      .ico.calc .g i:nth-child(1), .ico.calc .g i:nth-child(2) { background: #a5a5a5; }
-      .ico.set { background: linear-gradient(180deg, #9a9aa0, #636369); color: #fff; }
+      .home { color: #fff; padding: calc(var(--sb) + env(safe-area-inset-top) + 2px) 24px calc(22px + env(safe-area-inset-bottom)); user-select: none; overflow-y: auto; scrollbar-width: none; }
+      .home::-webkit-scrollbar { display: none; }
+      .home.soft::before { content: ""; position: absolute; inset: -24px; background: inherit; filter: blur(14px) brightness(0.82) saturate(0.9); z-index: 0; pointer-events: none; }
+      .home.soft > * { position: relative; z-index: 1; }
+      .hgrid { display: grid; grid-template-columns: repeat(4, 60px); grid-auto-rows: 80px; column-gap: calc((100% - 240px) / 3); row-gap: 24px; justify-content: space-between; }
+      .app { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.005em; text-shadow: 0 1px 3px rgba(0,0,0,0.55); position: relative; width: 60px; }
+      .app .lbl { width: 76px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px; }
+      .app .ico { position: relative; width: 60px; height: 60px; border-radius: 13.5px; display: grid; place-items: center; background: var(--ico); color: var(--glyph); box-shadow: 0 1px 2px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18); overflow: hidden; transition: filter 0.1s; }
+      .app .ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .app .ico .num { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 500; padding-top: 8px; letter-spacing: -0.02em; }
+      .app .ico .dow { position: absolute; top: 9px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.85; }
+      .app:active .ico { filter: brightness(0.75); }
       .badge { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); text-shadow: none; }
-      .pagedots { display: flex; justify-content: center; gap: 8px; margin-top: auto; padding: 12px 0 10px; }
-      .pagedots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+      .wgt { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 11px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.55); min-width: 0; }
+      .wgt.small { grid-column: span 2; grid-row: span 2; }
+      .wgt.medium { grid-column: span 4; grid-row: span 2; }
+      .wgt .wbox { flex: 1; width: 100%; border-radius: 22px; overflow: hidden; position: relative; background: var(--wbg); backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3); box-shadow: 0 1px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.25); text-align: left; color: var(--wtext); }
+      .wgt .wbox img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .wgt .wbox:active { filter: brightness(0.85); }
+      .wgt .lbl { line-height: 14px; }
+      .jw { display: flex; gap: 14px; align-items: center; padding: 16px; height: 100%; }
+      .jw .avatar { width: 62px; height: 62px; border-radius: 16px; font-size: 22px; border: 0; background: rgba(0,0,0,0.08); color: var(--wtext); }
+      .jw .avatar img { border-radius: 18px; }
+      .jw .wb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      .jw .wt { display: flex; justify-content: space-between; align-items: baseline; }
+      .jw .wt b { font-size: 15px; font-weight: 600; }
+      .jw .wt span { font-size: 12px; color: var(--wsub); }
+      .jw .wm { font-size: 15px; line-height: 1.35; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .jw .wm.empty { color: var(--wsub); }
+      .pagedots { display: flex; justify-content: center; gap: 9px; margin-top: auto; padding: 18px 0 12px; }
+      .pagedots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.45); }
       .pagedots i.on { background: #fff; }
-      .search { align-self: center; padding: 6px 12px; border-radius: 999px; font-weight: 500; background: rgba(40,40,46,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 14px; opacity: 0.95; }
-      .search svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.2; }
-      .dock { display: flex; justify-content: space-around; padding: 18px 10px; border-radius: 34px; background: rgba(40,40,46,0.5); backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; }
+      .search { align-self: center; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--lockmat); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 5px; margin-bottom: 14px; }
+      .search svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2.4; }
+      .dock { display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; padding: 17px 20px; border-radius: 34px; background: var(--lockmat); backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3); margin: 0 -8px 10px; }
       .dock .app { gap: 0; }
 
-      .screen.enter { animation: appIn 0.22s ease-out; }
-      @keyframes appIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-      .ico.lockapp { background: linear-gradient(180deg, #2c2c2e, #111); color: #fff; }
-      .ico.lockapp svg { fill: none; stroke: currentColor; stroke-width: 2; }
-      /* photos app */
-      .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 -16px; }
-      .pgrid button { aspect-ratio: 1; overflow: hidden; background: #1c1c1e; position: relative; }
-      .pgrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .pgrid .mine { position: absolute; left: 6px; top: 6px; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; }
-      .viewer { position: absolute; inset: 0; z-index: 8; background: #000; display: flex; flex-direction: column; padding-top: calc(var(--sb) + env(safe-area-inset-top)); }
-      .viewer .vtop { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; color: var(--ios-blue); font-size: 16px; }
-      .viewer .vtop span { color: #fff; font-size: 14px; }
-      .viewer .vtop button { padding: 6px; color: var(--ios-blue); }
-      .viewer .vtop button.del { color: #ff453a; }
-      .viewer .vstage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
-      .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
-      .viewer .vnav { position: absolute; top: 50%; width: 44px; height: 64px; margin-top: -32px; color: #fff; font-size: 40px; opacity: 0.55; }
-      .viewer .vnav:hover { opacity: 1; }
-      .viewer .vnav.prev { left: 2px; } .viewer .vnav.next { right: 2px; }
-      .viewer .vbot { display: flex; gap: 10px; justify-content: center; padding: 14px 16px calc(40px + env(safe-area-inset-bottom)); }
-      .viewer .vbot button { padding: 10px 16px; border-radius: 12px; background: var(--ios-card-2); color: #fff; font-size: 14px; font-weight: 500; }
-      .viewer .vbot button.on { background: var(--accent); color: var(--accent-ink); }
-      .notelist .nt .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); margin-right: 6px; vertical-align: 2px; font-weight: 700; }
-      .notelist .row.jeste { border-left: 3px solid var(--accent); }
-      .noteedit .nts b { color: var(--accent); margin-right: 6px; }
       /* ===== banner ===== */
       .banner { position: absolute; top: calc(var(--sb) + env(safe-area-inset-top) + 4px); left: 10px; right: 10px; z-index: 50; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 22px; background: rgba(40,40,46,0.72); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.1); color: #fff; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.4); transform: translateY(-200%); visibility: hidden; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), visibility 0s 0.35s; }
       .banner.show { transform: none; visibility: visible; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1); }
@@ -178,14 +164,14 @@
 
       /* ===== app chrome ===== */
       .appscreen { background: var(--ios-bg); color: #fff; padding-top: calc(var(--sb) + env(safe-area-inset-top)); }
-      .appbar { display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px; min-height: 44px; }
+      .appbar { display: flex; align-items: center; gap: 4px; padding: 0 8px; height: 44px; }
       .appbar .back { display: flex; align-items: center; gap: 3px; color: var(--ios-blue); font-size: 17px; padding: 6px 8px 6px 2px; }
       .appbar .back svg { width: 12px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
       .appbar h1 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
       .appbar .spacer { width: 60px; }
       .appbar .act { color: var(--ios-blue); font-size: 17px; padding: 6px 8px; min-width: 60px; text-align: right; }
       .appbody { flex: 1; overflow-y: auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
-      .bigtitle { font-size: 34px; font-weight: 700; margin: 2px 0 14px; letter-spacing: -0.02em; }
+      .bigtitle { font-size: 34px; font-weight: 700; margin: 6px 0 14px; letter-spacing: -0.02em; line-height: 41px; }
       .group { background: var(--ios-card); border-radius: 10px; overflow: hidden; margin-bottom: 22px; }
       .row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 44px; border-bottom: 0.5px solid var(--ios-sep); font-size: 17px; width: 100%; text-align: left; color: #fff; }
       .row:last-child { border-bottom: 0; }
@@ -368,7 +354,7 @@
       <div class="phone" id="phone">
         <div class="island"></div>
         <div class="statusbar" id="statusbar">
-          <span id="sbTime">9:41</span>
+          <span><span id="sbTime">9:41</span></span><span></span>
           <span class="ic">
             <svg viewBox="0 0 20 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
             <svg viewBox="0 0 16 12"><path d="M8 11.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zM4.8 7.4a4.6 4.6 0 0 1 6.4 0l-1.2 1.2a2.9 2.9 0 0 0-4 0zM2.2 4.8a8.2 8.2 0 0 1 11.6 0l-1.2 1.2a6.5 6.5 0 0 0-9.2 0zM0 2.4a11.4 11.4 0 0 1 16 0l-1.2 1.2a9.7 9.7 0 0 0-13.6 0z"/></svg>
@@ -381,6 +367,7 @@
           <div class="lockicon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
           <div class="date" id="lockDate"></div>
           <div class="time" id="lockTime">9:41</div>
+          <div class="lockwidgets" id="lockWidgets"></div>
           <div class="notis" id="notis"></div>
           <div class="bottom">
             <span class="round"><svg viewBox="0 0 24 24"><path d="M9 3h6l2 5-1 2v11H8V10L7 8z"/><path d="M12 13v3"/></svg></span>
@@ -401,11 +388,7 @@
 
         <!-- ===== home ===== -->
         <section class="screen wall home" id="homeScreen" hidden>
-          <button class="widget" id="widget" type="button">
-            <div class="avatar" id="widgetAvatar">제</div>
-            <div class="wb"><div class="wt"><b id="widgetName">제스테</b><span id="widgetTime"></span></div><div class="wm" id="widgetMsg"></div></div>
-          </button>
-          <div class="grid" id="appGrid"></div>
+          <div class="hgrid" id="appGrid"></div>
           <div class="pagedots"><i class="on"></i><i></i></div>
           <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</div>
           <nav class="dock" id="dock"></nav>
@@ -559,7 +542,13 @@
               <div class="field"><label for="fExamples">말투 예시</label><textarea id="fExamples"></textarea></div>
               <label class="toggle"><input id="fActions" type="checkbox" /> 행동 묘사 허용 (*소매를 툭 건드린다* 같은 지문)</label>
             </div>
-            <div class="card"><h3>포인트 색</h3><div class="accents" id="accents"></div></div>
+            <div class="card">
+              <h3>테마</h3>
+              <div class="field"><label>아이콘 · 위젯 색</label><div class="accents" id="themes"></div><p class="help">배경 사진 톤에 맞춰 골라요. 아이콘은 한 가지 색으로 통일돼요.</p></div>
+              <label class="toggle"><input id="fHomeBlur" type="checkbox" /> 홈 화면 배경 흐리게 (아이콘이 잘 보여요)</label>
+              <div class="field"><label for="fClockFont">잠금 화면 시계 글꼴</label><select id="fClockFont"><option value="default">기본</option><option value="serif">세리프</option><option value="rounded">라운드</option><option value="mono">모노</option></select></div>
+              <div class="field"><label>채팅 포인트 색</label><div class="accents" id="accents"></div></div>
+            </div>
             <div class="card">
               <h3>백업</h3>
               <div class="btn-row"><button class="btn light" id="exportSettings" type="button">설정 내보내기</button><label class="btn light" for="importSettings">설정 가져오기</label><input id="importSettings" type="file" accept="application/json" hidden /><button class="btn light" id="restoreDefaults" type="button">기본 캐릭터로 되돌리기</button></div>
@@ -592,6 +581,10 @@
         const PHOTOS = Array.from({ length: 13 }, (_, i) => `photos/p${String(i + 1).padStart(2, "0")}.jpg`);
         const THUMB = (src) => src.startsWith("photos/p") ? src.replace("photos/p", "photos/t") : src;
         const DEFAULT_LOCK = "photos/p13.jpg", DEFAULT_HOME = "photos/p08.jpg";
+        const THEMES = [
+          ["slate", "슬레이트", "#8593a8", "#f6f8fb", false], ["dusty", "더스티 블루", "#a3b1c6", "#ffffff", false], ["mocha", "모카", "#a89482", "#fff8f2", false],
+          ["sage", "세이지", "#98a594", "#f7faf5", false], ["grey", "그레이", "#9b9ca2", "#ffffff", false], ["charcoal", "차콜", "#3a3d44", "#e9eaee", true], ["night", "미드나잇", "#22262f", "#ffd36e", true],
+        ];
 
         const DEFAULT_SETTINGS = {
           name: "제스테", user: "윤설아", status: "서울본부 · 온라인", greeting: "…왔어?",
@@ -657,12 +650,12 @@
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5,
+          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true,
         };
 
         const $ = (id) => document.getElementById(id);
         const el = {};
-        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","widget","widgetAvatar","widgetName","widgetTime","widgetMsg","appGrid","dock","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","fAutolock","photoGrid","viewer","vImg","vCount","vDel","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
+        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","appGrid","dock","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","fAutolock","photoGrid","viewer","vImg","vCount","vDel","lockWidgets","themes","fClockFont","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
 
         // ---------- state ----------
         const storedSettings = loadJSON(KEY_SETTINGS, {});
@@ -699,6 +692,7 @@
         function toast(msg) { el.toast.textContent = msg; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200); }
         function fillAvatar(node, src, name) { const dot = node.querySelector(".dot"); node.innerHTML = ""; if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; node.appendChild(img); } else node.textContent = initials(name); if (dot) node.appendChild(dot); }
         function applyAccent(id) { const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0]; el.phone.style.setProperty("--accent", a[1]); el.phone.style.setProperty("--accent-ink", a[2]); }
+        function applyTheme(id) { const t = THEMES.find((x) => x[0] === id) || THEMES[0]; el.phone.style.setProperty("--ico", t[2]); el.phone.style.setProperty("--glyph", t[3]); el.phone.classList.toggle("dark-mat", t[4]); el.homeScreen.classList.toggle("soft", !!settings.homeBlur); el.lockTime.className = "time" + (settings.clockFont && settings.clockFont !== "default" ? " " + settings.clockFont : ""); }
         const wallCSS = (v) => v.startsWith("preset:") ? (PRESETS[v.slice(7)] || PRESETS.aurora) : `url("${v}")`;
         function applyWalls() { el.lockScreen.style.backgroundImage = wallCSS(wallLock); el.passScreen.style.backgroundImage = wallCSS(wallLock); el.homeScreen.style.backgroundImage = wallCSS(wallHome); el.prevLock.style.backgroundImage = wallCSS(wallLock); el.prevHome.style.backgroundImage = wallCSS(wallHome); renderPresets(); }
 
@@ -707,9 +701,9 @@
           const d = new Date(); const t = `${d.getHours()}:${pad(d.getMinutes())}`;
           el.sbTime.textContent = t; el.lockTime.textContent = t; el.prevLock.dataset.time = t;
           el.lockDate.textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
-          const dn = document.querySelector(".ico.cal .dnum"), dw = document.querySelector(".ico.cal .dow"); if (dn) { dn.textContent = d.getDate(); dw.textContent = DAYS[d.getDay()] + "요일"; }
+          document.querySelectorAll("[data-dnum]").forEach((x) => { x.textContent = d.getDate(); }); document.querySelectorAll("[data-dow]").forEach((x) => { x.textContent = DAYS[d.getDay()] + "요일"; });
         }
-        if (navigator.getBattery) navigator.getBattery().then((b) => { const set = () => { el.batFill.style.width = Math.round(b.level * 100) + "%"; el.batFill.style.background = b.charging ? "#30d158" : b.level < 0.2 ? "#ff453a" : "#fff"; }; set(); b.addEventListener("levelchange", set); b.addEventListener("chargingchange", set); }).catch(() => {});
+        if (navigator.getBattery) navigator.getBattery().then((b) => { const set = () => { batteryLevel = b.level; el.batFill.style.width = Math.round(b.level * 100) + "%"; el.batFill.style.background = b.charging ? "#30d158" : b.level < 0.2 ? "#ff453a" : "#fff"; }; set(); b.addEventListener("levelchange", set); b.addEventListener("chargingchange", set); }).catch(() => {});
 
         // ---------- system prompt ----------
         function buildSystem() {
@@ -781,41 +775,70 @@
         el.lockScreen.addEventListener("touchend", (e) => { if (touchY !== null && touchY - e.changedTouches[0].clientY > 50) tryUnlock("home"); touchY = null; });
 
         // ---------- home ----------
+        const G = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
         const APPS = [
-          { id: "chat", label: "메신저", cls: "msg", html: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>` },
-          { id: "photos", label: "사진", cls: "photos", html: `<div class="flower"></div>` },
-          { id: "notes", label: "메모", cls: "notes", html: `<div class="top"></div><div class="lines"></div>` },
-          { id: "cal", label: "캘린더", cls: "cal", html: `<div class="dow">화요일</div><div class="dnum">8</div>` },
-          { id: "clock", label: "시계", cls: "clock", html: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff"/><g stroke="#000" stroke-width="2" stroke-linecap="round"><line x1="30" y1="30" x2="30" y2="14"/><line x1="30" y1="30" x2="40" y2="30"/></g><line id="icoSec" x1="30" y1="34" x2="30" y2="10" stroke="#ff9f0a" stroke-width="1.2"/><circle cx="30" cy="30" r="1.8" fill="#ff9f0a"/></svg>` },
-          { id: "calc", label: "계산기", cls: "calc", html: `<div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>` },
-          { id: "lock", label: "잠금", cls: "lockapp", html: `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>` },
-          { id: "settings", label: "설정", cls: "set", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>` },
+          { id: "chat", label: "메신저", html: G('<path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 2 1.1 3.8 2.8 5L5.5 19.5l3.7-1.8c.9.2 1.8.3 2.8.3 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5z"/>') },
+          { id: "photos", label: "사진", html: G('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.2 3 2.7 3.2-3.5L20 16.5"/>') },
+          { id: "notes", label: "메모", html: G('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>') },
+          { id: "cal", label: "캘린더", html: `<span class="dow" data-dow></span><span class="num" data-dnum></span>` },
+          { id: "clock", label: "시계", html: G('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>') },
+          { id: "calc", label: "계산기", html: G('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7"/><circle cx="9" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="15" cy="12" r=".6" fill="currentColor"/><circle cx="9" cy="16" r=".6" fill="currentColor"/><circle cx="12" cy="16" r=".6" fill="currentColor"/><circle cx="15" cy="16" r=".6" fill="currentColor"/>') },
+          { id: "lock", label: "잠금", html: G('<rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>') },
+          { id: "settings", label: "설정", html: G('<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/>') },
         ];
-        function appButton(a) {
-          const b = document.createElement("button"); b.type = "button"; b.className = "app"; b.dataset.app = a.id;
-          b.innerHTML = `<span class="ico ${a.cls}">${a.html}${a.id === "chat" ? '<span class="badge" data-badge hidden></span>' : ""}</span><span class="lbl">${a.label}</span>`;
+        function appButton(id) {
+          const a = APPS.find((x) => x.id === id); const b = document.createElement("button"); b.type = "button"; b.className = "app"; b.dataset.app = a.id;
+          b.innerHTML = `<span class="ico">${a.html}${a.id === "chat" ? '<span class="badge" data-badge hidden></span>' : ""}</span><span class="lbl">${a.label}</span>`;
           b.onclick = () => openApp(a.id); return b;
         }
-        APPS.forEach((a) => el.appGrid.appendChild(appButton(a)));
-        ["chat", "notes", "photos", "settings"].forEach((id) => { const a = APPS.find((x) => x.id === id); const b = appButton(a); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
+        function photoWidget(slot) {
+          const w = document.createElement("button"); w.type = "button"; w.className = "wgt small";
+          w.innerHTML = `<span class="wbox"><img alt="" /></span><span class="lbl">사진</span>`;
+          w.onclick = () => { const list = widgetPool(); if (!list.length) return; const wp = settings.widgetPhotos.slice(); wp[slot] = ((wp[slot] || 0) + 1) % list.length; settings.widgetPhotos = wp; saveSettings(); renderHome(); };
+          w.dataset.slot = slot; return w;
+        }
+        const widgetPool = () => [...userPhotos.map((p) => p.data), ...PHOTOS];
+        function jesteWidget() {
+          const w = document.createElement("button"); w.type = "button"; w.className = "wgt medium";
+          w.innerHTML = `<span class="wbox"><span class="jw"><span class="avatar" id="widgetAvatar">제</span><span class="wb"><span class="wt"><b id="widgetName"></b><span id="widgetTime"></span></span><span class="wm" id="widgetMsg"></span></span></span></span><span class="lbl" id="widgetLabel">메신저</span>`;
+          w.onclick = () => show("chat"); return w;
+        }
+        (function buildHome() {
+          const g = el.appGrid;
+          ["chat", "photos"].forEach((id) => g.appendChild(appButton(id))); g.appendChild(photoWidget(0)); ["notes", "cal"].forEach((id) => g.appendChild(appButton(id)));
+          g.appendChild(jesteWidget());
+          g.appendChild(photoWidget(1)); ["clock", "calc", "lock", "settings"].forEach((id) => g.appendChild(appButton(id)));
+          ["chat", "notes", "photos", "settings"].forEach((id) => { const b = appButton(id); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
+        })();
         function openApp(id) { if (id === "settings") { openSheet(!apiKey); return; } if (id === "lock") { lock(); return; } show(id); }
         function renderHome() {
           const last = chat.messages.filter((m) => (m.role === "assistant" || m.role === "user") && visible(m)).at(-1);
-          fillAvatar(el.widgetAvatar, settings.avatar, settings.name); el.widgetName.textContent = settings.name;
+          const wa = $("widgetAvatar"), wn = $("widgetName"), wm = $("widgetMsg"), wt = $("widgetTime");
+          fillAvatar(wa, settings.avatar, settings.name); wn.textContent = settings.name; $("widgetLabel").textContent = settings.name;
           const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread).length;
-          if (last) { el.widgetMsg.textContent = (last.role === "user" ? "나: " : "") + splitBubbles(textOf(last)).join(" "); el.widgetMsg.className = "wm"; el.widgetTime.textContent = relTime(last.ts); }
-          else { el.widgetMsg.textContent = apiKey ? "아직 대화가 없어요. 눌러서 시작해요." : "설정에서 API 키를 넣으면 시작할 수 있어요."; el.widgetMsg.className = "wm empty"; el.widgetTime.textContent = ""; }
+          if (last) { wm.textContent = (last.role === "user" ? "나: " : "") + splitBubbles(textOf(last)).join(" "); wm.className = "wm"; wt.textContent = relTime(last.ts); }
+          else { wm.textContent = apiKey ? "아직 대화가 없어요. 눌러서 시작해요." : "설정에서 API 키를 넣으면 시작할 수 있어요."; wm.className = "wm empty"; wt.textContent = ""; }
           document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread; b.textContent = unread; });
+          const pool = widgetPool();
+          el.appGrid.querySelectorAll(".wgt.small").forEach((w) => { const i = settings.widgetPhotos[Number(w.dataset.slot)] || 0; const src = pool[i % pool.length] || ""; const img = w.querySelector("img"); if (img.getAttribute("src") !== src) img.src = src; });
           tickClock();
         }
-        el.widget.onclick = () => show("chat");
         document.querySelectorAll("[data-home]").forEach((b) => { b.onclick = () => show("home"); });
-        el.homebar.onclick = () => { if (view === "chat" || view === "home") return show(view === "home" ? "home" : "home"); show("home"); };
+        el.homebar.onclick = () => show("home");
         $("powerBtn").onclick = lock;
-
+        let batteryLevel = null;
+        function renderLockWidgets() {
+          const d = new Date(); const items = [];
+          if (batteryLevel !== null) items.push({ p: Math.round(batteryLevel * 100), txt: `${Math.round(batteryLevel * 100)}<small>%</small>`, lbl: "배터리" });
+          items.push({ plain: true, txt: `<span class="stack"><small>${DAYS[d.getDay()]}</small>${d.getDate()}</span>`, lbl: `${d.getMonth() + 1}월` });
+          if (settings.anniversary) { const days = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(settings.anniversary + "T00:00:00")) / 86400000) + 1; items.push({ plain: true, txt: `<span class="stack"><small>D+</small>${days}</span>`, lbl: "함께" }); }
+          const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread).length;
+          items.push({ plain: true, txt: unread ? String(unread) : "·", lbl: settings.name });
+          el.lockWidgets.innerHTML = items.map((it) => `<span class="lw"><span class="ring${it.plain ? " plain" : ""}" style="--p:${it.p || 0}%">${it.txt}</span>${it.lbl}</span>`).join("");
+        }
         // ---------- notifications ----------
         function renderNotis() {
-          el.notis.innerHTML = "";
+          renderLockWidgets(); el.notis.innerHTML = "";
           const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread);
           document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread.length; b.textContent = unread.length; });
           unread.slice().reverse().forEach((m) => {
@@ -848,7 +871,7 @@
 
         // ---------- chat rendering ----------
         function render() {
-          applyAccent(settings.accent); applyWalls();
+          applyAccent(settings.accent); applyTheme(settings.theme); applyWalls();
           el.headName.textContent = settings.name || "캐릭터"; el.headStatus.textContent = settings.status || "온라인";
           fillAvatar(el.headAvatar, settings.avatar, settings.name); document.title = `${settings.name || "Jeste"} Phone`;
           renderThread(); renderNotis(); renderHome();
@@ -1091,7 +1114,6 @@
         function startClockApp() { el.ddayDate.value = settings.anniversary || ""; clockTick(); clearInterval(clockTimer); clockTimer = setInterval(clockTick, 250); }
         function stopClockApp() { clearInterval(clockTimer); clockTimer = null; }
         el.ddayDate.onchange = () => { settings.anniversary = el.ddayDate.value; saveSettings(); clockTick(); };
-        setInterval(() => { const s = $("icoSec"); if (s && view === "home") s.setAttribute("transform", `rotate(${new Date().getSeconds() * 6} 30 30)`); }, 1000);
 
         // ---------- calculator ----------
         const calc = { cur: "0", prev: null, op: null, fresh: true };
@@ -1116,16 +1138,18 @@
           el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation; el.fMemory.value = settings.memory;
           el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status; el.fActions.checked = !!settings.actions;
           el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
-          pendingAvatar = settings.avatar; pendingAccent = settings.accent;
-          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); el.testStatus.textContent = ""; el.testStatus.className = "status";
+          pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false;
+          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
+        let pendingTheme = settings.theme;
+        function renderThemes() { el.themes.innerHTML = ""; THEMES.forEach(([id, label, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingTheme === id ? " on" : ""); b.style.background = hex; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => { pendingTheme = id; renderThemes(); }; el.themes.appendChild(b); }); }
         function renderAccents() { el.accents.innerHTML = ""; ACCENTS.forEach(([id, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : ""); b.style.background = hex; b.setAttribute("aria-label", id); b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); }; el.accents.appendChild(b); }); }
         function openSheet(first) { fillForm(); renderPresets(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
         function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); }
         async function applyForm() {
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
-          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value) };
+          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked };
           const newKey = el.fKey.value.trim(); if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
           if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -1145,7 +1169,7 @@
           img.onerror = () => { URL.revokeObjectURL(url); toast("이미지를 읽을 수 없어요"); }; img.src = url;
         }
         function exportChat() { const name = settings.name || "캐릭터"; const me = settings.user || "나"; const lines = chat.messages.filter((m) => m.role !== "notice" && visible(m)).map((m) => { const d = new Date(m.ts); return `[${m.role === "user" ? me : name}] ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}\n${textOf(m)}\n`; }); download(`${name}-대화-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n"), "text/plain"); }
-        const SETTING_KEYS = ["name", "user", "persona", "relation", "memory", "examples", "greeting", "status", "actions", "avatar", "accent", "initiative", "sound", "anniversary"];
+        const SETTING_KEYS = ["name", "user", "persona", "relation", "memory", "examples", "greeting", "status", "actions", "avatar", "accent", "initiative", "sound", "anniversary", "theme", "clockFont"];
         function exportSettings() { download(`${settings.name || "character"}-설정.json`, JSON.stringify({ version: 2, settings: pick(settings, SETTING_KEYS) }, null, 2), "application/json"); }
         function importSettings(file) { if (!file) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); const s = j.settings || j; settings = { ...settings, ...pick(s, SETTING_KEYS) }; if (!ACCENTS.some(([id]) => id === settings.accent)) settings.accent = "gold"; saveSettings(); fillForm(); render(); toast("설정을 불러왔어요"); } catch { toast("설정 파일을 읽을 수 없어요"); } }; r.readAsText(file); }
         function pick(obj, keys) { const o = {}; keys.forEach((k) => { if (k in obj) o[k] = obj[k]; }); return o; }
@@ -1158,7 +1182,7 @@
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
           saveChat(); renderThread(); await respond();
         }
-        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
 
         // ---------- auto lock ----------
         let lastActive = Date.now();
@@ -1199,6 +1223,7 @@
         // ---------- boot ----------
         if (!chat.messages.length && settings.greeting && !localStorage.getItem(KEY_CHAT)) { chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); }
         tickClock(); setInterval(tickClock, 10000);
+        idbAll().then((ps) => { userPhotos = ps.sort((a, b) => b.ts - a.ts); renderHome(); });
         render(); autosize(); show("lock");
         if (!apiKey) { show("home"); openSheet(true); }
         else { const last = lastRealMsg(); if (settings.initiative !== "off" && last && !chat.awaitingUser && Date.now() - last.ts > LONG_ABSENCE_H * 3600000) setTimeout(() => initiate("return"), 4000 + Math.random() * 8000); else scheduleIdle(); }
