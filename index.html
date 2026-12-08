@@ -892,8 +892,8 @@
         }
         (function buildHome() {
           const g = el.appGrid;
-          ["chat", "photos"].forEach((id) => g.appendChild(appButton(id))); g.appendChild(photoWidget(0)); ["notes", "cal"].forEach((id) => g.appendChild(appButton(id)));
           g.appendChild(jesteWidget());
+          ["chat", "photos"].forEach((id) => g.appendChild(appButton(id))); g.appendChild(photoWidget(0)); ["notes", "cal"].forEach((id) => g.appendChild(appButton(id)));
           g.appendChild(photoWidget(1)); ["clock", "calc", "lock", "settings"].forEach((id) => g.appendChild(appButton(id)));
           ["chat", "notes", "photos", "settings"].forEach((id) => { const b = appButton(id); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
         })();
