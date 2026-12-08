@@ -20,7 +20,7 @@
         --line: #22262f; --line-2: #2b303c; --ink: #e8eaf0; --muted: #7f8797; --dim: #5f6878;
         --accent: #ffd36e; --accent-ink: #14110a; --incoming: #222733; --danger: #ff8b8b;
         --ios-blue: #0a84ff; --ios-bg: #000; --ios-card: #1c1c1e; --ios-card-2: #2c2c2e; --ios-sep: #38383a; --ios-sub: #8e8e93;
-        --sb: 44px; --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "SF Pro", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+        --sb: 47px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
       }
       @media (display-mode: standalone) { :root { --sb: 0px; } .statusbar { display: none !important; } }
       * { box-sizing: border-box; }
@@ -39,8 +39,8 @@
         body { display: grid; place-items: center; padding: 20px; }
         .stage { width: 500px; height: min(calc(100dvh - 40px), 1040px); }
         .phone { border-radius: 54px; border: 10px solid #15161b; box-shadow: 0 0 0 2px #2a2c34, 0 40px 100px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.05); }
-        .island { display: block; position: absolute; top: 22px; left: 50%; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 40; box-shadow: inset 0 0 0 1px #111; }
-        .island::after { content: ""; position: absolute; right: 12px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #1a2436, #06080c 70%); }
+        .island { display: block; position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #000; z-index: 40; box-shadow: inset 0 0 0 1px #111; }
+        .island::after { content: ""; position: absolute; right: 13px; top: 12px; width: 13px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #1a2436, #06080c 70%); }
         .sbtn { display: block; position: absolute; width: 5px; border-radius: 3px; background: #2a2c34; box-shadow: 0 0 0 1px #0a0b0e; }
         .sbtn.vol1 { left: -6px; top: 180px; height: 36px; } .sbtn.vol2 { left: -6px; top: 236px; height: 68px; } .sbtn.vol3 { left: -6px; top: 316px; height: 68px; }
         .sbtn.power { right: -6px; top: 250px; height: 100px; cursor: pointer; }
@@ -50,9 +50,10 @@
       .wall { background: #000 center / cover no-repeat; }
 
       /* ===== status bar ===== */
-      .statusbar { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--sb) + env(safe-area-inset-top)); z-index: 35; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 30px 10px; font-size: 15px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35); letter-spacing: -0.01em; }
+      .statusbar { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--sb) + env(safe-area-inset-top)); z-index: 35; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 32px 12px 36px; font-size: 17px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.35); letter-spacing: -0.01em; }
       .statusbar .ic { display: flex; align-items: center; gap: 6px; }
       .statusbar svg { height: 12px; width: auto; fill: #fff; }
+      .statusbar .ic { gap: 7px; }
       .statusbar .bat { position: relative; width: 27px; height: 13px; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 4px; }
       .statusbar .bat i { position: absolute; left: 2px; top: 2px; bottom: 2px; width: 70%; max-width: calc(100% - 4px); background: #fff; border-radius: 1.5px; }
       .statusbar .bat::after { content: ""; position: absolute; right: -4.5px; top: 3.5px; width: 2px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 0 2px 2px 0; }
@@ -63,22 +64,22 @@
       .lock { color: #fff; cursor: pointer; padding-top: calc(var(--sb) + env(safe-area-inset-top)); user-select: none; }
       .lock .lockicon { text-align: center; margin-top: 8px; opacity: 0.9; }
       .lock .lockicon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
-      .lock .date { text-align: center; font-size: 20px; font-weight: 500; margin-top: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
-      .lock .time { color: #fff; text-align: center; font-size: 92px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 2px; text-shadow: 0 2px 20px rgba(0,0,0,0.3); font-variant-numeric: tabular-nums; }
-      .notis { display: flex; flex-direction: column; gap: 8px; margin: 26px 14px 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+      .lock .date { text-align: center; font-size: 22px; font-weight: 600; margin-top: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+      .lock .time { color: #fff; text-align: center; font-size: 96px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin-top: 0; text-shadow: 0 2px 20px rgba(0,0,0,0.3); font-variant-numeric: tabular-nums; }
+      .notis { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; margin: 26px 12px 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
       .notis::-webkit-scrollbar { display: none; }
       .noti { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 12px 14px; border-radius: 22px; text-align: left; color: #fff; background: rgba(40,40,46,0.55); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.08); animation: slide 0.32s cubic-bezier(0.2,0.8,0.2,1); }
       .noti:hover { background: rgba(60,60,68,0.6); }
       @keyframes slide { from { opacity: 0; transform: translateY(-16px) scale(0.98); } to { opacity: 1; transform: none; } }
-      .noti .avatar { width: 38px; height: 38px; font-size: 14px; border-radius: 10px; }
+      .noti .avatar { width: 38px; height: 38px; font-size: 14px; border-radius: 9px; }
       .noti .avatar img { border-radius: 10px; }
       .noti-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
       .noti-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-      .noti-name { font-size: 14.5px; font-weight: 600; }
+      .noti-name { font-size: 15px; font-weight: 600; }
       .noti-time { font-size: 12px; opacity: 0.6; }
-      .noti-text { font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; opacity: 0.95; }
-      .lock .bottom { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 44px calc(34px + env(safe-area-inset-bottom)); }
-      .lock .round { width: 52px; height: 52px; border-radius: 50%; background: rgba(40,40,46,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.08); }
+      .noti-text { font-size: 15px; line-height: 1.35; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; opacity: 0.95; }
+      .lock .bottom { display: flex; justify-content: space-between; align-items: flex-end; padding: 14px 44px calc(36px + env(safe-area-inset-bottom)); }
+      .lock .round { width: 50px; height: 50px; border-radius: 50%; background: rgba(40,40,46,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.08); }
       .lock .round svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       .lock .hint { font-size: 12px; opacity: 0.7; padding-bottom: 6px; }
 
@@ -86,37 +87,37 @@
       .pass { color: #fff; align-items: center; padding-top: calc(var(--sb) + env(safe-area-inset-top) + 40px); user-select: none; }
       .pass .blur { position: absolute; inset: 0; backdrop-filter: blur(40px) brightness(0.55); -webkit-backdrop-filter: blur(40px) brightness(0.55); }
       .pass > :not(.blur) { position: relative; }
-      .pass h2 { margin: 24px 0 0; font-size: 20px; font-weight: 500; }
+      .pass h2 { margin: 22px 0 0; font-size: 17px; font-weight: 400; }
       .pass .dots { display: flex; gap: 20px; margin: 22px 0 46px; height: 14px; }
       .pass .dots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #fff; transition: background 0.1s; }
       .pass .dots i.on { background: #fff; }
       .pass .dots.shake { animation: shake 0.4s; }
       @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-14px); } 40% { transform: translateX(12px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(6px); } }
-      .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 18px 26px; }
-      .key { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; transition: background 0.08s; }
+      .keypad { display: grid; grid-template-columns: repeat(3, 75px); gap: 15px 24px; }
+      .key { width: 75px; height: 75px; border-radius: 50%; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; transition: background 0.08s; }
       .key:active { background: rgba(255,255,255,0.4); }
-      .key b { font-size: 32px; font-weight: 400; }
-      .key small { font-size: 9.5px; letter-spacing: 0.18em; margin-top: 2px; opacity: 0.85; font-weight: 600; }
+      .key b { font-size: 36px; font-weight: 300; }
+      .key small { font-size: 10px; letter-spacing: 0.2em; margin-top: 0; opacity: 0.9; font-weight: 600; }
       .key.blank { visibility: hidden; }
-      .pass .foot { display: flex; justify-content: space-between; width: 280px; margin-top: 30px; font-size: 16px; }
+      .pass .foot { display: flex; justify-content: space-between; width: 273px; margin-top: 34px; font-size: 17px; }
       .pass .foot button { color: #fff; padding: 8px; }
 
       /* ===== home ===== */
-      .home { color: #fff; padding: calc(var(--sb) + env(safe-area-inset-top) + 6px) 16px calc(22px + env(safe-area-inset-bottom)); user-select: none; }
-      .widget { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 24px; background: rgba(28,28,32,0.62); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.07); text-align: left; color: #fff; width: 100%; margin: 8px 0 22px; }
-      .widget .avatar { width: 54px; height: 54px; font-size: 20px; border-radius: 16px; }
-      .widget .avatar img { border-radius: 16px; }
+      .home { color: #fff; padding: calc(var(--sb) + env(safe-area-inset-top) + 6px) 20px calc(22px + env(safe-area-inset-bottom)); user-select: none; }
+      .widget { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 22px; background: rgba(28,28,32,0.62); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.07); text-align: left; color: #fff; width: 100%; margin: 8px 0 22px; }
+      .widget .avatar { width: 54px; height: 54px; font-size: 20px; border-radius: 12px; }
+      .widget .avatar img { border-radius: 12px; }
       .widget .wb { flex: 1; min-width: 0; }
       .widget .wt { display: flex; justify-content: space-between; align-items: baseline; }
-      .widget .wt b { font-size: 14px; }
+      .widget .wt b { font-size: 15px; font-weight: 600; }
       .widget .wt span { font-size: 11px; opacity: 0.55; }
-      .widget .wm { margin-top: 3px; font-size: 14px; line-height: 1.4; opacity: 0.9; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .widget .wm { margin-top: 3px; font-size: 15px; line-height: 1.4; opacity: 0.9; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .widget .wm.empty { opacity: 0.55; }
-      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 8px; padding: 0 4px; }
-      .app { display: flex; flex-direction: column; align-items: center; gap: 7px; color: #fff; font-size: 11.5px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.5); position: relative; }
-      .app .ico { position: relative; width: 62px; height: 62px; border-radius: 15px; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15); overflow: hidden; }
+      .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 6px; padding: 0 7px; }
+      .app { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.6); position: relative; }
+      .app .ico { position: relative; width: 60px; height: 60px; border-radius: 13.5px; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15); overflow: hidden; }
       .app .ico svg { width: 34px; height: 34px; }
-      .app:active .ico { transform: scale(0.92); opacity: 0.8; }
+      .app:active .ico { filter: brightness(0.7); }
       .ico.msg { background: linear-gradient(160deg, #ffe08a, #f0b53a); color: #2b1d05; }
       .ico.photos { background: #fff; }
       .ico.photos .flower { width: 44px; height: 44px; border-radius: 50%; background: conic-gradient(from 0deg, #ff6b6b, #ffb84d, #fff04d, #7dff6b, #4dd9ff, #6b8bff, #c86bff, #ff6bcf, #ff6b6b); filter: blur(0.3px); }
@@ -135,15 +136,40 @@
       .ico.calc .g i:nth-child(3n) { background: #ff9f0a; }
       .ico.calc .g i:nth-child(1), .ico.calc .g i:nth-child(2) { background: #a5a5a5; }
       .ico.set { background: linear-gradient(180deg, #9a9aa0, #636369); color: #fff; }
-      .badge { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); text-shadow: none; }
+      .badge { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); text-shadow: none; }
       .pagedots { display: flex; justify-content: center; gap: 8px; margin-top: auto; padding: 12px 0 10px; }
       .pagedots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
       .pagedots i.on { background: #fff; }
-      .search { align-self: center; padding: 7px 14px; border-radius: 999px; background: rgba(40,40,46,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 14px; opacity: 0.95; }
+      .search { align-self: center; padding: 6px 12px; border-radius: 999px; font-weight: 500; background: rgba(40,40,46,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 14px; opacity: 0.95; }
       .search svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.2; }
-      .dock { display: flex; justify-content: space-around; padding: 14px 10px; border-radius: 32px; background: rgba(40,40,46,0.5); backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; }
+      .dock { display: flex; justify-content: space-around; padding: 18px 10px; border-radius: 34px; background: rgba(40,40,46,0.5); backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; }
       .dock .app { gap: 0; }
 
+      .screen.enter { animation: appIn 0.22s ease-out; }
+      @keyframes appIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+      .ico.lockapp { background: linear-gradient(180deg, #2c2c2e, #111); color: #fff; }
+      .ico.lockapp svg { fill: none; stroke: currentColor; stroke-width: 2; }
+      /* photos app */
+      .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 -16px; }
+      .pgrid button { aspect-ratio: 1; overflow: hidden; background: #1c1c1e; position: relative; }
+      .pgrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .pgrid .mine { position: absolute; left: 6px; top: 6px; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; }
+      .viewer { position: absolute; inset: 0; z-index: 8; background: #000; display: flex; flex-direction: column; padding-top: calc(var(--sb) + env(safe-area-inset-top)); }
+      .viewer .vtop { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; color: var(--ios-blue); font-size: 16px; }
+      .viewer .vtop span { color: #fff; font-size: 14px; }
+      .viewer .vtop button { padding: 6px; color: var(--ios-blue); }
+      .viewer .vtop button.del { color: #ff453a; }
+      .viewer .vstage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
+      .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .viewer .vnav { position: absolute; top: 50%; width: 44px; height: 64px; margin-top: -32px; color: #fff; font-size: 40px; opacity: 0.55; }
+      .viewer .vnav:hover { opacity: 1; }
+      .viewer .vnav.prev { left: 2px; } .viewer .vnav.next { right: 2px; }
+      .viewer .vbot { display: flex; gap: 10px; justify-content: center; padding: 14px 16px calc(40px + env(safe-area-inset-bottom)); }
+      .viewer .vbot button { padding: 10px 16px; border-radius: 12px; background: var(--ios-card-2); color: #fff; font-size: 14px; font-weight: 500; }
+      .viewer .vbot button.on { background: var(--accent); color: var(--accent-ink); }
+      .notelist .nt .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); margin-right: 6px; vertical-align: 2px; font-weight: 700; }
+      .notelist .row.jeste { border-left: 3px solid var(--accent); }
+      .noteedit .nts b { color: var(--accent); margin-right: 6px; }
       /* ===== banner ===== */
       .banner { position: absolute; top: calc(var(--sb) + env(safe-area-inset-top) + 4px); left: 10px; right: 10px; z-index: 50; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 22px; background: rgba(40,40,46,0.72); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); border: 1px solid rgba(255,255,255,0.1); color: #fff; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.4); transform: translateY(-200%); visibility: hidden; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), visibility 0s 0.35s; }
       .banner.show { transform: none; visibility: visible; transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1); }
@@ -153,15 +179,15 @@
       /* ===== app chrome ===== */
       .appscreen { background: var(--ios-bg); color: #fff; padding-top: calc(var(--sb) + env(safe-area-inset-top)); }
       .appbar { display: flex; align-items: center; gap: 4px; padding: 4px 8px 8px; min-height: 44px; }
-      .appbar .back { display: flex; align-items: center; gap: 2px; color: var(--ios-blue); font-size: 17px; padding: 6px 8px 6px 4px; }
+      .appbar .back { display: flex; align-items: center; gap: 3px; color: var(--ios-blue); font-size: 17px; padding: 6px 8px 6px 2px; }
       .appbar .back svg { width: 12px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
       .appbar h1 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
       .appbar .spacer { width: 60px; }
       .appbar .act { color: var(--ios-blue); font-size: 17px; padding: 6px 8px; min-width: 60px; text-align: right; }
       .appbody { flex: 1; overflow-y: auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
       .bigtitle { font-size: 34px; font-weight: 700; margin: 2px 0 14px; letter-spacing: -0.02em; }
-      .group { background: var(--ios-card); border-radius: 14px; overflow: hidden; margin-bottom: 20px; }
-      .row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 48px; border-bottom: 0.5px solid var(--ios-sep); font-size: 16px; width: 100%; text-align: left; color: #fff; }
+      .group { background: var(--ios-card); border-radius: 10px; overflow: hidden; margin-bottom: 22px; }
+      .row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 44px; border-bottom: 0.5px solid var(--ios-sep); font-size: 17px; width: 100%; text-align: left; color: #fff; }
       .row:last-child { border-bottom: 0; }
       .row .sub { margin-left: auto; color: var(--ios-sub); font-size: 15px; }
       .row .chev { color: #5a5a5e; font-size: 18px; }
@@ -209,7 +235,7 @@
       .days button.sel:not(.today) { background: #3a3a3c; }
       .days button i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
       .days button i.none { background: transparent; }
-      .calinfo { margin-top: 18px; padding: 14px 16px; background: var(--ios-card); border-radius: 14px; font-size: 15px; color: #fff; line-height: 1.6; }
+      .calinfo { margin-top: 18px; padding: 12px 16px; background: var(--ios-card); border-radius: 10px; font-size: 15px; color: #fff; line-height: 1.6; }
       .calinfo span { color: var(--ios-sub); }
 
       /* clock app */
@@ -217,7 +243,7 @@
       .digital { text-align: center; font-size: 56px; font-weight: 300; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
       .digital small { font-size: 22px; color: var(--ios-sub); margin-left: 4px; }
       .digdate { text-align: center; color: var(--ios-sub); font-size: 16px; margin-top: 6px; margin-bottom: 26px; }
-      .dday { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--ios-card); border-radius: 14px; }
+      .dday { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--ios-card); border-radius: 10px; }
       .dday b { font-size: 30px; color: var(--accent); }
       .dday input { background: var(--ios-card-2); border: 0; border-radius: 8px; padding: 6px 10px; color: #fff; outline: none; color-scheme: dark; }
       .dday .lab { font-size: 13px; color: var(--ios-sub); margin-bottom: 4px; }
@@ -293,26 +319,28 @@
       .toast.show { opacity: 1; }
 
       /* ===== settings sheet ===== */
-      .sheet { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--window); color: var(--ink); transform: translateX(100%); transition: transform 0.26s cubic-bezier(0.2,0.8,0.2,1); visibility: hidden; }
+      .sheet { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--ios-bg); color: #fff; transform: translateX(100%); transition: transform 0.26s cubic-bezier(0.2,0.8,0.2,1); visibility: hidden; }
       .sheet.open { transform: none; visibility: visible; }
-      .sheet-head { display: flex; align-items: center; gap: 10px; padding: calc(var(--sb) + env(safe-area-inset-top) + 2px) 12px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
-      .sheet-head h2 { flex: 1; margin: 0; font-size: 16px; }
-      .sheet-body { flex: 1; overflow-y: auto; padding: 14px 16px calc(40px + env(safe-area-inset-bottom)); display: grid; gap: 14px; align-content: start; }
-      .card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-      .card h3 { margin: 0; font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: center; }
-      .card h3 a { color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: none; letter-spacing: 0; }
+      .sheet-head { display: flex; align-items: center; gap: 10px; padding: calc(var(--sb) + env(safe-area-inset-top) + 2px) 12px 8px; background: var(--ios-bg); }
+      .sheet-head h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+      .sheet-head .icon-btn { background: none; color: var(--ios-blue); width: 44px; }
+      .sheet-head .btn { background: none; color: var(--ios-blue); font-weight: 600; font-size: 17px; padding: 0 6px; }
+      .sheet-body { flex: 1; overflow-y: auto; padding: 8px 16px calc(40px + env(safe-area-inset-bottom)); display: grid; gap: 22px; align-content: start; }
+      .card { display: grid; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--ios-card); }
+      .card h3 { margin: 0 0 -4px; font-size: 13px; color: var(--ios-sub); font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+      .card h3 a { color: var(--ios-blue); font-size: 13px; font-weight: 400; text-decoration: none; letter-spacing: 0; text-transform: none; }
       .field { display: grid; gap: 6px; }
-      .field label { font-size: 13px; font-weight: 500; }
-      .field input[type="text"], .field input[type="password"], .field select, .field textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--field); color: var(--ink); outline: none; font-size: 14px; }
+      .field label { font-size: 15px; font-weight: 400; }
+      .field input[type="text"], .field input[type="password"], .field select, .field textarea { width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: var(--ios-card-2); color: #fff; outline: none; font-size: 15px; }
       .field textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
       .field textarea.tall { min-height: 180px; }
-      .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
-      .help { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 2px var(--ios-blue); }
+      .help { margin: 0; color: var(--ios-sub); font-size: 13px; line-height: 1.45; }
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .key-row { display: flex; gap: 8px; }
       .key-row input { flex: 1; }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; white-space: nowrap; cursor: pointer; }
-      .btn.light { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); font-weight: 500; }
+      .btn.light { background: var(--ios-card-2); color: var(--ios-blue); border: 0; font-weight: 500; font-size: 15px; }
       .btn.ios { background: var(--ios-card-2); color: var(--ios-blue); border: 0; font-weight: 500; font-size: 14px; }
       .btn:disabled { opacity: 0.5; cursor: default; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -322,11 +350,15 @@
       .accent-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; }
       .accent-swatch.on { border-color: var(--ink); }
       .status { font-size: 12px; color: var(--muted); min-height: 16px; }
-      .status.ok { color: #8ee3c8; } .status.bad { color: var(--danger); }
-      .bannerbox { padding: 12px 14px; border-radius: 12px; background: rgba(255,211,110,0.08); border: 1px solid rgba(255,211,110,0.3); font-size: 13px; line-height: 1.6; }
+      .status.ok { color: #30d158; } .status.bad { color: #ff453a; }
+      .sheet .avatar-row .avatar, .sheet .accent-swatch { border-color: transparent; }
+      .bannerbox { padding: 12px 16px; border-radius: 10px; background: var(--ios-card); font-size: 15px; line-height: 1.5; }
       .bannerbox strong { display: block; margin-bottom: 2px; color: var(--accent); }
-      .toggle { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; }
-      .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+      .toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 400; flex-direction: row-reverse; }
+      .toggle input { appearance: none; width: 51px; height: 31px; border-radius: 16px; background: #39393d; position: relative; transition: background 0.2s; flex: none; margin: 0; cursor: pointer; }
+      .toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.3); transition: left 0.2s; }
+      .toggle input:checked { background: #30d158; }
+      .toggle input:checked::after { left: 22px; }
     </style>
   </head>
   <body>
@@ -364,7 +396,7 @@
           <h2 id="passTitle">암호 입력</h2>
           <div class="dots" id="passDots"></div>
           <div class="keypad" id="keypad"></div>
-          <div class="foot"><span></span><button type="button" id="passCancel">취소</button></div>
+          <div class="foot"><button type="button" id="passEmergency">긴급</button><button type="button" id="passCancel">취소</button></div>
         </section>
 
         <!-- ===== home ===== -->
@@ -403,25 +435,21 @@
           </form>
         </section>
 
-        <!-- ===== photos (wallpaper) ===== -->
+        <!-- ===== photos ===== -->
         <section class="screen appscreen" id="photosScreen" hidden>
-          <div class="appbar"><button class="back" type="button" data-home><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>홈</button><h1>배경화면</h1><span class="spacer"></span></div>
-          <div class="appbody">
-            <div class="wallpick">
-              <div class="card"><div class="prev lockprev" id="prevLock" data-time="9:41"></div><label class="btn ios" for="lockFile">잠금 화면 사진</label><input id="lockFile" type="file" accept="image/*" hidden /></div>
-              <div class="card"><div class="prev homeprev" id="prevHome"></div><label class="btn ios" for="homeFile">홈 화면 사진</label><input id="homeFile" type="file" accept="image/*" hidden /></div>
-            </div>
-            <div class="grouplabel">기본 배경</div>
-            <div class="seg" id="wallTarget"><button type="button" data-t="lock" class="on">잠금 화면에 적용</button><button type="button" data-t="home">홈 화면에 적용</button></div>
-            <div class="presets" id="presets"></div>
-            <p class="help" style="margin-top:14px">올린 사진은 이 브라우저에만 저장돼요. 사진을 고르면 바로 적용돼요.</p>
+          <div class="appbar"><button class="back" type="button" data-home><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>홈</button><h1></h1><label class="act" for="photoAdd">추가</label><input id="photoAdd" type="file" accept="image/*" multiple hidden /></div>
+          <div class="appbody"><div class="bigtitle">사진</div><div class="pgrid" id="photoGrid"></div><p class="help" style="margin-top:14px">사진을 열면 잠금 화면이나 홈 화면 배경으로 바로 설정할 수 있어요. "추가"로 올린 사진은 이 브라우저에만 저장돼요.</p></div>
+          <div class="viewer" id="viewer" hidden>
+            <div class="vtop"><button type="button" id="vClose">닫기</button><span id="vCount"></span><button type="button" id="vDel" class="del">삭제</button></div>
+            <div class="vstage"><img id="vImg" alt="" /><button type="button" class="vnav prev" id="vPrev">‹</button><button type="button" class="vnav next" id="vNext">›</button></div>
+            <div class="vbot"><button type="button" id="vLock">잠금 화면 배경</button><button type="button" id="vHome">홈 화면 배경</button></div>
           </div>
         </section>
 
         <!-- ===== notes ===== -->
         <section class="screen appscreen" id="notesScreen" hidden>
           <div id="noteListView" style="display:flex;flex-direction:column;flex:1;min-height:0">
-            <div class="appbar"><button class="back notes-acc" type="button" data-home style="color:#ffd60a"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>홈</button><h1></h1><span class="spacer"></span></div>
+            <div class="appbar"><button class="back notes-acc" type="button" data-home style="color:#ffd60a"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8"/></svg>홈</button><h1></h1><button class="act" id="noteAsk" type="button" style="color:#ffd60a;min-width:0">제스테 메모</button></div>
             <div class="appbody"><div class="bigtitle">메모</div><div class="group notelist" id="noteList"></div></div>
             <button class="fab" id="noteNew" type="button" aria-label="새 메모"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
           </div>
@@ -485,7 +513,7 @@
           <div class="sheet-body">
             <div class="bannerbox" id="firstRun" hidden>
               <strong>처음 오셨네요</strong>
-              캐릭터는 이미 채워져 있어요. 아래 "연결"에서 Claude API 키만 넣고 저장하면 바로 대화할 수 있어요. 잠금 비밀번호는 기본 <b>0000</b>이고 아래에서 바꿀 수 있어요. 모든 정보는 이 브라우저에만 저장돼요.
+              캐릭터는 이미 채워져 있어요. 아래 "연결"에서 Claude API 키만 넣고 저장하면 바로 대화할 수 있어요. 잠금 비밀번호는 기본 <b>0901</b>이고 아래에서 바꿀 수 있어요. 모든 정보는 이 브라우저에만 저장돼요.
             </div>
             <div class="card">
               <h3>연결 <a href="https://platform.claude.com/" target="_blank" rel="noopener">API 키 발급 ↗</a></h3>
@@ -507,7 +535,18 @@
               <p class="help">창을 열어둔 채 내가 조용하면 캐릭터가 먼저 톡을 보내요. 오랜만에 접속해도 먼저 인사해요. 한 번 보내면 내가 답할 때까지 기다려요.</p>
               <label class="toggle"><input id="fSound" type="checkbox" /> 알림음</label>
               <label class="toggle"><input id="fNotify" type="checkbox" /> 브라우저 알림 (다른 탭에 있을 때도 알려줌)</label>
-              <p class="help">배경화면은 홈 화면의 "사진" 앱에서 바꿀 수 있어요.</p>
+              <div class="field"><label for="fAutolock">자동 잠금</label><select id="fAutolock"><option value="0">안 함</option><option value="1">1분</option><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option></select>
+                <p class="help">아무것도 안 건드리면 잠금 화면으로 돌아가요. 홈의 "잠금" 아이콘이나 PC 프레임의 전원 버튼으로 바로 잠글 수도 있어요.</p></div>
+            </div>
+            <div class="card">
+              <h3>배경화면</h3>
+              <div class="wallpick">
+                <div class="card" style="padding:10px"><div class="prev lockprev" id="prevLock" data-time="9:41"></div><label class="btn ios" for="lockFile">잠금 화면 사진</label><input id="lockFile" type="file" accept="image/*" hidden /></div>
+                <div class="card" style="padding:10px"><div class="prev homeprev" id="prevHome"></div><label class="btn ios" for="homeFile">홈 화면 사진</label><input id="homeFile" type="file" accept="image/*" hidden /></div>
+              </div>
+              <div class="seg" id="wallTarget"><button type="button" data-t="lock" class="on">잠금 화면에 적용</button><button type="button" data-t="home">홈 화면에 적용</button></div>
+              <div class="presets" id="presets"></div>
+              <p class="help">고르면 바로 적용돼요. 사진첩 앱에서 사진을 열어 배경으로 설정할 수도 있어요.</p>
             </div>
             <div class="card">
               <h3>캐릭터</h3>
@@ -550,7 +589,9 @@
           gold: "radial-gradient(at 25% 25%, rgba(255,211,110,0.55) 0, transparent 45%), radial-gradient(at 80% 80%, rgba(255,160,60,0.35) 0, transparent 50%), linear-gradient(180deg, #1a1408, #070604)",
           mono: "radial-gradient(at 50% 0%, #3a3d48 0, transparent 60%), linear-gradient(180deg, #16181d, #000)",
         };
-        const DEFAULT_LOCK = "preset:aurora", DEFAULT_HOME = "preset:mono";
+        const PHOTOS = Array.from({ length: 13 }, (_, i) => `photos/p${String(i + 1).padStart(2, "0")}.jpg`);
+        const THUMB = (src) => src.startsWith("photos/p") ? src.replace("photos/p", "photos/t") : src;
+        const DEFAULT_LOCK = "photos/p13.jpg", DEFAULT_HOME = "photos/p08.jpg";
 
         const DEFAULT_SETTINGS = {
           name: "제스테", user: "윤설아", status: "서울본부 · 온라인", greeting: "…왔어?",
@@ -616,21 +657,24 @@
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "rare", sound: true, notify: false, passcode: "0000", anniversary: "",
+          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5,
         };
 
         const $ = (id) => document.getElementById(id);
         const el = {};
-        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","widget","widgetAvatar","widgetName","widgetTime","widgetMsg","appGrid","dock","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
+        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","widget","widgetAvatar","widgetName","widgetTime","widgetMsg","appGrid","dock","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","fAutolock","photoGrid","viewer","vImg","vCount","vDel","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
 
         // ---------- state ----------
-        let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEY_SETTINGS, {}) };
+        const storedSettings = loadJSON(KEY_SETTINGS, {});
+        let settings = { ...DEFAULT_SETTINGS, ...storedSettings };
+        if (!storedSettings.passMigrated) { if (storedSettings.passcode === undefined || storedSettings.passcode === "0000") settings.passcode = "0901"; settings.passMigrated = true; localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
         let chat = loadJSON(KEY_CHAT, { messages: [], stripThinking: false, unread: 0, awaitingUser: false });
         if (!Array.isArray(chat.messages)) chat.messages = [];
         let apiKey = localStorage.getItem(KEY_API) || "";
         let wallHome = localStorage.getItem(KEY_WALL) || DEFAULT_HOME;
         let wallLock = localStorage.getItem(KEY_LOCKWALL) || DEFAULT_LOCK;
-        if (wallHome && !wallHome.startsWith("preset:") && !wallHome.startsWith("data:")) wallHome = DEFAULT_HOME;
+        const okWall = (v) => v && (v.startsWith("preset:") || v.startsWith("data:") || v.startsWith("photos/"));
+        if (!okWall(wallHome)) wallHome = DEFAULT_HOME; if (!okWall(wallLock)) wallLock = DEFAULT_LOCK;
         let notes = loadJSON(KEY_NOTES, []);
         let pendingAvatar = settings.avatar, pendingAccent = settings.accent;
         let busy = false, abortCtrl = null, view = "lock", idleTimer = null, afterUnlock = "home", passBuf = "";
@@ -655,7 +699,7 @@
         function toast(msg) { el.toast.textContent = msg; el.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2200); }
         function fillAvatar(node, src, name) { const dot = node.querySelector(".dot"); node.innerHTML = ""; if (src) { const img = document.createElement("img"); img.src = src; img.alt = ""; node.appendChild(img); } else node.textContent = initials(name); if (dot) node.appendChild(dot); }
         function applyAccent(id) { const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0]; el.phone.style.setProperty("--accent", a[1]); el.phone.style.setProperty("--accent-ink", a[2]); }
-        const wallCSS = (v) => v.startsWith("preset:") ? (PRESETS[v.slice(7)] || PRESETS.aurora) : `url(${v})`;
+        const wallCSS = (v) => v.startsWith("preset:") ? (PRESETS[v.slice(7)] || PRESETS.aurora) : `url("${v}")`;
         function applyWalls() { el.lockScreen.style.backgroundImage = wallCSS(wallLock); el.passScreen.style.backgroundImage = wallCSS(wallLock); el.homeScreen.style.backgroundImage = wallCSS(wallHome); el.prevLock.style.backgroundImage = wallCSS(wallLock); el.prevHome.style.backgroundImage = wallCSS(wallHome); renderPresets(); }
 
         // ---------- clock / status bar ----------
@@ -693,7 +737,9 @@
         const SCREENS = { lock: el.lockScreen, pass: el.passScreen, home: el.homeScreen, chat: el.chatScreen, photos: el.photosScreen, notes: el.notesScreen, cal: el.calScreen, clock: el.clockScreen, calc: el.calcScreen };
         function show(which) {
           view = which; hideBanner();
-          Object.entries(SCREENS).forEach(([k, s]) => { s.hidden = k !== which; });
+          Object.entries(SCREENS).forEach(([k, s]) => { s.hidden = k !== which; s.classList.remove("enter"); });
+          void SCREENS[which].offsetWidth; SCREENS[which].classList.add("enter");
+          if (which !== "photos") closeViewer();
           el.homebar.hidden = which === "lock" || which === "pass";
           el.homebar.classList.toggle("dark", false);
           if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); setTimeout(() => el.input.focus(), 50); }
@@ -701,6 +747,7 @@
           if (which === "lock") renderNotis();
           if (which === "cal") renderCal();
           if (which === "notes") renderNotes();
+          if (which === "photos") renderPhotos();
           if (which === "clock") startClockApp(); else stopClockApp();
           scheduleIdle();
         }
@@ -727,6 +774,7 @@
         })();
         document.addEventListener("keydown", (e) => { if (view !== "pass") return; if (/^[0-9]$/.test(e.key)) passKey(e.key); else if (e.key === "Backspace") passKey("del"); else if (e.key === "Escape") show("lock"); });
         el.passCancel.onclick = () => show("lock");
+        $("passEmergency").onclick = () => toast("긴급 통화는 안 돼요 😅");
         el.lockScreen.addEventListener("click", (e) => { if (e.target.closest(".noti")) return; tryUnlock("home"); });
         let touchY = null;
         el.lockScreen.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
@@ -740,6 +788,7 @@
           { id: "cal", label: "캘린더", cls: "cal", html: `<div class="dow">화요일</div><div class="dnum">8</div>` },
           { id: "clock", label: "시계", cls: "clock", html: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff"/><g stroke="#000" stroke-width="2" stroke-linecap="round"><line x1="30" y1="30" x2="30" y2="14"/><line x1="30" y1="30" x2="40" y2="30"/></g><line id="icoSec" x1="30" y1="34" x2="30" y2="10" stroke="#ff9f0a" stroke-width="1.2"/><circle cx="30" cy="30" r="1.8" fill="#ff9f0a"/></svg>` },
           { id: "calc", label: "계산기", cls: "calc", html: `<div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>` },
+          { id: "lock", label: "잠금", cls: "lockapp", html: `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>` },
           { id: "settings", label: "설정", cls: "set", html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>` },
         ];
         function appButton(a) {
@@ -749,7 +798,7 @@
         }
         APPS.forEach((a) => el.appGrid.appendChild(appButton(a)));
         ["chat", "notes", "photos", "settings"].forEach((id) => { const a = APPS.find((x) => x.id === id); const b = appButton(a); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
-        function openApp(id) { if (id === "settings") { openSheet(!apiKey); return; } show(id); }
+        function openApp(id) { if (id === "settings") { openSheet(!apiKey); return; } if (id === "lock") { lock(); return; } show(id); }
         function renderHome() {
           const last = chat.messages.filter((m) => (m.role === "assistant" || m.role === "user") && visible(m)).at(-1);
           fillAvatar(el.widgetAvatar, settings.avatar, settings.name); el.widgetName.textContent = settings.name;
@@ -927,7 +976,7 @@
           await respond();
         }
 
-        // ---------- photos app ----------
+        // ---------- wallpaper (settings) ----------
         let wallTarget = "lock";
         function renderPresets() {
           el.presets.innerHTML = "";
@@ -936,11 +985,35 @@
         function setWall(target, value) {
           if (target === "lock") { wallLock = value; try { localStorage.setItem(KEY_LOCKWALL, value); } catch { toast("사진이 너무 커서 저장하지 못했어요"); } }
           else { wallHome = value; try { localStorage.setItem(KEY_WALL, value); } catch { toast("사진이 너무 커서 저장하지 못했어요"); } }
-          applyWalls();
+          applyWalls(); toast(target === "lock" ? "잠금 화면 배경을 바꿨어요" : "홈 화면 배경을 바꿨어요");
         }
         el.wallTarget.querySelectorAll("button").forEach((b) => { b.onclick = () => { wallTarget = b.dataset.t; el.wallTarget.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); renderPresets(); }; });
         $("lockFile").onchange = (e) => { loadImage(e.target.files[0], 1000, 2000, false, (d) => setWall("lock", d)); e.target.value = ""; };
         $("homeFile").onchange = (e) => { loadImage(e.target.files[0], 1000, 2000, false, (d) => setWall("home", d)); e.target.value = ""; };
+
+        // ---------- photos app (gallery, user photos in IndexedDB) ----------
+        let userPhotos = [], viewIdx = -1;
+        const allPhotos = () => [...userPhotos.map((p) => ({ src: p.data, thumb: p.data, id: p.id })), ...PHOTOS.map((src) => ({ src, thumb: THUMB(src) }))];
+        function idb() { return new Promise((res, rej) => { const r = indexedDB.open("jeste", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos", { keyPath: "id" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+        async function idbAll() { try { const db = await idb(); return await new Promise((res, rej) => { const q = db.transaction("photos").objectStore("photos").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); } catch { return []; } }
+        async function idbPut(p) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("photos", "readwrite"); t.objectStore("photos").put(p); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+        async function idbDel(id) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("photos", "readwrite"); t.objectStore("photos").delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+        async function renderPhotos() {
+          userPhotos = (await idbAll()).sort((a, b) => b.ts - a.ts);
+          el.photoGrid.innerHTML = "";
+          allPhotos().forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; const img = document.createElement("img"); img.loading = "lazy"; img.src = p.thumb; img.alt = ""; b.appendChild(img); if (p.id) { const t = document.createElement("span"); t.className = "mine"; t.textContent = "내 사진"; b.appendChild(t); } b.onclick = () => openViewer(i); el.photoGrid.appendChild(b); });
+        }
+        function openViewer(i) { const list = allPhotos(); if (!list.length) return; viewIdx = (i + list.length) % list.length; const p = list[viewIdx]; el.vImg.src = p.src; el.vCount.textContent = `${viewIdx + 1} / ${list.length}`; el.vDel.hidden = !p.id; $("vLock").classList.toggle("on", wallLock === p.src); $("vHome").classList.toggle("on", wallHome === p.src); el.viewer.hidden = false; }
+        function closeViewer() { if (el.viewer) el.viewer.hidden = true; }
+        $("vClose").onclick = closeViewer; $("vPrev").onclick = () => openViewer(viewIdx - 1); $("vNext").onclick = () => openViewer(viewIdx + 1);
+        $("vLock").onclick = () => { setWall("lock", allPhotos()[viewIdx].src); openViewer(viewIdx); };
+        $("vHome").onclick = () => { setWall("home", allPhotos()[viewIdx].src); openViewer(viewIdx); };
+        el.vDel.onclick = async () => { const p = allPhotos()[viewIdx]; if (!p.id || !confirm("이 사진을 지울까요?")) return; await idbDel(p.id); closeViewer(); renderPhotos(); };
+        $("photoAdd").onchange = (e) => { const files = [...e.target.files]; e.target.value = ""; let left = files.length; if (!left) return; files.forEach((f, k) => loadImage(f, 1600, 1600, false, async (d) => { await idbPut({ id: Date.now().toString(36) + k, data: d, ts: Date.now() + k }); if (--left === 0) { renderPhotos(); toast(`사진 ${files.length}장을 추가했어요`); } })); };
+        let swipeX = null;
+        el.viewer.addEventListener("touchstart", (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+        el.viewer.addEventListener("touchend", (e) => { if (swipeX === null) return; const dx = e.changedTouches[0].clientX - swipeX; if (Math.abs(dx) > 50) openViewer(viewIdx + (dx < 0 ? 1 : -1)); swipeX = null; });
+        document.addEventListener("keydown", (e) => { if (view !== "photos" || el.viewer.hidden) return; if (e.key === "ArrowLeft") openViewer(viewIdx - 1); else if (e.key === "ArrowRight") openViewer(viewIdx + 1); else if (e.key === "Escape") closeViewer(); });
 
         // ---------- notes app ----------
         let noteId = null;
@@ -948,18 +1021,42 @@
           el.noteListView.hidden = false; el.noteEditView.hidden = true; el.noteList.innerHTML = "";
           if (!notes.length) { el.noteList.innerHTML = '<div class="emptyapp">메모가 없어요.<br>오른쪽 아래 + 를 눌러 적어 보세요.</div>'; return; }
           notes.slice().sort((a, b) => b.ts - a.ts).forEach((n) => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "row";
+            const b = document.createElement("button"); b.type = "button"; b.className = "row" + (n.author === "jeste" ? " jeste" : "");
             const lines = n.text.split("\n").filter((l) => l.trim()); const d = new Date(n.ts);
             b.innerHTML = `<div class="nt"></div><div class="nd"><b>${d.getMonth() + 1}/${d.getDate()}</b><span></span></div>`;
-            b.querySelector(".nt").textContent = lines[0] || "새로운 메모"; b.querySelector(".nd span").textContent = lines[1] || "추가 텍스트 없음";
+            if (n.author === "jeste") { const t = document.createElement("span"); t.className = "tag"; t.textContent = settings.name; b.querySelector(".nt").appendChild(t); }
+            b.querySelector(".nt").appendChild(document.createTextNode(lines[0] || "새로운 메모")); b.querySelector(".nd span").textContent = lines[1] || "추가 텍스트 없음";
             b.onclick = () => editNote(n.id); el.noteList.appendChild(b);
           });
         }
-        function editNote(id) { noteId = id; const n = notes.find((x) => x.id === id); el.noteText.value = n.text; el.noteStamp.textContent = fmtDay(n.ts) + " " + fmtTime(n.ts); el.noteListView.hidden = true; el.noteEditView.hidden = false; setTimeout(() => el.noteText.focus(), 50); }
+        function editNote(id) { noteId = id; const n = notes.find((x) => x.id === id); el.noteText.value = n.text; el.noteStamp.innerHTML = ""; if (n.author === "jeste") { const b = document.createElement("b"); b.textContent = `${settings.name}이(가) 남김`; el.noteStamp.appendChild(b); } el.noteStamp.appendChild(document.createTextNode(fmtDay(n.ts) + " " + fmtTime(n.ts))); el.noteListView.hidden = true; el.noteEditView.hidden = false; setTimeout(() => el.noteText.focus(), 50); }
         $("noteNew").onclick = () => { const n = { id: Date.now().toString(36), text: "", ts: Date.now() }; notes.push(n); saveNotes(); editNote(n.id); };
         el.noteText.addEventListener("input", () => { const n = notes.find((x) => x.id === noteId); if (n) { n.text = el.noteText.value; n.ts = Date.now(); saveNotes(); } });
         $("noteBack").onclick = () => { notes = notes.filter((n) => n.text.trim() || n.id !== noteId); saveNotes(); renderNotes(); };
         $("noteDelete").onclick = () => { notes = notes.filter((n) => n.id !== noteId); saveNotes(); renderNotes(); };
+        async function simpleTurn(system, messages, maxTokens) {
+          const body = { model: settings.model, max_tokens: maxTokens, system, messages, output_config: { effort: settings.effort || "low" } };
+          if (FALLBACK_MODELS.has(settings.model)) body.fallbacks = "default";
+          const res = await fetch(API_URL, { method: "POST", headers: headers(), body: JSON.stringify(body) });
+          if (!res.ok) throw await readError(res);
+          const j = await res.json(); return (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+        }
+        let noteBusy = false;
+        async function askJesteNote() {
+          if (noteBusy) return; if (!apiKey) { openSheet(true); return; }
+          const name = settings.name || "캐릭터", user = settings.user || "상대";
+          const topic = prompt(`${name}에게 어떤 메모를 부탁할까요? (비워두면 알아서 써요)`); if (topic === null) return;
+          noteBusy = true; $("noteAsk").disabled = true; toast(`${name}이(가) 메모를 쓰는 중…`);
+          try {
+            const recent = chat.messages.filter((m) => (m.role === "user" || m.role === "assistant") && visible(m)).slice(-14).map((m) => `${m.role === "user" ? user : name}: ${textOf(m)}`).join("\n");
+            const system = buildSystem() + `\n\n[지금 할 일]\n지금은 채팅이 아닙니다. ${user}의 폰 메모 앱에 ${name}이(가) 직접 남기는 짧은 메모를 씁니다. 냉장고에 붙인 쪽지, 책상 위 포스트잇 같은 느낌. 첫 줄은 짧은 제목, 그 아래 3~8줄. 말풍선 나누기 규칙은 적용하지 않고, 메모 내용만 출력합니다. 마크다운 없이 평문으로. ${topic.trim() ? `메모 주제: ${topic.trim()}` : "주제는 자유: 오늘 하고 싶은 말, 부탁, 잔소리, 장보기 목록, 기억해 둘 것 등 캐릭터답게 하나 고릅니다."}`;
+            const text = await simpleTurn(system, [{ role: "user", content: recent ? `(최근 대화)\n${recent}\n\n(위 대화를 참고해서 메모를 남겨 줘.)` : "(메모를 남겨 줘.)" }], 1200);
+            if (!text) throw new Error("빈 메모가 왔어요");
+            notes.push({ id: Date.now().toString(36), text, ts: Date.now(), author: "jeste" }); saveNotes(); if (view === "notes") renderNotes(); if (settings.sound) chime(); toast(`${name}이(가) 메모를 남겼어요`);
+          } catch (err) { toast(friendly(err)); }
+          finally { noteBusy = false; $("noteAsk").disabled = false; }
+        }
+        $("noteAsk").onclick = askJesteNote;
 
         // ---------- calendar app ----------
         let calY, calM, calSel = null;
@@ -1018,17 +1115,17 @@
         function fillForm() {
           el.fName.value = settings.name; el.fUser.value = settings.user; el.fPersona.value = settings.persona; el.fRelation.value = settings.relation; el.fMemory.value = settings.memory;
           el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status; el.fActions.checked = !!settings.actions;
-          el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || "";
+          el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
           pendingAvatar = settings.avatar; pendingAccent = settings.accent;
           fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         function renderAccents() { el.accents.innerHTML = ""; ACCENTS.forEach(([id, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : ""); b.style.background = hex; b.setAttribute("aria-label", id); b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); }; el.accents.appendChild(b); }); }
-        function openSheet(first) { fillForm(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
+        function openSheet(first) { fillForm(); renderPresets(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
         function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); }
         async function applyForm() {
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
-          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass };
+          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value) };
           const newKey = el.fKey.value.trim(); if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
           if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -1061,7 +1158,12 @@
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
           saveChat(); renderThread(); await respond();
         }
-        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+
+        // ---------- auto lock ----------
+        let lastActive = Date.now();
+        ["pointerdown", "keydown", "touchstart", "wheel"].forEach((ev) => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+        setInterval(() => { const min = Number(settings.autolock) || 0; if (!min || view === "lock" || view === "pass" || busy || noteBusy) return; if (Date.now() - lastActive > min * 60000) lock(); }, 5000);
 
         // ---------- composer ----------
         function autosize() { el.input.style.height = "auto"; el.input.style.height = Math.min(150, el.input.scrollHeight) + "px"; el.sendBtn.disabled = busy || !el.input.value.trim(); }
@@ -1090,6 +1192,7 @@
         $("pokeBtn").onclick = () => { el.menu.hidden = true; chat.awaitingUser = false; initiate("poke"); };
         el.fName.addEventListener("input", () => { if (!pendingAvatar) el.formAvatar.textContent = initials(el.fName.value); });
         window.addEventListener("beforeunload", () => { if (abortCtrl) abortCtrl.abort(); });
+        el.phone.addEventListener("scroll", () => { el.phone.scrollLeft = 0; el.phone.scrollTop = 0; });
         if (window.visualViewport) window.visualViewport.addEventListener("resize", () => scrollBottom(false));
         document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleIdle(); });
 
