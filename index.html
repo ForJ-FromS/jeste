@@ -323,7 +323,7 @@
       .head .hbtn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
       .head .hbtn.back svg { width: 28px; height: 28px; stroke-width: 2.2; }
       .head .right { display: flex; gap: 0; }
-      .head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center; color: var(--ct-ink); }
+      .head-main { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--sb) + env(safe-area-inset-top) + 2px); height: 42px; max-width: calc(100% - 196px); min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; color: var(--ct-ink); }
       .head-main .avatar { display: none; }
       .head-title { display: flex; align-items: center; gap: 3px; max-width: 100%; }
       .head-title strong { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
