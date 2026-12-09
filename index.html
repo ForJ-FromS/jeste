@@ -1793,6 +1793,7 @@
         const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
         // Firebase keeps the login under the app name, so the name has to be the same on every load.
         const FB_APP = "jeste";
+        const BUILD = "1209-6"; // shown in sync diagnostics so a stale cached page is easy to spot
         // Earlier builds used a new name per load ("jeste-<time>"), which lost the login on refresh: move that login over once.
         async function fbAdoptSession(apiKey) {
           const pre = "firebase:authUser:" + apiKey + ":", want = pre + FB_APP, old = pre + FB_APP + "-";
@@ -1994,9 +1995,14 @@
           } catch (e) {
             toast(fbErr(e));
             if (/api-key/.test((e && e.code) || "")) {
-              const k = String(sync.cfg.apiKey || ""), odd = /[^A-Za-z0-9_-]/.test(k); let direct = "연결 실패";
-              try { const r = await fetch("https://identitytoolkit.googleapis.com/v1/projects?key=" + encodeURIComponent(k)); direct = r.ok ? "정상" : "거절됨(" + r.status + ")"; } catch {}
-              $("syncStatus").textContent = `Firebase가 apiKey를 거절했어요. 앱이 읽은 값: ${k.slice(0, 8)}…${k.slice(-4)} (${k.length}자${odd ? ", 이상한 글자 있음" : ""}) · 구글에 직접 확인: ${direct}. 보통 AIza로 시작하는 39자예요.`;
+              // This device sent a key Google refused: collect what was actually sent so the cause can be told apart
+              const k = String(sync.cfg.apiKey || ""), odd = /[^A-Za-z0-9_-]/.test(k), base = "https://identitytoolkit.googleapis.com/v1/projects";
+              const probe = async (url, init) => { try { const r = await fetch(url, init); if (r.ok) return "정상"; let why = ""; try { why = ((await r.json()).error || {}).message || ""; } catch {} return `거절됨 ${r.status} ${why.slice(0, 60)}`; } catch (x) { return "연결 실패 " + String((x && x.message) || x).slice(0, 40); } };
+              const viaUrl = await probe(base + "?key=" + encodeURIComponent(k)), viaHeader = await probe(base, { headers: { "x-goog-api-key": k } });
+              const ua = navigator.userAgent, br = (ua.match(/(Edg|Whale|SamsungBrowser|Firefox|Chrome|Version)\/[\d.]+/) || [""])[0], os = (ua.match(/Windows NT [\d.]+|Android [\d.]+|iPhone OS [\d_]+|Mac OS X [\d_.]+/) || [""])[0];
+              const info = [`버전: ${BUILD}`, `읽은 키: ${k.slice(0, 8)}…${k.slice(-4)} (${k.length}자${odd ? ", 이상한 글자 있음" : ""})`, `프로젝트: ${sync.cfg.projectId}`, `구글 직접 확인(주소): ${viaUrl}`, `구글 직접 확인(헤더): ${viaHeader}`, `오류: ${(e && e.code) || ""}`, `브라우저: ${br} · ${os}`].join("\n");
+              $("syncStatus").textContent = "Firebase가 apiKey를 거절했어요 · " + info.replace(/\n/g, " · ");
+              alert("Firebase가 apiKey를 거절했어요.\n\n이 창을 그대로 찍어서 보내 주세요.\n\n" + info);
             }
           }
         }
