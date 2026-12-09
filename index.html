@@ -140,8 +140,8 @@
       .nhead span { display: flex; gap: 8px; }
       .nhead button { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.3); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: #fff; text-shadow: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
       .nav { position: relative; flex: none; }
-      .nav .appbadge { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; border-radius: 6px; background: linear-gradient(180deg, #5cf277, #1fbf4a); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
-      .nav .appbadge svg { width: 12px; height: 12px; fill: #fff; }
+      .nav .appbadge { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; border-radius: 6px; background: linear-gradient(180deg, #ffe27a, #ffc93c); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+      .nav .appbadge svg { width: 12px; height: 12px; fill: #3b2f12; }
       @keyframes slide { from { opacity: 0; transform: translateY(-16px) scale(0.98); } to { opacity: 1; transform: none; } }
       .noti .avatar { width: 40px; height: 40px; font-size: 15px; border-radius: 10px; border: 0; background: #2a3140; }
       .noti .avatar img { border-radius: 10px; }
@@ -153,8 +153,84 @@
       .lock .bottom { display: flex; justify-content: space-between; align-items: flex-end; padding: 18px 40px calc(40px + env(safe-area-inset-bottom)); }
       .lock .round { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,0.28); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 18px rgba(0,0,0,0.14); }
       .lock .round svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-      .lock .hint { font-size: 12px; opacity: 0; padding-bottom: 6px; }
+      .lock .hint { font-size: 12px; opacity: 0.55; letter-spacing: 0.02em; }
+      .lock .bottom { flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding: 10px 0 calc(30px + env(safe-area-inset-bottom)); }
+      .lock .lockcats { display: block; height: 32px; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+      .lock[data-lk="jeti"] .date { font-size: 16px; font-weight: 600; letter-spacing: 0.06em; color: #cbd3ee; margin-top: 30px; text-shadow: none; }
+      .lock[data-lk="jeti"] .time { color: #f6f3ff; font-weight: 600; font-size: 92px; -webkit-text-stroke: 0; text-shadow: 0 0 26px rgba(150,170,255,0.35); margin-top: 2px; }
+      .lock[data-lk="jeti"] .noti { background: rgba(26,33,72,0.62); color: #eef1fa; border: 1px solid rgba(255,255,255,0.07); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 8px 24px rgba(0,0,0,0.25); }
+      .lock[data-lk="jeti"] .noti:hover { background: rgba(32,40,84,0.7); }
+      .lock[data-lk="jeti"] .noti-time { color: #9aa3c4; }
+      .lock[data-lk="jeti"] .nstack .peek { background: rgba(26,33,72,0.5); box-shadow: none; }
+      .lock[data-lk="jeti"] .noti .avatar { background: #222842; }
+      .homebar { display: none !important; }
 
+
+      /* ===== messenger app (friends / chats / more / rooms) ===== */
+      .kk { --kk-bg: #fff; --kk-ink: #191919; --kk-sub: #8b8b8b; --kk-line: rgba(0,0,0,0.07); --kk-tabbg: rgba(255,255,255,0.95); --kk-on: #191919; --kk-off: #b9b9b9; --kk-badge: #ff5b3a; --kk-badge-ink: #fff; --kk-card: rgba(0,0,0,0.04); --kk-av: #e9ecf1;
+        background: var(--kk-bg); color: var(--kk-ink); padding-top: calc(var(--sb) + env(safe-area-inset-top)); user-select: none; }
+      .kk[data-kk="jeti"] { --kk-ink: #eef1fa; --kk-sub: #8d97b6; --kk-line: rgba(255,255,255,0.08); --kk-tabbg: rgba(11,15,36,0.9); --kk-on: #ffd36e; --kk-off: #66708f; --kk-badge: #ffd36e; --kk-badge-ink: #1f2130; --kk-card: rgba(255,255,255,0.05); --kk-av: #222842;
+        background: var(--kk-tile) 0 0 / 220px 220px repeat, linear-gradient(180deg, #0d1129 0%, #131a3a 60%, #18224a 100%); }
+      .kk[data-kk="dark"] { --kk-bg: #141821; --kk-ink: #eef1f7; --kk-sub: #8a93a6; --kk-line: rgba(255,255,255,0.07); --kk-tabbg: rgba(20,24,33,0.94); --kk-on: var(--accent); --kk-off: #5d6577; --kk-badge: var(--accent); --kk-badge-ink: var(--accent-ink); --kk-card: rgba(255,255,255,0.05); --kk-av: #232a37; }
+      .kk-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      .kk-pane[hidden] { display: none; }
+      .kk-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 52px; padding: 6px 12px 4px 20px; }
+      .kk-head h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+      .kk-head.sub { padding: 4px 8px; }
+      .kk-head.sub h1 { flex: 1; text-align: center; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .kk-ib { flex: none; width: 42px; height: 42px; display: grid; place-items: center; color: var(--kk-ink); border-radius: 12px; }
+      .kk-ib svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .kk-head.sub .kk-ib svg { width: 27px; height: 27px; stroke-width: 2.1; }
+      .kk-txtbtn { flex: none; min-width: 42px; padding: 8px 6px; font-size: 15px; color: var(--kk-ink); }
+      .kk-body { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: calc(86px + env(safe-area-inset-bottom)); scrollbar-width: none; }
+      .kk-body::-webkit-scrollbar { display: none; }
+      #roomsScreen .kk-body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+      .kk-me, .kk-row, .kk-room { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 20px; text-align: left; color: inherit; cursor: pointer; }
+      .kk-me:active, .kk-row:active, .kk-room:active { background: var(--kk-card); }
+      .kk-av { flex: none; width: 46px; height: 46px; border-radius: 17px; background: var(--kk-av); border: 0; color: var(--kk-sub); font-size: 17px; overflow: hidden; }
+      .kk-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 17px; }
+      .kk-me .kk-av { width: 58px; height: 58px; border-radius: 22px; }
+      .kk-av.me { display: grid; place-items: center; }
+      .kk-av.me img { width: 78%; height: auto; object-fit: contain; border-radius: 0; }
+      .kk-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+      .kk-tx b { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 15.5px; font-weight: 600; }
+      .kk-tx b span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .kk-me .kk-tx b { font-size: 17px; font-weight: 700; }
+      .kk-tx small { font-size: 12.5px; color: var(--kk-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .kk-cat { flex: none; height: 15px; width: auto; }
+      .kk[data-kk="jeti"] .kk-cat, .kk[data-kk="dark"] .kk-cat { filter: drop-shadow(0 0 0.7px rgba(225,232,255,0.95)) drop-shadow(0 0 2px rgba(170,185,255,0.35)); }
+      .kk-pill { flex: none; max-width: 44%; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--kk-line); color: var(--kk-sub); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .kk-sec { margin-top: 8px; padding: 14px 20px 6px; border-top: 1px solid var(--kk-line); font-size: 12.5px; color: var(--kk-sub); }
+      .kk-foot { display: block; height: 24px; width: auto; margin: 38px auto 0; opacity: 0.9; }
+      .kk-room .kk-av { width: 50px; height: 50px; border-radius: 19px; }
+      .kk-room .kk-av img { border-radius: 19px; }
+      .kk-r { flex: none; align-self: flex-start; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 4px; }
+      .kk-r time { font-size: 11px; color: var(--kk-sub); }
+      .kk-n { min-width: 19px; height: 19px; padding: 0 6px; border-radius: 10px; background: var(--kk-badge); color: var(--kk-badge-ink); font-size: 11.5px; font-weight: 700; font-style: normal; display: grid; place-items: center; }
+      .kk-ed { display: none; flex: none; gap: 6px; }
+      .kk-room.editing { cursor: default; }
+      .kk-room.editing .kk-ed { display: flex; }
+      .kk-room.editing .kk-r { display: none; }
+      .kk-ed button { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--kk-line); background: var(--kk-card); color: var(--kk-ink); font-size: 12.5px; }
+      .kk-ed button.del { color: #ff6363; }
+      .kk-new { display: block; width: calc(100% - 40px); margin: 14px 20px 0; padding: 13px; border-radius: 15px; border: 1.3px dashed var(--kk-off); color: var(--kk-sub); font-size: 14.5px; }
+      .kk-empty { padding: 40px 20px; text-align: center; color: var(--kk-sub); font-size: 13.5px; }
+      .kk-prof { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 20px 20px; text-align: center; }
+      .kk-prof .kk-av { width: 84px; height: 84px; border-radius: 32px; margin-bottom: 8px; font-size: 28px; }
+      .kk-prof .kk-av img { border-radius: 32px; }
+      .kk-prof b { display: flex; align-items: center; gap: 5px; font-size: 19px; }
+      .kk-prof small { font-size: 13px; color: var(--kk-sub); }
+      .kk-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 28px calc(6px + env(safe-area-inset-bottom)); background: var(--kk-tabbg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--kk-line); }
+      .kk-tabs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 4px; color: var(--kk-off); font-size: 10.5px; }
+      .kk-tabs button.on { color: var(--kk-on); font-weight: 600; }
+      .kk-tabs svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .kk-tabs .on svg { fill: currentColor; }
+      .kk-tabs .kk-badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; background: var(--kk-badge); color: var(--kk-badge-ink); font-size: 10.5px; font-weight: 700; font-style: normal; display: grid; place-items: center; }
+      .kk-tabs .kk-badge[hidden] { display: none; }
+      .kk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 6px; padding: 14px 14px; }
+      .kk-grid button { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--kk-ink); font-size: 12px; }
+      .kk-grid .gi { width: 54px; height: 54px; border-radius: 19px; display: grid; place-items: center; background: var(--kk-card); border: 1px solid var(--kk-line); }
+      .kk-grid svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
       /* ===== passcode ===== */
       .pass { color: #fff; align-items: center; padding-top: calc(var(--sb) + env(safe-area-inset-top) + 40px); user-select: none; }
       .pass .blur { position: absolute; inset: 0; backdrop-filter: blur(40px) brightness(0.55); -webkit-backdrop-filter: blur(40px) brightness(0.55); }
@@ -432,6 +508,20 @@
         --t-bg: #fff; --m-bg: #fee500; --m-ink: #1c1c1e; --b-r: 14px; --ct-comp: #fff; --ct-field: #f2f3f5; --ct-send: #fee500; --ct-send-ink: #1c1c1e; --ct-pin: #fff; }
       .chat[data-ct="classic"] .them:not(.cont) .bubble:not(.pic)::before { content: ""; width: 8px; height: 10px; left: -6px; top: 7px; background: var(--t-bg); clip-path: polygon(0 0, 100% 0, 100% 100%); }
       .chat[data-ct="classic"] .me:not(.cont) .bubble:not(.pic)::before { content: ""; width: 8px; height: 10px; right: -6px; top: 7px; background: var(--m-bg); clip-path: polygon(0 0, 100% 0, 0 100%); }
+      .chat[data-ct="jeti"] { --ct-bg: #121731; --ct-ink: #eef1fa; --ct-sub: #8d97b6; --ct-name: #dfe3f2; --ct-date: rgba(255,255,255,0.09); --ct-date-ink: #c4cbe0; --ct-one: #ffd36e;
+        --t-bg: linear-gradient(#2a3150, #222842); --t-ink: #f1f2fb; --t-line: #4a5378; --b-bw: 1.3px; --t-shadow: inset 0 1.5px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.18);
+        --m-bg: linear-gradient(#ffffff, #f2f4fa); --m-ink: #23273a; --m-line: #3a3f4f; --m-shadow: inset 0 -2px 0 rgba(40,50,90,0.08), 0 2px 8px rgba(0,0,0,0.18);
+        --ct-comp: #10142a; --ct-field: #1e2440; --ct-field-line: #2f3759; --ct-send: #ffd36e; --ct-send-ink: #1f2130; --ct-pin: #1c2240; --ct-pin-line: #2f3759; --ct-name-w: 0px;
+        background-image: var(--svg-moon), var(--svg-tile), linear-gradient(180deg, #0d1129 0%, #131a3a 60%, #18224a 100%);
+        background-repeat: no-repeat, repeat, no-repeat;
+        background-position: right 92px top calc(var(--sb) + env(safe-area-inset-top) - 6px), 0 0, 0 0;
+        background-size: 58px 58px, 220px 220px, 100% 100%; }
+      .chat[data-ct="jeti"] .msg .avatar { background: #222842; border: 1.5px solid #4a5378; color: #dfe3f2; }
+      .chat[data-ct="jeti"] .day { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .chat[data-ct="jeti"] .name::after { width: 25px; height: 19px; margin: -6px 0 -3px 1px; background-image: var(--cat, none); filter: drop-shadow(0 0 0.7px rgba(225,232,255,0.95)) drop-shadow(0 0 2px rgba(170,185,255,0.35)); }
+      .chat[data-ct="jeti"] .msg.me:not(.cont) { margin-top: 24px; }
+      .chat[data-ct="jeti"] .msg.me:not(.cont)::before { content: ""; position: absolute; right: 12px; top: -19px; width: 30px; height: 21px; background: var(--cat, none) no-repeat center bottom / contain; z-index: 1; pointer-events: none; }
+      .chat[data-ct="jeti"] .thread::-webkit-scrollbar-thumb { background: #3a4266; }
       .ctpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
       .ctpick button { display: flex; flex-direction: column; gap: 5px; align-items: stretch; padding: 0; background: none; font-size: 12.5px; color: inherit; text-align: center; }
       .ctpick .pv { position: relative; height: 92px; border-radius: 14px; outline: 2.5px solid transparent; outline-offset: 1px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.15); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; padding: 0 9px 12px; background-size: 90px 90px; }
@@ -439,6 +529,7 @@
       .ctpick .on { font-weight: 700; }
       .ctpick .pv i { display: block; height: 17px; border-radius: 9px; border: 1.3px solid transparent; }
       .ctpick .pv i:nth-of-type(1) { width: 64%; } .ctpick .pv i:nth-of-type(2) { width: 50%; align-self: flex-end; }
+      .ctpick .pv b.img { width: 38px; height: 24px; right: 3px; top: 6px; }
       .ctpick .pv b { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; background: no-repeat center / contain; }
       .menu { position: absolute; right: 10px; top: calc(var(--sb) + env(safe-area-inset-top) + 52px); z-index: 6; display: grid; min-width: 236px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,0.96); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 14px 40px rgba(0,0,0,0.18); color: #000; transform-origin: top right; animation: pop 0.15s ease-out; }
       .menu button { text-align: left; padding: 11px 14px; border-radius: 10px; font-size: 15.5px; font-weight: 500; color: #000; display: flex; align-items: center; gap: 12px; }
@@ -520,9 +611,8 @@
           <div class="lockwidgets" id="lockWidgets"></div>
           <div class="notis" id="notis"></div>
           <div class="bottom">
-            <span class="round"><svg viewBox="0 0 24 24"><path d="M9 3h6l2 5-1 2v11H8V10L7 8z"/><path d="M12 13v3"/></svg></span>
-            <span class="hint" id="lockHint">탭해서 잠금 해제</span>
-            <span class="round"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7l1.5-3h3L15 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
+            <img class="lockcats" src="cats/couple-sleep.png" alt="" />
+            <span class="hint" id="lockHint">탭해서 열기</span>
           </div>
         </section>
 
@@ -537,11 +627,40 @@
         </section>
 
         <!-- ===== home ===== -->
-        <section class="screen wall home" id="homeScreen" hidden>
-          <div class="hgrid" id="appGrid"></div>
-          <div class="pagedots"><i class="on"></i><i></i></div>
-          <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</div>
-          <nav class="dock" id="dock"></nav>
+        <section class="screen kk" id="homeScreen" hidden>
+          <div class="kk-pane" data-pane="friends">
+            <header class="kk-head"><h1>친구</h1><button type="button" class="kk-ib" id="kkSet" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1.1 2.5 1.1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1.1-2.5-1.1-2.5 2.4-1.4.6-2.7 2.7.6z"/></svg></button></header>
+            <div class="kk-body">
+              <div class="kk-me" id="kkMe" role="button" tabindex="0"><span class="kk-av me"><img src="cats/w-sit.png" alt="" /></span><span class="kk-tx"><b><span id="kkMyName">나</span></b><small id="kkMyMsg"></small></span></div>
+              <div class="kk-sec">친구 1</div>
+              <div class="kk-row" id="kkFriend" role="button" tabindex="0"><span class="avatar kk-av" id="kkFriendAv">제</span><span class="kk-tx"><b><span id="kkFriendName">제스테</span><img class="kk-cat" src="cats/b-loaf.png" alt="" /></b><small id="kkFriendSub"></small></span><span class="kk-pill" id="kkFriendMsg" hidden></span></div>
+              <img class="kk-foot" src="cats/couple-sleep.png" alt="" />
+            </div>
+          </div>
+          <div class="kk-pane" data-pane="chats" hidden>
+            <header class="kk-head"><h1>채팅</h1><button type="button" class="kk-ib" id="kkNewRoom" aria-label="새 채팅방"><svg viewBox="0 0 24 24"><path d="M11 4.5c-4.4.3-8 3.2-8 6.8 0 2.4 1.5 4.5 3.9 5.8l-.7 3.2 3.6-2.2c.7.1 1.4.2 2.2.2 4.7 0 8.6-2.9 9-6.6"/><path d="M18 2.5v7M14.5 6h7"/></svg></button></header>
+            <div class="kk-body"><div id="kkChatList"></div></div>
+          </div>
+          <div class="kk-pane" data-pane="more" hidden>
+            <header class="kk-head"><h1>더보기</h1></header>
+            <div class="kk-body"><div class="kk-grid" id="kkMore"></div></div>
+          </div>
+          <nav class="kk-tabs" id="kkTabs">
+            <button type="button" data-tab="friends" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4.2"/><path d="M4.5 20.5c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8z"/></svg><span>친구</span></button>
+            <button type="button" data-tab="chats"><svg viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.3 0 2.6 1.6 4.8 4.1 6.1l-.8 3.4 3.8-2.3c.6.1 1.2.1 1.9.1 5 0 9-3.2 9-7.3S17 3.5 12 3.5z"/></svg><i class="kk-badge" data-badge hidden></i><span>채팅</span></button>
+            <button type="button" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg><span>더보기</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== rooms with him ===== -->
+        <section class="screen kk" id="roomsScreen" hidden>
+          <header class="kk-head sub"><button type="button" class="kk-ib" id="roomsBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="roomsTitle">제스테</h1><button type="button" class="kk-txtbtn" id="roomsEdit">편집</button></header>
+          <div class="kk-body">
+            <div class="kk-prof"><span class="avatar kk-av" id="roomsAv">제</span><b><span id="roomsName">제스테</span><img class="kk-cat" src="cats/b-sit.png" alt="" /></b><small id="roomsStatus"></small></div>
+            <div class="kk-sec">채팅방 <span id="roomsCount">1</span></div>
+            <div id="roomsList"></div>
+            <button type="button" class="kk-new" id="roomsNew">＋ 새 채팅방 만들기</button>
+          </div>
         </section>
 
         <!-- ===== chat ===== -->
@@ -587,7 +706,7 @@
             <div class="appbar26"><button class="glass gcircle" type="button" id="vClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="glass gpill sub"><span id="vCount">1 / 13</span><small id="vSub">제스테 · 설아</small></div><button class="glass gcircle" type="button" id="vDel" aria-label="삭제" style="color:#ff3b30"><svg viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M8 7l.8 12h6.4L16 7"/></svg></button></div>
             <div class="vstage"><img id="vImg" alt="" /><button type="button" class="glass gcircle vnav prev" id="vPrev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button type="button" class="glass gcircle vnav next" id="vNext" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
             <div class="vstrip" id="vStrip"></div>
-            <div class="vtools"><button class="glass gcircle" type="button" id="vShare" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button><div class="glass gpill"><button type="button" id="vLock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>잠금 배경</button><button type="button" id="vHome"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>홈 배경</button><button type="button" id="vWidget"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M4 17l4.5-4.2 3 2.7 3.2-3.5L20 16.5"/></svg>위젯</button></div><button class="glass gcircle" type="button" id="vInfo" aria-label="정보"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
+            <div class="vtools"><button class="glass gcircle" type="button" id="vShare" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button><div class="glass gpill"><button type="button" id="vLock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>잠금 배경</button><button type="button" id="vHome" style="display:none"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>홈 배경</button><button type="button" id="vWidget"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M4 17l4.5-4.2 3 2.7 3.2-3.5L20 16.5"/></svg>위젯</button></div><button class="glass gcircle" type="button" id="vInfo" aria-label="정보"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
           </div>
         </section>
 
@@ -680,16 +799,16 @@
               <div class="two"><div class="field"><label for="fCarrier">통신사 표시</label><input id="fCarrier" type="text" maxlength="8" placeholder="SKT" autocomplete="off" /></div>
               <div class="field"><label for="fAutolock">자동 잠금</label><select id="fAutolock"><option value="0">안 함</option><option value="1">1분</option><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option></select>
                 </div></div>
-              <p class="help">자동 잠금: 아무것도 안 건드리면 잠금 화면으로 돌아가요. 홈의 "잠금" 아이콘이나 PC 프레임의 전원 버튼으로 바로 잠글 수도 있어요.</p>
+              <p class="help">자동 잠금: 아무것도 안 건드리면 잠금 화면으로 돌아가요. 더보기의 "잠금"이나 PC 프레임의 전원 버튼으로 바로 잠글 수도 있어요.</p>
               <div class="bannerbox" style="background:#f2f2f7"><b>홈 화면에 설치</b><br>아이폰: 사파리에서 공유 버튼 → "홈 화면에 추가". 그러면 주소창 없이 전체 화면으로 열리고, 진짜 앱처럼 아이콘이 생겨요.<br>안드로이드: 크롬 메뉴 → "앱 설치" 또는 "홈 화면에 추가".<button class="btn ios" id="installBtn" type="button" hidden style="margin-top:8px">지금 설치</button></div>
             </div>
             <div class="card">
               <h3>배경화면</h3>
               <div class="wallpick">
                 <div class="card" style="padding:10px"><div class="prev lockprev" id="prevLock" data-time="9:41"></div><label class="btn ios" for="lockFile">잠금 화면 사진</label><input id="lockFile" type="file" accept="image/*" hidden /></div>
-                <div class="card" style="padding:10px"><div class="prev homeprev" id="prevHome"></div><label class="btn ios" for="homeFile">홈 화면 사진</label><input id="homeFile" type="file" accept="image/*" hidden /></div>
+                <div class="card" style="padding:10px" hidden><div class="prev homeprev" id="prevHome"></div><label class="btn ios" for="homeFile">홈 화면 사진</label><input id="homeFile" type="file" accept="image/*" hidden /></div>
               </div>
-              <div class="seg" id="wallTarget"><button type="button" data-t="lock" class="on">잠금 화면에 적용</button><button type="button" data-t="home">홈 화면에 적용</button></div>
+              <div class="seg" id="wallTarget" hidden><button type="button" data-t="lock" class="on">잠금 화면에 적용</button><button type="button" data-t="home">홈 화면에 적용</button></div>
               <div class="presets" id="presets"></div>
               <p class="help">고르면 바로 적용돼요. 사진첩 앱에서 사진을 열어 배경으로 설정할 수도 있어요.</p>
             </div>
@@ -746,7 +865,18 @@
         const ACCENTS = [["gold", "#ffd36e", "#14110a"], ["mint", "#3fc1a0", "#ffffff"], ["blue", "#0a84ff", "#ffffff"], ["pink", "#ff8fb1", "#ffffff"]];
         const INITIATIVE = { rare: [15, 40], often: [3, 10] };
         const LONG_ABSENCE_H = 3;
+        const NIGHT_SKY = (() => {
+          let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+          let stars = ""; for (let i = 0; i < 80; i++) stars += `<circle cx="${(rnd() * 390).toFixed(1)}" cy="${(rnd() * 700).toFixed(1)}" r="${(0.35 + rnd() * 1.05).toFixed(2)}" opacity="${(0.2 + rnd() * 0.65).toFixed(2)}"/>`;
+          const spark = (x, y, k, c, o) => `<path transform="translate(${x} ${y}) scale(${k})" d="M9 1.5c.8 4.4 2.6 6.4 7 7.2-4.4.8-6.2 2.8-7 7.2-.8-4.4-2.6-6.4-7-7.2 4.4-.8 6.2-2.8 7-7.2z" fill="${c}" opacity="${o}"/>`;
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090c22"/><stop offset=".55" stop-color="#141a3e"/><stop offset="1" stop-color="#2a2f63"/></linearGradient><radialGradient id="m" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><radialGradient id="h" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#7d86d8" stop-opacity=".28"/><stop offset="1" stop-color="#7d86d8" stop-opacity="0"/></radialGradient></defs>`
+            + `<rect width="390" height="844" fill="url(#a)"/><rect y="520" width="390" height="324" fill="url(#h)"/><g fill="#fff">${stars}</g>`
+            + spark(52, 236, 0.8, "#ffe9a8", 0.7) + spark(322, 352, 0.55, "#fff", 0.55) + spark(96, 470, 0.5, "#ffe9a8", 0.45) + spark(268, 120, 0.45, "#fff", 0.5)
+            + `<circle cx="46" cy="300" r="30" fill="url(#m)"/><path d="M49 286a14 14 0 1 0 9.2 24.6A11.4 11.4 0 0 1 49 286z" fill="#ffe7a3"/></svg>`;
+          return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+        })();
         const PRESETS = {
+          jeti: NIGHT_SKY,
           aurora: "radial-gradient(at 20% 15%, #6b4ff5 0, transparent 50%), radial-gradient(at 85% 10%, #ff6ea6 0, transparent 45%), radial-gradient(at 60% 85%, #2fb6ff 0, transparent 50%), linear-gradient(180deg, #1b1340, #0a0a1a)",
           dusk: "radial-gradient(at 30% 20%, #ff9a5a 0, transparent 50%), radial-gradient(at 80% 60%, #ff4d7d 0, transparent 50%), radial-gradient(at 20% 90%, #5a3dff 0, transparent 55%), linear-gradient(180deg, #2b1030, #0a0612)",
           ocean: "radial-gradient(at 20% 20%, #1fd1c1 0, transparent 50%), radial-gradient(at 80% 30%, #1f6fff 0, transparent 50%), radial-gradient(at 50% 95%, #0b2a5c 0, transparent 60%), linear-gradient(180deg, #06203a, #020a16)",
@@ -755,7 +885,7 @@
         };
         const PHOTOS = Array.from({ length: 13 }, (_, i) => `photos/p${String(i + 1).padStart(2, "0")}.jpg`);
         const THUMB = (src) => src.startsWith("photos/p") ? src.replace("photos/p", "photos/t") : src;
-        const DEFAULT_LOCK = "photos/p13.jpg", DEFAULT_HOME = "photos/p08.jpg";
+        const DEFAULT_LOCK = "preset:jeti", DEFAULT_HOME = "photos/p08.jpg";
         const THEMES = [
           ["slate", "슬레이트", "#8593a8", "#f6f8fb", false], ["dusty", "더스티 블루", "#a3b1c6", "#ffffff", false], ["mocha", "모카", "#a89482", "#fff8f2", false],
           ["sage", "세이지", "#98a594", "#f7faf5", false], ["grey", "그레이", "#9b9ca2", "#ffffff", false], ["charcoal", "차콜", "#3a3d44", "#e9eaee", true], ["night", "미드나잇", "#22262f", "#ffd36e", true],
@@ -830,7 +960,7 @@
 
         const $ = (id) => document.getElementById(id);
         const el = {};
-        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","appGrid","dock","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","fAutolock","photoGrid","viewer","vImg","vCount","vDel","lockWidgets","themes","fClockFont","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
+        ["phone","statusbar","sbTime","batFill","lockScreen","lockDate","lockTime","notis","lockHint","passScreen","passTitle","passDots","keypad","passCancel","homeScreen","roomsScreen","chatScreen","thread","input","sendBtn","composer","headAvatar","headName","headStatus","statusDot","sheet","menu","toast","firstRun","banner","bannerAvatar","bannerName","bannerText","homebar","photosScreen","prevLock","prevHome","wallTarget","presets","notesScreen","noteListView","noteEditView","noteList","noteText","noteStamp","calScreen","calTitle","calDays","calInfo","clockScreen","clockFace","digital","digdate","ddayNum","ddayDate","calcScreen","calcOut","calcKeys","fName","fUser","fPersona","fRelation","fMemory","fExamples","fGreeting","fStatus","fActions","fKey","fModel","fEffort","fInitiative","fSound","fNotify","fPass","fAutolock","photoGrid","viewer","vImg","vCount","vDel","lockWidgets","themes","fClockFont","formAvatar","accents","testStatus"].forEach((id) => { el[id] = $(id); });
 
         // ---------- state ----------
         const storedSettings = loadJSON(KEY_SETTINGS, {});
@@ -844,13 +974,24 @@
         const okWall = (v) => v && (v.startsWith("preset:") || v.startsWith("data:") || v.startsWith("photos/"));
         if (!okWall(wallHome)) wallHome = DEFAULT_HOME; if (!okWall(wallLock)) wallLock = DEFAULT_LOCK;
         let notes = loadJSON(KEY_NOTES, []);
+        if (!settings.jetiMigrated) { settings.chatTheme = "jeti"; if (wallLock === "photos/p13.jpg") { wallLock = DEFAULT_LOCK; localStorage.setItem(KEY_LOCKWALL, wallLock); } settings.jetiMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
+        // several chat rooms with him: "main" lives in KEY_CHAT (and is the only one synced), the rest in KEY_CHAT.<id>
+        const KEY_ROOMS = "jeste.v2.rooms";
+        const tagRoom = (c, id) => { Object.defineProperty(c, "_id", { value: id, writable: true, configurable: true, enumerable: false }); if (!Array.isArray(c.messages)) c.messages = []; return c; };
+        const roomKey = (id) => id === "main" ? KEY_CHAT : KEY_CHAT + "." + id;
+        let mainChat = tagRoom(chat, "main");
+        let rooms = loadJSON(KEY_ROOMS, null);
+        if (!rooms || !Array.isArray(rooms.list)) rooms = { list: [] };
+        if (!rooms.list.some((r) => r.id === "main")) rooms.list.unshift({ id: "main", title: "", at: 0 });
+        const roomChats = new Map();
+        let chatBack = "rooms", busyRoom = null;
         let pendingAvatar = settings.avatar, pendingAccent = settings.accent;
         let busy = false, abortCtrl = null, view = "lock", idleTimer = null, afterUnlock = "home", passBuf = "";
 
         function loadJSON(key, fb) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch { return fb; } }
         function saveSettingsRaw() { localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
         function saveSettings() { settings._at = Date.now(); saveSettingsRaw(); schedulePush(); }
-        function saveChat() { try { localStorage.setItem(KEY_CHAT, JSON.stringify(chat)); } catch { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); } schedulePush(); }
+        function saveChat(c = chat) { try { localStorage.setItem(roomKey(c._id || "main"), JSON.stringify(c)); } catch { toast("저장 공간이 꽉 찼어요. 대화를 내보내고 지워주세요."); } if (c === mainChat) schedulePush(); }
         function saveNotes() { localStorage.setItem(KEY_NOTES, JSON.stringify(notes)); schedulePush(); }
 
         // ---------- helpers ----------
@@ -870,7 +1011,7 @@
         function applyAccent(id) { const a = ACCENTS.find((x) => x[0] === id) || ACCENTS[0]; el.phone.style.setProperty("--accent", a[1]); el.phone.style.setProperty("--accent-ink", a[2]); }
         function applyTheme(id) { const t = THEMES.find((x) => x[0] === id) || THEMES[0]; el.phone.style.setProperty("--ico", t[2]); el.phone.style.setProperty("--glyph", t[3]); el.phone.classList.toggle("dark-mat", t[4]); el.homeScreen.classList.toggle("soft", !!settings.homeBlur); el.lockTime.className = "time" + (settings.clockFont && settings.clockFont !== "default" ? " " + settings.clockFont : ""); }
         const wallCSS = (v) => v.startsWith("preset:") ? (PRESETS[v.slice(7)] || PRESETS.aurora) : `url("${v}")`;
-        function applyWalls() { el.lockScreen.style.backgroundImage = wallCSS(wallLock); el.passScreen.style.backgroundImage = wallCSS(wallLock); el.homeScreen.style.backgroundImage = wallCSS(wallHome); el.prevLock.style.backgroundImage = wallCSS(wallLock); el.prevHome.style.backgroundImage = wallCSS(wallHome); renderPresets(); }
+        function applyWalls() { el.lockScreen.style.backgroundImage = wallCSS(wallLock); el.passScreen.style.backgroundImage = wallCSS(wallLock); el.lockScreen.dataset.lk = el.passScreen.dataset.lk = wallLock === "preset:jeti" ? "jeti" : ""; el.prevLock.style.backgroundImage = wallCSS(wallLock); el.prevHome.style.backgroundImage = wallCSS(wallHome); renderPresets(); }
 
         // ---------- clock / status bar ----------
         function tickClock() {
@@ -905,18 +1046,16 @@
         }
 
         // ---------- screens ----------
-        const SCREENS = { lock: el.lockScreen, pass: el.passScreen, home: el.homeScreen, chat: el.chatScreen, photos: el.photosScreen, notes: el.notesScreen, cal: el.calScreen, clock: el.clockScreen, calc: el.calcScreen };
+        const SCREENS = { lock: el.lockScreen, pass: el.passScreen, home: el.homeScreen, rooms: el.roomsScreen, chat: el.chatScreen, photos: el.photosScreen, notes: el.notesScreen, cal: el.calScreen, clock: el.clockScreen, calc: el.calcScreen };
         function show(which) {
           view = which; hideBanner();
           Object.entries(SCREENS).forEach(([k, s]) => { s.hidden = k !== which; s.classList.remove("enter"); });
           void SCREENS[which].offsetWidth; SCREENS[which].classList.add("enter");
           if (which !== "photos") closeViewer();
-          el.homebar.hidden = which === "lock" || which === "pass";
           el.phone.classList.toggle("darktext", darkView(which));
           el.sbTime.textContent = which === "lock" ? (settings.carrier || "SKT") : el.sbTime.dataset.t || el.sbTime.textContent;
-          el.homebar.classList.toggle("dark", false);
           if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); autosize(); setTimeout(() => el.input.focus(), 50); }
-          if (which === "home") renderHome();
+          if (which === "home" || which === "rooms") renderHome();
           if (which === "lock") renderNotis();
           if (which === "cal") renderCal();
           if (which === "notes") renderNotes();
@@ -966,46 +1105,100 @@
           { id: "lock", label: "잠금", html: ICON(`<rect width="60" height="60" fill="url(#gLock)"/><rect x="18" y="27" width="24" height="18" rx="4" fill="#fff"/><path d="M23 27v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="30" cy="35" r="2.2" fill="#2c2c2e"/><path d="M30 35v4" stroke="#2c2c2e" stroke-width="2" stroke-linecap="round"/>`, `<linearGradient id="gLock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4f"/><stop offset="1" stop-color="#1e1e21"/></linearGradient>`) },
           { id: "settings", label: "설정", html: ICON(`<rect width="60" height="60" fill="url(#gSet)"/><g fill="none" stroke="#f2f2f7"><circle cx="30" cy="30" r="17.5" stroke-width="6" stroke-dasharray="6.9 6.85" stroke-dashoffset="3.4"/><circle cx="30" cy="30" r="13.5" stroke-width="6"/></g><circle cx="30" cy="30" r="5.6" fill="#f2f2f7"/><circle cx="30" cy="30" r="3.2" fill="#7a7a80"/>`, `<linearGradient id="gSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1a1a6"/><stop offset="1" stop-color="#5e5e63"/></linearGradient>`) },
         ];
-        function appButton(id) {
-          const a = APPS.find((x) => x.id === id); const b = document.createElement("button"); b.type = "button"; b.className = "app"; b.dataset.app = a.id;
-          b.innerHTML = `<span class="ico">${a.html}${a.id === "chat" ? '<span class="badge" data-badge hidden></span>' : ""}</span><span class="lbl">${a.label}</span>`;
-          b.onclick = () => openApp(a.id); return b;
+        // ---------- messenger: friends / chats / more, and the rooms with him ----------
+        const LI = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
+        const MORE = [
+          ["photos", "사진", '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>'],
+          ["notes", "메모", '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/>'],
+          ["cal", "캘린더", '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
+          ["clock", "시계", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+          ["calc", "계산기", '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>'],
+          ["theme", "테마", '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.8 2-1.8 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.9-1.6h2.2c2.1 0 3.6-1.5 3.6-3.6C20.5 6.6 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>'],
+          ["settings", "설정", '<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1.1 2.5 1.1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1.1-2.5-1.1-2.5 2.4-1.4.6-2.7 2.7.6z"/>'],
+          ["lock", "잠금", '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>'],
+        ];
+        MORE.forEach(([id, label, d]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.app = id; b.innerHTML = `<span class="gi">${LI(d)}</span>${label}`; b.onclick = () => openApp(id); $("kkMore").appendChild(b); });
+        function openApp(id) {
+          if (id === "settings") { openSheet(!apiKey); return; } if (id === "lock") { lock(); return; }
+          if (id === "theme") { openSheet(false); setTimeout(() => { const n = $("chatThemes"); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); }, 280); return; }
+          show(id);
         }
-        function photoWidget(slot) {
-          const w = document.createElement("button"); w.type = "button"; w.className = "wgt small";
-          w.innerHTML = `<span class="wbox"><img alt="" /></span><span class="lbl">사진</span>`;
-          w.onclick = () => { const list = widgetPool(); if (!list.length) return; const wp = settings.widgetPhotos.slice(); wp[slot] = ((wp[slot] || 0) + 1) % list.length; settings.widgetPhotos = wp; saveSettings(); renderHome(); };
-          w.dataset.slot = slot; return w;
+        let homeTab = "friends", roomsEditing = false;
+        function setTab(t) { homeTab = t; el.homeScreen.querySelectorAll(".kk-pane").forEach((p) => { p.hidden = p.dataset.pane !== t; }); $("kkTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); renderHome(); }
+        $("kkTabs").querySelectorAll("button").forEach((b) => { b.onclick = () => setTab(b.dataset.tab); });
+        const tap = (node, fn) => { node.onclick = fn; node.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }; };
+        tap($("kkFriend"), () => { roomsEditing = false; show("rooms"); });
+        tap($("kkMe"), () => openSheet(!apiKey));
+        $("kkSet").onclick = () => openSheet(!apiKey);
+        $("roomsBack").onclick = () => show("home");
+        $("roomsEdit").onclick = () => { roomsEditing = !roomsEditing; renderHome(); };
+        $("roomsNew").onclick = () => newRoom("rooms");
+        $("kkNewRoom").onclick = () => newRoom("home");
+
+        const roomMeta = (id) => rooms.list.find((r) => r.id === id);
+        function roomChat(id) {
+          if (id === "main") return mainChat;
+          if (!roomChats.has(id)) roomChats.set(id, tagRoom(loadJSON(roomKey(id), { messages: [], stripThinking: false, unread: 0, awaitingUser: false }), id));
+          return roomChats.get(id);
         }
-        const widgetPool = () => [...userPhotos.map((p) => p.data), ...PHOTOS];
-        function jesteWidget() {
-          const w = document.createElement("button"); w.type = "button"; w.className = "wgt medium";
-          w.innerHTML = `<span class="wbox"><span class="jw"><span class="avatar" id="widgetAvatar">제</span><span class="wb"><span class="wt"><b id="widgetName"></b><span id="widgetTime"></span></span><span class="wm" id="widgetMsg"></span></span></span></span><span class="lbl" id="widgetLabel">메신저</span>`;
-          w.onclick = () => show("chat"); return w;
+        function saveRooms() { localStorage.setItem(KEY_ROOMS, JSON.stringify(rooms)); }
+        const roomTitle = (r) => (r && r.title) || (r && r.id !== "main" ? "채팅방" : settings.name || "캐릭터");
+        const lastShown = (c) => c.messages.filter((m) => (m.role === "assistant" || m.role === "user") && visible(m)).at(-1);
+        const roomActivity = (r) => { const l = lastShown(roomChat(r.id)); return l ? l.ts : r.at || 0; };
+        const listTime = (ts) => { if (sameDay(ts, Date.now())) return kTime(ts); if (sameDay(ts, Date.now() - 86400000)) return "어제"; const d = new Date(ts); return d.getFullYear() === new Date().getFullYear() ? `${d.getMonth() + 1}월 ${d.getDate()}일` : `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
+        function selectRoom(id) {
+          if (!roomMeta(id)) id = "main";
+          const c = roomChat(id); if (c === chat) return;
+          chat = c; pendingImgs = []; renderAttach(); el.input.value = ""; autosize();
+          renderHead(); setBusy(busy); if (view === "chat") renderThread();
         }
-        (function buildHome() {
-          const g = el.appGrid;
-          ["chat", "photos"].forEach((id) => g.appendChild(appButton(id))); g.appendChild(photoWidget(0)); ["notes", "cal"].forEach((id) => g.appendChild(appButton(id)));
-          g.appendChild(photoWidget(1)); ["clock", "calc", "lock", "settings"].forEach((id) => g.appendChild(appButton(id)));
-          ["chat", "notes", "photos", "settings"].forEach((id) => { const b = appButton(id); b.querySelector(".lbl").hidden = true; el.dock.appendChild(b); });
-        })();
-        function openApp(id) { if (id === "settings") { openSheet(!apiKey); return; } if (id === "lock") { lock(); return; } show(id); }
-        function renderHome() {
-          const last = chat.messages.filter((m) => (m.role === "assistant" || m.role === "user") && visible(m)).at(-1);
-          const wa = $("widgetAvatar"), wn = $("widgetName"), wm = $("widgetMsg"), wt = $("widgetTime");
-          if (wa) {
-            fillAvatar(wa, settings.avatar, settings.name); wn.textContent = settings.name; $("widgetLabel").textContent = settings.name;
-            if (last) { wm.textContent = (last.role === "user" ? "나: " : "") + splitBubbles(textOf(last)).join(" "); wm.className = "wm"; wt.textContent = relTime(last.ts); }
-            else { wm.textContent = apiKey ? "아직 대화가 없어요. 눌러서 시작해요." : "설정에서 API 키를 넣으면 시작할 수 있어요."; wm.className = "wm empty"; wt.textContent = ""; }
+        function openRoom(id, back) { selectRoom(id); chatBack = back || "rooms"; show("chat"); }
+        function newRoom(back) {
+          const title = prompt("새 채팅방 이름", `채팅방 ${rooms.list.length + 1}`); if (title === null) return;
+          const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+          rooms.list.push({ id, title: title.trim().slice(0, 30), at: Date.now() }); saveRooms(); openRoom(id, back);
+        }
+        function renameRoom(r) { const t = prompt("채팅방 이름", roomTitle(r)); if (t === null) return; r.title = t.trim().slice(0, 30); saveRooms(); renderHome(); renderHead(); }
+        function deleteRoom(r) {
+          if (r.id === "main") return; if (!confirm(`'${roomTitle(r)}' 채팅방을 지울까요? 대화도 같이 사라져요.`)) return;
+          const c = roomChat(r.id); if (busyRoom === c && abortCtrl) abortCtrl.abort();
+          c.messages.forEach((m) => (m.imgs || []).forEach((id) => { idbDelIn("chatimg", id); imgCache.delete(id); }));
+          localStorage.removeItem(roomKey(r.id)); roomChats.delete(r.id); rooms.list = rooms.list.filter((x) => x !== r); saveRooms();
+          if (chat === c) selectRoom("main"); renderNotis(); renderHome();
+        }
+        function roomRow(r, editing, back) {
+          const c = roomChat(r.id), last = lastShown(c), unread = c.messages.filter((m) => m.role === "assistant" && m.unread).length;
+          const row = document.createElement("div"); row.className = "kk-room" + (editing ? " editing" : ""); row.dataset.room = r.id;
+          if (!editing) { row.setAttribute("role", "button"); row.tabIndex = 0; tap(row, () => openRoom(r.id, back)); }
+          const av = document.createElement("span"); av.className = "avatar kk-av"; fillAvatar(av, settings.avatar, settings.name); row.appendChild(av);
+          const tx = document.createElement("span"); tx.className = "kk-tx"; const t = document.createElement("b"); const ts = document.createElement("span"); ts.textContent = roomTitle(r); t.appendChild(ts); tx.appendChild(t);
+          const p = document.createElement("small"); p.textContent = last ? (last.imgs && last.imgs.length && !textOf(last).trim() ? "사진" : splitBubbles(textOf(last)).join(" ")) : "아직 대화가 없어요"; tx.appendChild(p); row.appendChild(tx);
+          const right = document.createElement("span"); right.className = "kk-r"; const tm = document.createElement("time"); tm.textContent = last ? listTime(last.ts) : ""; right.appendChild(tm);
+          if (unread) { const n = document.createElement("i"); n.className = "kk-n"; n.textContent = unread > 99 ? "99+" : unread; right.appendChild(n); } row.appendChild(right);
+          if (editing) {
+            const ed = document.createElement("span"); ed.className = "kk-ed";
+            const rn = document.createElement("button"); rn.type = "button"; rn.textContent = "이름"; rn.onclick = () => renameRoom(r); ed.appendChild(rn);
+            if (r.id !== "main") { const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "삭제"; del.onclick = () => deleteRoom(r); ed.appendChild(del); }
+            row.appendChild(ed);
           }
-          const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread).length;
-          document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread; b.textContent = unread; });
-          const pool = widgetPool();
-          el.appGrid.querySelectorAll(".wgt.small").forEach((w) => { const i = settings.widgetPhotos[Number(w.dataset.slot)] || 0; const src = pool[i % pool.length] || ""; const img = w.querySelector("img"); if (img.getAttribute("src") !== src) img.src = src; });
+          return row;
+        }
+        function renderHead() { el.headName.textContent = chat === mainChat ? settings.name || "캐릭터" : roomTitle(roomMeta(chat._id)); }
+        function renderHome() {
+          $("kkMyName").textContent = settings.user || "나"; $("kkMyMsg").textContent = settings.anniversary ? `${settings.name} ♡ D+${Math.floor((new Date(new Date().toDateString()) - new Date(settings.anniversary + "T00:00:00")) / 86400000) + 1}` : "";
+          fillAvatar($("kkFriendAv"), settings.avatar, settings.name); $("kkFriendName").textContent = settings.name || "캐릭터";
+          const st = (settings.status || "").trim(); $("kkFriendMsg").hidden = !st; $("kkFriendMsg").textContent = st;
+          $("kkFriendSub").textContent = rooms.list.length > 1 ? `채팅방 ${rooms.list.length}개` : "";
+          const sorted = rooms.list.slice().sort((x, y) => roomActivity(y) - roomActivity(x));
+          const cl = $("kkChatList"); cl.innerHTML = ""; sorted.forEach((r) => cl.appendChild(roomRow(r, false, "home")));
+          const rl = $("roomsList"); rl.innerHTML = ""; sorted.forEach((r) => rl.appendChild(roomRow(r, roomsEditing, "rooms")));
+          $("roomsEdit").textContent = roomsEditing ? "완료" : "편집"; $("roomsNew").hidden = roomsEditing;
+          $("roomsCount").textContent = rooms.list.length; $("roomsTitle").textContent = settings.name || "캐릭터"; $("roomsName").textContent = settings.name || "캐릭터";
+          $("roomsStatus").textContent = st; fillAvatar($("roomsAv"), settings.avatar, settings.name);
+          const unread = unreadAll().length; document.querySelectorAll("[data-badge]").forEach((x) => { x.hidden = !unread; x.textContent = unread > 99 ? "99+" : unread; });
           tickClock();
         }
         document.querySelectorAll("[data-home]").forEach((b) => { b.onclick = () => show("home"); });
-        el.homebar.onclick = () => show("home");
         $("powerBtn").onclick = lock;
         function iconHands() { const d = new Date(); const sec = d.getSeconds(), min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60; document.querySelectorAll("[data-hh]").forEach((x) => x.setAttribute("transform", `rotate(${hr * 30} 30 30)`)); document.querySelectorAll("[data-mh]").forEach((x) => x.setAttribute("transform", `rotate(${min * 6} 30 30)`)); document.querySelectorAll("[data-sh]").forEach((x) => x.setAttribute("transform", `rotate(${sec * 6} 30 30)`)); }
         setInterval(() => { if (view === "home") iconHands(); }, 1000);
@@ -1016,28 +1209,30 @@
           if (batteryLevel !== null) items.push({ p: Math.round(batteryLevel * 100), txt: `${Math.round(batteryLevel * 100)}<small>%</small>`, lbl: "배터리" });
           items.push({ plain: true, txt: `<span class="stack"><small>${DAYS[d.getDay()]}</small>${d.getDate()}</span>`, lbl: `${d.getMonth() + 1}월` });
           if (settings.anniversary) { const days = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(settings.anniversary + "T00:00:00")) / 86400000) + 1; items.push({ plain: true, txt: `<span class="stack"><small>D+</small>${days}</span>`, lbl: "함께" }); }
-          const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread).length;
+          const unread = unreadAll().length;
           items.push({ plain: true, txt: unread ? String(unread) : "·", lbl: settings.name });
           el.lockWidgets.innerHTML = items.map((it) => `<span class="lw"><span class="ring${it.plain ? " plain" : ""}" style="--p:${it.p || 0}%">${it.txt}</span>${it.lbl}</span>`).join("");
         }
         // ---------- notifications ----------
         let notiExpanded = false;
-        function notiCard(m) {
+        function unreadAll() { const out = []; rooms.list.forEach((r) => { roomChat(r.id).messages.forEach((m) => { if (m.role === "assistant" && m.unread) out.push({ m, rid: r.id }); }); }); return out.sort((a, b) => a.m.ts - b.m.ts); }
+        function notiCard(it) {
+          const m = it.m;
           const card = document.createElement("button"); card.type = "button"; card.className = "noti";
           const nav = document.createElement("div"); nav.className = "nav"; const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); nav.appendChild(av);
           const badge = document.createElement("i"); badge.className = "appbadge"; badge.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 5 3.6 6.5L4.8 21l3.8-1.9c1.1.3 2.2.4 3.4.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>'; nav.appendChild(badge); card.appendChild(nav);
           const body = document.createElement("div"); body.className = "noti-body";
           const top = document.createElement("div"); top.className = "noti-top";
-          const nm = document.createElement("span"); nm.className = "noti-name"; nm.textContent = settings.name; const tm = document.createElement("span"); tm.className = "noti-time"; tm.textContent = relTime(m.ts);
+          const nm = document.createElement("span"); nm.className = "noti-name"; nm.textContent = it.rid === "main" ? settings.name : `${settings.name} · ${roomTitle(roomMeta(it.rid))}`; const tm = document.createElement("span"); tm.className = "noti-time"; tm.textContent = relTime(m.ts);
           top.appendChild(nm); top.appendChild(tm); body.appendChild(top);
           const tx = document.createElement("div"); tx.className = "noti-text"; tx.textContent = splitBubbles(textOf(m)).join("\n"); body.appendChild(tx);
-          card.appendChild(body); card.onclick = (e) => { e.stopPropagation(); tryUnlock("chat"); }; return card;
+          card.appendChild(body); card.onclick = (e) => { e.stopPropagation(); selectRoom(it.rid); chatBack = "rooms"; tryUnlock("chat"); }; return card;
         }
-        function clearNotis() { chat.messages.forEach((m) => { delete m.unread; }); chat.unread = 0; saveChat(); notiExpanded = false; renderNotis(); renderHome(); }
+        function clearNotis() { rooms.list.forEach((r) => { const c = roomChat(r.id); if (!c.messages.some((m) => m.unread)) return; c.messages.forEach((m) => { delete m.unread; }); c.unread = 0; saveChat(c); }); notiExpanded = false; renderNotis(); renderHome(); }
         function renderNotis() {
           renderLockWidgets(); el.notis.innerHTML = "";
-          const unread = chat.messages.filter((m) => m.role === "assistant" && m.unread);
-          document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread.length; b.textContent = unread.length; });
+          const unread = unreadAll();
+          document.querySelectorAll("[data-badge]").forEach((b) => { b.hidden = !unread.length; b.textContent = unread.length > 99 ? "99+" : unread.length; });
           const list = unread.slice().reverse(); if (!list.length) { notiExpanded = false; return; }
           if (list.length > 1 && !notiExpanded) {
             const stack = document.createElement("div"); stack.className = "nstack"; const card = notiCard(list[0]); card.onclick = (e) => { e.stopPropagation(); notiExpanded = true; renderNotis(); }; stack.appendChild(card);
@@ -1053,19 +1248,22 @@
           list.slice(0, 20).forEach((m) => el.notis.appendChild(notiCard(m)));
         }
         let bannerTimer;
-        function showBanner(m) {
+        let bannerRoom = "main";
+        function showBanner(m, room = chat) {
+          bannerRoom = room._id || "main";
           fillAvatar(el.bannerAvatar, settings.avatar, settings.name); el.bannerName.textContent = settings.name; el.bannerText.textContent = splitBubbles(textOf(m)).join(" ");
           el.banner.classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(hideBanner, 6000);
         }
         function hideBanner() { el.banner.classList.remove("show"); }
-        el.banner.onclick = () => { hideBanner(); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); };
+        el.banner.onclick = () => { hideBanner(); selectRoom(bannerRoom); if (view === "lock" || view === "pass") tryUnlock("chat"); else { if (view !== "chat") chatBack = "rooms"; show("chat"); } };
         (() => { let y0 = null; el.banner.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true }); el.banner.addEventListener("touchmove", (e) => { if (y0 !== null && y0 - e.touches[0].clientY > 24) { y0 = null; hideBanner(); } }, { passive: true }); })();
-        function notifyArrival(m) {
-          if (view !== "chat") { m.unread = true; chat.unread = (chat.unread || 0) + 1; saveChat(); renderNotis(); if (view === "home") renderHome(); if (view !== "pass") showBanner(m); }
-          if (settings.sound && (view !== "chat" || document.hidden)) chime();
+        function notifyArrival(m, room = chat) {
+          const away = view !== "chat" || chat !== room;
+          if (away) { m.unread = true; room.unread = (room.unread || 0) + 1; saveChat(room); renderNotis(); if (view === "home" || view === "rooms") renderHome(); if (view !== "pass") showBanner(m, room); }
+          if (settings.sound && (away || document.hidden)) chime();
           if (settings.notify && document.hidden && "Notification" in window && Notification.permission === "granted") {
             const opts = { body: splitBubbles(textOf(m)).join("\n"), icon: settings.avatar || "icon-192.png", badge: "icon-192.png", tag: "jeste-" + m.ts, renotify: true };
-            const fallback = () => { try { const n = new Notification(settings.name, opts); n.onclick = () => { window.focus(); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); n.close(); }; } catch {} };
+            const fallback = () => { try { const n = new Notification(settings.name, opts); n.onclick = () => { window.focus(); selectRoom(room._id || "main"); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); n.close(); }; } catch {} };
             if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then((reg) => reg ? reg.showNotification(settings.name, opts).catch(fallback) : fallback()).catch(fallback); else fallback();
           }
         }
@@ -1097,29 +1295,37 @@
           nightTile: SV("0 0 210 210", `<g fill="#fff"><circle cx="20" cy="30" r="1" opacity=".35"/><circle cx="90" cy="12" r=".8" opacity=".25"/><circle cx="160" cy="48" r="1.1" opacity=".3"/><circle cx="60" cy="96" r=".8" opacity=".25"/><circle cx="130" cy="130" r="1" opacity=".3"/><circle cx="196" cy="160" r=".9" opacity=".25"/><circle cx="34" cy="176" r="1.1" opacity=".3"/><circle cx="100" cy="196" r=".8" opacity=".2"/></g>` + at(176, 92, 10, G_SPARK("#ffd36e", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".35" ') + at(70, 150, 8, G_SPARK("#fff", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".3" ')),
           moon: SV("0 0 64 64", `<circle cx="30" cy="35" r="20" fill="#ffe7a3" stroke="#c99a3a" stroke-width="1.6"/><circle cx="41" cy="26" r="3.2" fill="#f6d382"/><circle cx="19.5" cy="45" r="2.4" fill="#f6d382"/><circle cx="37" cy="47" r="1.6" fill="#f6d382"/><path d="M20.5 34.5q3 2.6 6 0M33 34.5q3 2.6 6 0" fill="none" stroke="#6b4e16" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="40" rx="2.8" ry="1.6" fill="#ffb48a" opacity=".75"/><ellipse cx="40" cy="40" rx="2.8" ry="1.6" fill="#ffb48a" opacity=".75"/><path d="M28.5 40q1.5 1.3 3 0" fill="none" stroke="#6b4e16" stroke-width="1.3" stroke-linecap="round"/><path d="M47 9l1.6 3.4 3.4 1.6-3.4 1.6L47 19l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff6d8"/><circle cx="56" cy="24" r="1.3" fill="#fff6d8"/><path d="M50 3.5h4l-4 4h4" fill="none" stroke="#c9cfdb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`),
         };
+        Object.assign(ART, {
+          jetiMoon: SV("0 0 90 90", `<defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="45" cy="45" r="44" fill="url(#g)"/><path d="M50 26a19 19 0 1 0 12.5 33.4A15.5 15.5 0 0 1 50 26z" fill="#ffe7a3"/><circle cx="38" cy="50" r="2.2" fill="#f5d27f" opacity=".7"/><circle cx="34" cy="40" r="1.4" fill="#f5d27f" opacity=".7"/>`),
+          jetiStars: SV("0 0 220 220", `<g fill="#fff"><circle cx="18" cy="22" r="1.1" opacity=".7"/><circle cx="70" cy="58" r=".7" opacity=".45"/><circle cx="150" cy="16" r="1" opacity=".6"/><circle cx="204" cy="84" r=".9" opacity=".5"/><circle cx="42" cy="128" r="1" opacity=".55"/><circle cx="118" cy="104" r=".7" opacity=".4"/><circle cx="182" cy="168" r="1.1" opacity=".6"/><circle cx="92" cy="198" r=".8" opacity=".45"/><circle cx="12" cy="182" r=".6" opacity=".4"/></g>` + at(100, 34, 11, G_SPARK("#ffe9a8", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".75" ') + at(166, 122, 8, G_SPARK("#fff", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".55" ')),
+        });
+        const CATS_W = ["w-sit", "w-look", "w-sleep", "w-heart", "w-wash"], CATS_B = ["b-sit", "b-loaf", "b-what", "b-heart", "b-wash"];
+        const catFor = (list, ts) => `url("cats/${list[Math.floor((ts || 0) / 1000) % list.length]}.png")`;
         const CHAT_THEMES = {
+          jeti: { label: "제티", dark: true, tile: ART.jetiStars, moon: ART.jetiMoon, pvImg: "cats/couple-sleep.png", pv: { bg: "#151a2e", t: "#262c44", tl: "#4a5378", m: "#fff", ml: "#3a3f4f" } },
           peach: { label: "말랑 피치", deco: ART.peach, name: ART.peach, mascot: ART.bunny, tile: ART.peachTile, pv: { bg: "#fdf8f6", t: "#fbd9cf", tl: "#eaa999", m: "#fbd9cf", ml: "#eaa999" } },
           mono: { label: "우주 몽글", deco: ART.star, name: ART.planet, mascot: ART.puppy, pv: { bg: "#f2f2f2", t: "#fff", tl: "#262626", m: "#fff", ml: "#262626" } },
           soda: { label: "크림소다", deco: ART.spark, deco2: ART.plus, name: ART.heart, mascot: ART.soda, tile: ART.sodaTile, pv: { bg: "#fff", t: "#e1f3fd", tl: "#2d3440", m: "#fff", ml: "#2d3440" } },
           midnight: { label: "미드나잇", dark: true, deco: ART.goldSpark, name: ART.goldStar, mascot: ART.moon, tile: ART.nightTile, pv: { bg: "#141821", t: "#232a37", tl: "#343d4f", m: "var(--accent)", ml: "transparent" } },
           classic: { label: "클래식", pv: { bg: "#b2c7d9", t: "#fff", tl: "transparent", m: "#fee500", ml: "transparent" } },
         };
-        const chatThemeId = (id) => (CHAT_THEMES[id] ? id : "peach");
-        const darkView = (v) => ["photos", "notes", "cal"].includes(v) || (v === "chat" && !CHAT_THEMES[chatThemeId(settings.chatTheme)].dark);
+        const chatThemeId = (id) => (CHAT_THEMES[id] ? id : "jeti");
+        const darkView = (v) => ["photos", "notes", "cal"].includes(v) || (["chat", "home", "rooms"].includes(v) && !CHAT_THEMES[chatThemeId(settings.chatTheme)].dark);
         function applyChatTheme(id) {
           id = chatThemeId(id); const t = CHAT_THEMES[id], node = el.chatScreen; node.dataset.ct = id;
-          [["--svg-deco", t.deco], ["--svg-deco2", t.deco2], ["--svg-name", t.name], ["--svg-mascot", t.mascot], ["--svg-tile", t.tile]].forEach(([k, v]) => node.style.setProperty(k, v ? svgUrl(v) : "none"));
+          [["--svg-deco", t.deco], ["--svg-deco2", t.deco2], ["--svg-name", t.name], ["--svg-mascot", t.mascot], ["--svg-tile", t.tile], ["--svg-moon", t.moon]].forEach(([k, v]) => node.style.setProperty(k, v ? svgUrl(v) : "none"));
+          const kk = id === "jeti" ? "jeti" : t.dark ? "dark" : "light"; [el.homeScreen, el.roomsScreen].forEach((n) => { n.dataset.kk = kk; n.style.setProperty("--kk-tile", svgUrl(ART.jetiStars)); });
           if (t.mascot) node.dataset.mascot = "1"; else delete node.dataset.mascot;
-          if (view === "chat" && !el.sheet.classList.contains("open")) el.phone.classList.toggle("darktext", !t.dark);
+          if (["chat", "home", "rooms"].includes(view) && !el.sheet.classList.contains("open")) el.phone.classList.toggle("darktext", !t.dark);
         }
-        let pendingChatTheme = "peach";
+        let pendingChatTheme = "jeti";
         function renderChatThemes() {
           const box = $("chatThemes"); box.innerHTML = "";
           Object.entries(CHAT_THEMES).forEach(([id, t]) => {
             const b = document.createElement("button"); b.type = "button"; b.className = pendingChatTheme === id ? "on" : "";
             const pv = document.createElement("div"); pv.className = "pv"; pv.style.backgroundColor = t.pv.bg; if (t.tile) pv.style.backgroundImage = svgUrl(t.tile);
             const i1 = document.createElement("i"); i1.style.background = t.pv.t; i1.style.borderColor = t.pv.tl; const i2 = document.createElement("i"); i2.style.background = t.pv.m; i2.style.borderColor = t.pv.ml;
-            pv.appendChild(i1); pv.appendChild(i2); if (t.mascot) { const m = document.createElement("b"); m.style.backgroundImage = svgUrl(t.mascot); pv.appendChild(m); }
+            pv.appendChild(i1); pv.appendChild(i2); if (t.mascot || t.pvImg) { const m = document.createElement("b"); if (t.pvImg) { m.className = "img"; m.style.backgroundImage = `url("${t.pvImg}")`; } else m.style.backgroundImage = svgUrl(t.mascot); pv.appendChild(m); }
             b.appendChild(pv); b.appendChild(document.createTextNode(t.label));
             b.onclick = () => { pendingChatTheme = id; renderChatThemes(); applyChatTheme(id); };
             box.appendChild(b);
@@ -1130,7 +1336,7 @@
 
         function render() {
           applyAccent(settings.accent); applyChatTheme(settings.chatTheme); applyTheme(settings.theme); applyWalls();
-          el.headName.textContent = settings.name || "캐릭터"; el.headStatus.textContent = settings.status || "온라인";
+          renderHead(); el.headStatus.textContent = busy && busyRoom === chat ? "입력 중…" : settings.status || "온라인";
           fillAvatar(el.headAvatar, settings.avatar, settings.name); document.title = `${settings.name || "Jeste"} Phone`;
           renderThread(); renderNotis(); renderHome();
         }
@@ -1164,6 +1370,7 @@
         }
         function appendBubble(role, text, ts, cont, one, extraClass) {
           const wrap = document.createElement("div"); wrap.className = `msg ${role === "user" ? "me" : "them"}${cont ? " cont" : ""}${extraClass ? " " + extraClass : ""}`;
+          if (!cont && el.chatScreen.dataset.ct === "jeti") wrap.style.setProperty("--cat", catFor(role === "user" ? CATS_W : CATS_B, ts));
           if (role !== "user") { const av = document.createElement("div"); av.className = "avatar"; fillAvatar(av, settings.avatar, settings.name); wrap.appendChild(av); }
           const col = document.createElement("div"); col.className = "col"; const row = document.createElement("div"); row.className = "brow";
           if (role !== "user" && !cont) { const nm = document.createElement("div"); nm.className = "name"; nm.textContent = settings.name || "캐릭터"; col.appendChild(nm); }
@@ -1180,15 +1387,15 @@
         }
         function typingBubble(cont) { const t = appendBubble("assistant", "", Date.now(), cont, false, "live pop"); t.bubble.className = "bubble typing"; t.bubble.innerHTML = "<i></i><i></i><i></i>"; return t; }
         function scrollBottom(smooth = true) { el.thread.style.scrollBehavior = smooth ? "smooth" : "auto"; el.thread.scrollTop = el.thread.scrollHeight; }
-        function pushNotice(text, error) { chat.messages.push({ role: "notice", text, error: !!error, ts: Date.now() }); saveChat(); }
+        function pushNotice(text, error, room = chat) { room.messages.push({ role: "notice", text, error: !!error, ts: Date.now() }); saveChat(room); }
 
         // ---------- API ----------
         const IMAGE_BUDGET = 6;
-        async function buildMessages() {
-          const real = chat.messages.filter((m) => m.role === "user" || m.role === "assistant");
+        async function buildMessages(c = chat) {
+          const real = c.messages.filter((m) => m.role === "user" || m.role === "assistant");
           let w = real.slice(-HISTORY_WINDOW); const windowed = w.length < real.length;
           while (w.length && w[0].role !== "user") w.shift();
-          const strip = windowed || chat.stripThinking;
+          const strip = windowed || c.stripThinking;
           const out = w.map((m) => { let content = m.content; if (Array.isArray(content) && strip) { content = content.filter((b) => b.type !== "thinking" && b.type !== "redacted_thinking"); if (!content.length) content = [{ type: "text", text: textOf(m) || "…" }]; } if (Array.isArray(content) && !content.length) content = textOf(m) || "…"; return { role: m.role, content, imgs: m.imgs, raw: typeof m.content === "string" ? m.content : "" }; });
           let budget = IMAGE_BUDGET;
           for (let i = out.length - 1; i >= 0; i--) {
@@ -1236,29 +1443,31 @@
           return { content: blocks.filter(Boolean), stopReason, text };
         }
         const isSignatureError = (err) => err.status === 400 && /thinking|signature/i.test(String(err.message));
-        function liveRenderer() {
+        function liveRenderer(room = chat) {
           const nodes = []; let typing = typingBubble(false);
-          setTimeout(() => el.thread.querySelectorAll(".meta .one").forEach((n) => n.remove()), 700);
+          setTimeout(() => { if (chat === room) el.thread.querySelectorAll(".meta .one").forEach((n) => n.remove()); }, 700);
           return {
-            update(text) { const parts = splitBubbles(text); for (let i = 0; i < parts.length; i++) { if (!nodes[i]) { if (typing) { typing.wrap.remove(); typing = null; } nodes[i] = appendBubble("assistant", parts[i], Date.now(), i > 0, false, "pop"); } else if (nodes[i].bubble.textContent !== parts[i]) nodes[i].bubble.textContent = parts[i]; } scrollBottom(); },
+            update(text) { if (chat !== room) return; if (typing && !typing.wrap.isConnected) typing = null; if (nodes.length && !nodes[0].wrap.isConnected) nodes.length = 0; const parts = splitBubbles(text); for (let i = 0; i < parts.length; i++) { if (!nodes[i]) { if (typing) { typing.wrap.remove(); typing = null; } nodes[i] = appendBubble("assistant", parts[i], Date.now(), i > 0, false, "pop"); } else if (nodes[i].bubble.textContent !== parts[i]) nodes[i].bubble.textContent = parts[i]; } scrollBottom(); },
             clear() { if (typing) typing.wrap.remove(); nodes.forEach((n) => n.wrap.remove()); },
           };
         }
         async function respond() {
           if (busy) return; if (!apiKey) { openSheet(true); return; }
+          const room = chat; busyRoom = room;
           busy = true; setBusy(true); abortCtrl = new AbortController();
-          const live = liveRenderer(); scrollBottom();
+          const live = liveRenderer(room); scrollBottom();
+          const redraw = () => { if (chat === room) renderThread(); };
           try {
             let result;
-            try { result = await streamTurn(await buildMessages(), live.update, abortCtrl.signal); }
-            catch (err) { if (isSignatureError(err) && !chat.stripThinking) { chat.stripThinking = true; saveChat(); live.clear(); result = await streamTurn(await buildMessages(), live.update, abortCtrl.signal); } else throw err; }
+            try { result = await streamTurn(await buildMessages(room), live.update, abortCtrl.signal); }
+            catch (err) { if (isSignatureError(err) && !room.stripThinking) { room.stripThinking = true; saveChat(room); live.clear(); result = await streamTurn(await buildMessages(room), live.update, abortCtrl.signal); } else throw err; }
             live.clear(); const ts = Date.now();
-            if (result.stopReason === "refusal" && !result.text.trim()) { pushNotice("이 답장은 안전 정책 때문에 보낼 수 없었어요. 다른 말로 다시 보내 보세요.", true); renderThread(); }
-            else { const content = result.content.length ? result.content : [{ type: "text", text: result.text }]; const m = { role: "assistant", content, ts }; chat.messages.push(m); saveChat(); renderThread(); notifyArrival(m); }
-          } catch (err) { live.clear(); if (err.name !== "AbortError") pushNotice(friendly(err), true); renderThread(); }
-          finally { busy = false; abortCtrl = null; setBusy(false); scheduleIdle(); }
+            if (result.stopReason === "refusal" && !result.text.trim()) { pushNotice("이 답장은 안전 정책 때문에 보낼 수 없었어요. 다른 말로 다시 보내 보세요.", true, room); redraw(); }
+            else { const content = result.content.length ? result.content : [{ type: "text", text: result.text }]; const m = { role: "assistant", content, ts }; room.messages.push(m); saveChat(room); redraw(); notifyArrival(m, room); if (view === "home" || view === "rooms") renderHome(); }
+          } catch (err) { live.clear(); if (err.name !== "AbortError") pushNotice(friendly(err), true, room); redraw(); }
+          finally { busy = false; busyRoom = null; abortCtrl = null; setBusy(false); scheduleIdle(); }
         }
-        function setBusy(on) { el.sendBtn.disabled = on || (!el.input.value.trim() && !pendingImgs.length); el.statusDot.classList.toggle("busy", on); el.headStatus.textContent = on ? "입력 중…" : settings.status || "온라인"; }
+        function setBusy(on) { el.sendBtn.disabled = on || (!el.input.value.trim() && !pendingImgs.length); el.statusDot.classList.toggle("busy", on); el.headStatus.textContent = on && busyRoom === chat ? "입력 중…" : settings.status || "온라인"; }
         let pendingImgs = [];
         function renderAttach() { const box = $("attach"); box.innerHTML = ""; box.hidden = !pendingImgs.length; pendingImgs.forEach((d, i) => { const w = document.createElement("div"); const im = document.createElement("img"); im.src = d; im.alt = ""; const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "첨부 제거"); x.onclick = () => { pendingImgs.splice(i, 1); renderAttach(); autosize(); }; w.appendChild(im); w.appendChild(x); box.appendChild(w); }); }
         function addAttachment(file) { if (!file || !file.type.startsWith("image/")) return; if (pendingImgs.length >= 4) { toast("사진은 한 번에 4장까지 보낼 수 있어요"); return; } loadImage(file, 1280, 1280, false, (d) => { pendingImgs.push(d); renderAttach(); autosize(); if (view === "chat") el.input.focus(); }); }
@@ -1319,6 +1528,7 @@
         function idb() { return new Promise((res, rej) => { const r = indexedDB.open("jeste", 2); r.onupgradeneeded = () => { const db = r.result; ["photos", "chatimg"].forEach((st) => { if (!db.objectStoreNames.contains(st)) db.createObjectStore(st, { keyPath: "id" }); }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
         async function idbPutIn(store, obj) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction(store, "readwrite"); t.objectStore(store).put(obj); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
         async function idbGetIn(store, id) { try { const db = await idb(); return await new Promise((res, rej) => { const q = db.transaction(store).objectStore(store).get(id); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); } catch { return null; } }
+        async function idbDelIn(store, id) { try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction(store, "readwrite"); t.objectStore(store).delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch {} }
         async function idbClear(store) { try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction(store, "readwrite"); t.objectStore(store).clear(); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch {} }
         const imgCache = new Map();
         async function getImg(id) { if (imgCache.has(id)) return imgCache.get(id); const r = await idbGetIn("chatimg", id); const d = r && r.data || null; if (d) imgCache.set(id, d); return d; }
@@ -1462,7 +1672,7 @@
           el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
           pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false; $("fLockWidgets").checked = !!settings.lockWidgets; $("fCarrier").value = settings.carrier || "";
           $("fSyncUrl").value = sync.url || ""; $("fSyncCode").value = sync.code || ""; $("fSyncKey").checked = !!sync.syncKey; $("fServerInit").checked = !!settings.serverInit; $("fQuiet").value = settings.quiet || "1-8"; renderSyncStatus();
-          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); pendingChatTheme = settings.chatTheme || "peach"; renderChatThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
+          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); pendingChatTheme = chatThemeId(settings.chatTheme); renderChatThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         let pendingTheme = settings.theme;
         function renderThemes() { el.themes.innerHTML = ""; THEMES.forEach(([id, label, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingTheme === id ? " on" : ""); b.style.background = hex; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => { pendingTheme = id; renderThemes(); }; el.themes.appendChild(b); }); }
@@ -1499,7 +1709,13 @@
         function importSettings(file) { if (!file) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); const s = j.settings || j; settings = { ...settings, ...pick(s, SETTING_KEYS) }; if (!ACCENTS.some(([id]) => id === settings.accent)) settings.accent = "gold"; saveSettings(); fillForm(); render(); toast("설정을 불러왔어요"); } catch { toast("설정 파일을 읽을 수 없어요"); } }; r.readAsText(file); }
         function pick(obj, keys) { const o = {}; keys.forEach((k) => { if (k in obj) o[k] = obj[k]; }); return o; }
         function download(name, data, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
-        function resetChat() { if (!confirm("대화 내용을 모두 지울까요? 되돌릴 수 없어요.")) return; if (abortCtrl) abortCtrl.abort(); idbClear("chatimg"); imgCache.clear(); pendingImgs = []; renderAttach(); chat = { messages: [], stripThinking: false, unread: 0, awaitingUser: false, clearedAt: Date.now() }; if (settings.greeting) chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); renderThread(); renderNotis(); el.menu.hidden = true; }
+        function resetChat() {
+          if (!confirm("이 채팅방의 대화를 모두 지울까요? 되돌릴 수 없어요.")) return; if (abortCtrl && busyRoom === chat) abortCtrl.abort();
+          chat.messages.forEach((m) => (m.imgs || []).forEach((id) => { idbDelIn("chatimg", id); imgCache.delete(id); })); pendingImgs = []; renderAttach();
+          const main = chat === mainChat; const fresh = tagRoom({ messages: [], stripThinking: false, unread: 0, awaitingUser: false, clearedAt: Date.now() }, chat._id || "main");
+          if (main) { mainChat = fresh; if (settings.greeting) fresh.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); } else roomChats.set(fresh._id, fresh);
+          chat = fresh; saveChat(); renderThread(); renderNotis(); el.menu.hidden = true;
+        }
         async function regenerate() {
           el.menu.hidden = true; if (busy) return;
           while (chat.messages.length && chat.messages.at(-1).role === "notice") chat.messages.pop();
@@ -1507,7 +1723,7 @@
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
           saveChat(); renderThread(); await respond();
         }
-        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier", "lockWidgets", "chatTheme"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier", "lockWidgets", "chatTheme", "jetiMigrated"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
 
         // ---------- auto lock ----------
         let lastActive = Date.now();
@@ -1521,7 +1737,7 @@
         el.composer.addEventListener("submit", (e) => { e.preventDefault(); sendMessage(); });
 
         // ---------- wiring ----------
-        $("backBtn").onclick = () => show("home");
+        $("backBtn").onclick = () => show(chatBack === "home" ? "home" : "rooms");
         $("menuSettings").onclick = () => { el.menu.hidden = true; openSheet(!apiKey); };
         $("menuNote").onclick = () => { el.menu.hidden = true; askJesteNote(); };
         $("calBtn").onclick = () => show("cal");
@@ -1566,7 +1782,7 @@
           const wall = async (v) => v && v.startsWith("data:") ? { blob: await wallBlobId(v) } : v;
           return {
             v: 1, t: Date.now(), settings: { ...settings }, settingsAt: settings._at || 0, apiKey: sync.syncKey ? apiKey : undefined,
-            chat: { messages: chat.messages, stripThinking: !!chat.stripThinking, unread: chat.unread || 0, awaitingUser: !!chat.awaitingUser, clearedAt: chat.clearedAt || 0 },
+            chat: { messages: mainChat.messages, stripThinking: !!mainChat.stripThinking, unread: mainChat.unread || 0, awaitingUser: !!mainChat.awaitingUser, clearedAt: mainChat.clearedAt || 0 },
             notes, tomb: sync.tomb, wallLock: await wall(wallLock), wallHome: await wall(wallHome), wallAt: { lock: wallAt("lock"), home: wallAt("home") },
             photos: userPhotos.map((p) => ({ id: p.id, ts: p.ts })),
             server: { enabled: !!settings.serverInit && !!sync.syncKey && !!apiKey, apiKey: settings.serverInit && sync.syncKey ? apiKey : "", model: settings.model, effort: settings.effort, system: settings.serverInit ? buildSystem() : "", initiative: settings.initiative, quiet: settings.quiet || "1-8", name: settings.name, user: settings.user, tz: -new Date().getTimezoneOffset() },
@@ -1574,23 +1790,23 @@
         }
         const fp = (d) => JSON.stringify({ m: ((d.chat && d.chat.messages) || []).map((m) => msgKey(m) + (m.unread ? "!" : "")), n: (d.notes || []).map((x) => x.id + ":" + x.ts), s: d.settingsAt || 0, wl: d.wallLock, wh: d.wallHome, p: (d.photos || []).map((x) => x.id).sort(), c: (d.chat && d.chat.clearedAt) || 0, tn: ((d.tomb && d.tomb.notes) || []).length, tp: ((d.tomb && d.tomb.photos) || []).length, k: !!d.apiKey, srv: !!(d.server && d.server.enabled) });
         function mergeTomb(a, b) { const m = new Map(); [...(a || []), ...(b || [])].forEach((t) => { const c = m.get(t.id); if (!c || t.ts > c.ts) m.set(t.id, t); }); return [...m.values()].slice(-200); }
-        function isAutoGreetingOnly() { return chat.messages.length === 1 && chat.messages[0].role === "assistant" && textOf(chat.messages[0]) === settings.greeting; }
+        function isAutoGreetingOnly() { return mainChat.messages.length === 1 && mainChat.messages[0].role === "assistant" && textOf(mainChat.messages[0]) === settings.greeting; }
         function mergeRemote(r) {
           const need = [], newUnread = [];
-          const beforeChat = fp({ chat, notes, settingsAt: settings._at, photos: userPhotos, tomb: sync.tomb, wallLock, wallHome, apiKey });
+          const beforeChat = fp({ chat: mainChat, notes, settingsAt: settings._at, photos: userPhotos, tomb: sync.tomb, wallLock, wallHome, apiKey });
           if ((r.settingsAt || 0) > (settings._at || 0) && r.settings) { const keep = { passMigrated: settings.passMigrated }; settings = { ...settings, ...r.settings, ...keep, _at: r.settingsAt }; saveSettingsRaw(); }
           if (sync.syncKey && r.apiKey && !apiKey) { apiKey = r.apiKey; localStorage.setItem(KEY_API, apiKey); }
           const rc = r.chat || { messages: [] };
-          const clearedAt = Math.max(chat.clearedAt || 0, rc.clearedAt || 0);
-          const map = new Map(); const local = isAutoGreetingOnly() && (rc.messages || []).length ? [] : chat.messages;
+          const clearedAt = Math.max(mainChat.clearedAt || 0, rc.clearedAt || 0);
+          const map = new Map(); const local = isAutoGreetingOnly() && (rc.messages || []).length ? [] : mainChat.messages;
           local.forEach((m) => map.set(msgKey(m), m));
           (rc.messages || []).forEach((m) => { const k = msgKey(m); const l = map.get(k); if (!l) { map.set(k, m); if (m.role === "assistant" && m.unread && m.ts >= clearedAt) newUnread.push(m); } else { if (l.unread && m.unread) l.unread = true; else delete l.unread; if (m.imgs && !l.imgs) l.imgs = m.imgs; } });
           const msgs = [...map.values()].filter((m) => (m.ts || 0) >= clearedAt).sort((a, b) => a.ts - b.ts);
-          chat.messages = msgs; chat.clearedAt = clearedAt; chat.stripThinking = !!(chat.stripThinking || rc.stripThinking);
-          chat.unread = msgs.filter((m) => m.role === "assistant" && m.unread).length;
+          mainChat.messages = msgs; mainChat.clearedAt = clearedAt; mainChat.stripThinking = !!(mainChat.stripThinking || rc.stripThinking);
+          mainChat.unread = msgs.filter((m) => m.role === "assistant" && m.unread).length;
           const li = msgs.map((m) => m.role === "user" || m.role === "assistant").lastIndexOf(true);
-          chat.awaitingUser = li > 0 && msgs[li].role === "assistant" && !!msgs[li - 1].hidden;
-          localStorage.setItem(KEY_CHAT, JSON.stringify(chat));
+          mainChat.awaitingUser = li > 0 && msgs[li].role === "assistant" && !!msgs[li - 1].hidden;
+          localStorage.setItem(KEY_CHAT, JSON.stringify(mainChat));
           sync.tomb = { notes: mergeTomb(sync.tomb.notes, r.tomb && r.tomb.notes), photos: mergeTomb(sync.tomb.photos, r.tomb && r.tomb.photos) };
           const nm = new Map(notes.map((x) => [x.id, x])); (r.notes || []).forEach((x) => { const l = nm.get(x.id); if (!l || (x.ts || 0) > (l.ts || 0)) nm.set(x.id, x); });
           notes = [...nm.values()].filter((x) => !sync.tomb.notes.some((t) => t.id === x.id && t.ts >= (x.ts || 0))); localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
@@ -1599,7 +1815,7 @@
           const tombIds = new Set(sync.tomb.photos.map((t) => t.id)); if (tombIds.size) { userPhotos.filter((u) => tombIds.has(u.id)).forEach((u) => { idbDel(u.id); }); userPhotos = userPhotos.filter((u) => !tombIds.has(u.id)); }
           msgs.forEach((m) => (m.imgs || []).forEach((id) => { if (!imgCache.has(id)) need.push({ kind: "img", id, ts: m.ts }); }));
           saveSync();
-          const afterChat = fp({ chat, notes, settingsAt: settings._at, photos: userPhotos, tomb: sync.tomb, wallLock, wallHome, apiKey });
+          const afterChat = fp({ chat: mainChat, notes, settingsAt: settings._at, photos: userPhotos, tomb: sync.tomb, wallLock, wallHome, apiKey });
           return { changedLocal: beforeChat !== afterChat, need, newUnread };
         }
         function rerenderAll() { applyWalls(); applyAccent(settings.accent); render(); if (view === "notes") renderNotes(); if (view === "photos") renderPhotos(); if (el.sheet.classList.contains("open")) fillForm(); }
@@ -1615,13 +1831,13 @@
           if (touched) { saveSync(); rerenderAll(); }
         }
         async function uploadBlobs() {
-          for (const m of chat.messages) for (const id of m.imgs || []) { if (sync.up[id]) continue; const d = await getImg(id); if (!d) continue; const res = await syncFetch("/v1/blob/img:" + encodeURIComponent(id), { method: "PUT", body: d }); if (res.ok) sync.up[id] = 1; }
+          for (const m of mainChat.messages) for (const id of m.imgs || []) { if (sync.up[id]) continue; const d = await getImg(id); if (!d) continue; const res = await syncFetch("/v1/blob/img:" + encodeURIComponent(id), { method: "PUT", body: d }); if (res.ok) sync.up[id] = 1; }
           for (const p of userPhotos) { if (sync.up["photo:" + p.id]) continue; const res = await syncFetch("/v1/blob/photo:" + encodeURIComponent(p.id), { method: "PUT", body: JSON.stringify({ data: p.data, ts: p.ts }) }); if (res.ok) sync.up["photo:" + p.id] = 1; }
           for (const v of [wallLock, wallHome]) { if (!v || !v.startsWith("data:")) continue; const id = await wallBlobId(v); if (sync.up[id]) continue; const res = await syncFetch("/v1/blob/" + encodeURIComponent(id), { method: "PUT", body: v }); if (res.ok) sync.up[id] = 1; }
           saveSync();
         }
         let syncing = false, pushTimer, syncErr = "", pushPending = false;
-        function applyMerged(m) { if (m.changedLocal) rerenderAll(); if (m.newUnread.length) { if (view === "chat" && !document.hidden) { chat.messages.forEach((x) => { delete x.unread; }); chat.unread = 0; localStorage.setItem(KEY_CHAT, JSON.stringify(chat)); renderThread(); } else { const last = m.newUnread[m.newUnread.length - 1]; delete last.unread; chat.unread = Math.max(0, chat.unread - 1); notifyArrival(last); } } return fetchBlobs(m.need); }
+        function applyMerged(m) { if (m.changedLocal) rerenderAll(); if (m.newUnread.length) { if (view === "chat" && chat === mainChat && !document.hidden) { mainChat.messages.forEach((x) => { delete x.unread; }); mainChat.unread = 0; localStorage.setItem(KEY_CHAT, JSON.stringify(mainChat)); renderThread(); } else { const last = m.newUnread[m.newUnread.length - 1]; delete last.unread; mainChat.unread = Math.max(0, mainChat.unread - 1); notifyArrival(last, mainChat); } } return fetchBlobs(m.need); }
         async function pullSync() {
           if (!syncOn() || syncing) return; syncing = true;
           try {
@@ -1674,7 +1890,7 @@
         idbAll().then((ps) => { userPhotos = ps.sort((a, b) => b.ts - a.ts); renderHome(); });
         render(); autosize(); show("lock");
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "open-chat") { if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); } if (e.data && e.data.type === "sync" && syncOn()) pullSync(); });
+        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "open-chat") { selectRoom("main"); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); } if (e.data && e.data.type === "sync" && syncOn()) pullSync(); });
         if (syncOn()) setTimeout(pullSync, 800);
         if (location.hash === "#chat") { history.replaceState(null, "", location.pathname); setTimeout(() => tryUnlock("chat"), 300); }
         window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__installPrompt = e; const b = $("installBtn"); if (b) b.hidden = false; });
