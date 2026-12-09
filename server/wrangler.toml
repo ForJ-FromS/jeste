@@ -1,0 +1,18 @@
+name = "jeste-sync"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# 1) `npx wrangler kv namespace create JESTE` 를 실행하고 나온 id를 아래에 붙여넣기
+[[kv_namespaces]]
+binding = "JESTE"
+id = "PUT_YOUR_KV_ID_HERE"
+
+# 2) 15분마다 "먼저 톡 보내기" 확인 (worker.js의 CRON_MINUTES와 같은 값)
+[triggers]
+crons = ["*/15 * * * *"]
+
+# 3) 푸시 알림(선택): `node gen-vapid.mjs` 로 만든 공개키를 여기에, 비밀키는
+#    `npx wrangler secret put VAPID_PRIVATE` 로 저장
+[vars]
+VAPID_PUBLIC = ""
+VAPID_SUBJECT = "mailto:you@example.com"
