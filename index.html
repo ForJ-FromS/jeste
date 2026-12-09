@@ -1789,18 +1789,47 @@
         function splitText(str) { const out = []; for (let i = 0; i < str.length;) { let end = Math.min(i + SYNC_CHUNK, str.length); const c = str.charCodeAt(end - 1); if (end < str.length && c >= 0xd800 && c <= 0xdbff) end--; out.push(str.slice(i, end)); i = end; } return out.length ? out : [""]; }
         const FB_ERRORS = { "auth/email-already-in-use": "이미 있는 계정이에요. 비밀번호를 확인해 주세요", "auth/wrong-password": "비밀번호가 틀렸어요", "auth/invalid-email": "이메일 형식이 이상해요", "auth/weak-password": "비밀번호는 6자 이상이에요", "auth/operation-not-allowed": "Firebase 콘솔 → Authentication에서 이 로그인 방식을 켜 주세요", "auth/unauthorized-domain": "Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 이 사이트 주소를 추가해 주세요", "auth/popup-blocked": "팝업이 막혔어요. 이메일 로그인을 써 보세요", "auth/popup-closed-by-user": "로그인 창이 닫혔어요", "auth/network-request-failed": "네트워크 연결을 확인해 주세요", "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Firebase 설정의 apiKey가 맞지 않아요", "permission-denied": "권한이 없어요. Firestore 규칙을 배포했는지 확인해 주세요", "unavailable": "Firebase에 연결하지 못했어요" };
         const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
+        // Firebase keeps the login under the app name, so the name has to be the same on every load.
+        const FB_APP = "jeste";
+        // Earlier builds used a new name per load ("jeste-<time>"), which lost the login on refresh: move that login over once.
+        async function fbAdoptSession(apiKey) {
+          const pre = "firebase:authUser:" + apiKey + ":", want = pre + FB_APP, old = pre + FB_APP + "-";
+          const stamp = (k) => Number(k.slice(old.length)) || 0;
+          try {
+            const keys = Object.keys(localStorage).filter((k) => k.startsWith(old)).sort((a, b) => stamp(b) - stamp(a));
+            if (keys.length && !localStorage.getItem(want)) localStorage.setItem(want, localStorage.getItem(keys[0]));
+            keys.forEach((k) => localStorage.removeItem(k));
+          } catch {}
+          try {
+            if (indexedDB.databases && !(await indexedDB.databases()).some((d) => d.name === "firebaseLocalStorageDb")) return;
+            const db = await new Promise((res, rej) => { const r = indexedDB.open("firebaseLocalStorageDb"); r.onupgradeneeded = () => r.transaction.abort(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+            try {
+              if (!db.objectStoreNames.contains("firebaseLocalStorage")) return;
+              await new Promise((res, rej) => {
+                const tx = db.transaction("firebaseLocalStorage", "readwrite"), st = tx.objectStore("firebaseLocalStorage"); tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error);
+                st.getAll().onsuccess = (e) => {
+                  const all = e.target.result || [], olds = all.filter((x) => typeof x.fbase_key === "string" && x.fbase_key.startsWith(old)).sort((a, b) => stamp(b.fbase_key) - stamp(a.fbase_key));
+                  if (olds.length && !all.some((x) => x.fbase_key === want)) st.put({ fbase_key: want, value: olds[0].value });
+                  olds.forEach((x) => st.delete(x.fbase_key));
+                };
+              });
+            } finally { db.close(); }
+          } catch {}
+        }
         function fbLoad() {
           if (FB) return Promise.resolve(FB); if (!sync.cfg) return Promise.reject(new Error("Firebase 설정이 없어요"));
           if (!fbLoading) fbLoading = (async () => {
             const [A, AU, FS] = await Promise.all([import("./vendor/firebase-app.js"), import("./vendor/firebase-auth.js"), import("./vendor/firebase-firestore.js")]);
-            const app = A.initializeApp(sync.cfg, "jeste-" + Date.now()); const auth = AU.getAuth(app); const db = FS.getFirestore(app);
+            const stale = A.getApps().find((a) => a.name === FB_APP); if (stale) { try { await A.deleteApp(stale); } catch {} }
+            await fbAdoptSession(sync.cfg.apiKey);
+            const app = A.initializeApp(sync.cfg, FB_APP); const auth = AU.getAuth(app); const db = FS.getFirestore(app);
             const emu = sync.cfg._emu; if (emu) { AU.connectAuthEmulator(auth, emu.auth, { disableWarnings: true }); const [h, p] = emu.fs.split(":"); FS.connectFirestoreEmulator(db, h, Number(p)); }
             await auth.authStateReady(); FB = { A, AU, FS, app, auth, db }; return FB;
           })().catch((e) => { fbLoading = null; throw e; });
           return fbLoading;
         }
         async function fbReset() { fbStopWatch(); if (FB) { try { await FB.A.deleteApp(FB.app); } catch {} } FB = null; fbLoading = null; }
-        async function fbUser() { const f = await fbLoad(); const u = f.auth.currentUser; if (!u) throw new Error("로그인이 풀렸어요. 설정에서 다시 로그인해 주세요"); return { f, uid: u.uid }; }
+        async function fbUser() { const f = await fbLoad(); const u = f.auth.currentUser; if (!u) { if (sync.uid) { sync.uid = ""; saveSync(); fbStopWatch(); renderSyncStatus(); } throw new Error("로그인이 풀렸어요. 설정에서 다시 로그인해 주세요"); } return { f, uid: u.uid }; }
         const fbCol = (f, uid, name) => f.FS.collection(f.db, "users", uid, name);
         async function fbGetState(since) {
           const { f, uid } = await fbUser(); const col = fbCol(f, uid, "sync");
