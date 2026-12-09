@@ -1793,7 +1793,7 @@
         const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
         // Firebase keeps the login under the app name, so the name has to be the same on every load.
         const FB_APP = "jeste";
-        const BUILD = "1209-6"; // shown in sync diagnostics so a stale cached page is easy to spot
+        const BUILD = "1209-7"; // shown in sync diagnostics so a stale cached page is easy to spot
         // Earlier builds used a new name per load ("jeste-<time>"), which lost the login on refresh: move that login over once.
         async function fbAdoptSession(apiKey) {
           const pre = "firebase:authUser:" + apiKey + ":", want = pre + FB_APP, old = pre + FB_APP + "-";
@@ -1976,6 +1976,9 @@
         }
         async function fbSignIn(kind) {
           const cfg = parseFbCfg($("fFbCfg").value); if (!cfg) { toast("Firebase 설정을 먼저 붙여넣어 주세요 (apiKey, projectId …)"); return; }
+          if (/[^A-Za-z0-9_-]/.test(cfg.apiKey)) { // e.g. "AIzaSy…••••": the place it was copied from hides part of the key
+            const msg = "apiKey 일부가 •••처럼 가려진 채로 복사됐어요. Firebase 콘솔에서 직접 복사하거나, 가려진 글자를 직접 고쳐 넣어 주세요."; toast(msg); $("syncStatus").textContent = msg + ` (읽은 값: ${cfg.apiKey.slice(0, 8)}…${cfg.apiKey.slice(-6)})`; return;
+          }
           if (JSON.stringify(cfg) !== JSON.stringify(sync.cfg)) { await fbReset(); sync.cfg = cfg; sync.uid = ""; saveSync(); }
           try {
             const f = await fbLoad(); let cred;
