@@ -1970,10 +1970,27 @@
           fbStopWatch(); try { const f = await fbLoad(); await f.AU.signOut(f.auth); } catch {}
           sync = { ...sync, uid: "", email: "", rev: 0, fp: "", lastAt: 0, up: {}, pushToken: "" }; syncErr = ""; saveSync(); fillForm(); toast("로그아웃했어요");
         };
+        // The sync switches apply as soon as they are flipped (no need to press 저장 first)
+        function applySyncToggles() {
+          const k = $("fSyncKey").checked, s = $("fServerInit").checked, q = $("fQuiet").value.trim() || "1-8";
+          if (sync.syncKey !== k) { sync.syncKey = k; saveSync(); }
+          if (!!settings.serverInit !== s || (settings.quiet || "1-8") !== q) { settings.serverInit = s; settings.quiet = q; saveSettings(); scheduleIdle(); } else schedulePush();
+        }
+        $("fSyncKey").onchange = $("fServerInit").onchange = $("fQuiet").onchange = applySyncToggles;
+        const SKIP_TEXT = { "no state": "서버에 저장된 대화가 아직 없어요. '지금 동기화'를 먼저 눌러 주세요", "no api key": "서버에 API 키가 없어요. 다시 한 번 눌러 주세요", "no system prompt": "서버에 캐릭터 설정이 없어요. 다시 한 번 눌러 주세요", "empty": "빈 답이 왔어요. 다시 눌러 주세요", "rev moved": "그 사이 대화가 바뀌었어요. 다시 눌러 주세요" };
         $("fbTest").onclick = async () => {
-          if (!syncOn()) { toast("먼저 로그인해 주세요"); return; } toast("서버에 부탁하는 중…");
-          try { await pushSync(); const r = await fbCall("initiativeNow"); toast(r && r.sent ? "서버가 톡을 보냈어요" : "안 보냈어요: " + ((r && (r.skip || r.error)) || "?")); if (r && r.sent) pullSync(); }
-          catch (e) { toast("실패: " + fbErr(e)); }
+          if (!syncOn()) { toast("먼저 로그인해 주세요"); return; }
+          applySyncToggles();
+          if (!apiKey) { toast("이 기기에 API 키가 없어요. 설정 맨 위에서 먼저 넣어 주세요"); return; }
+          if (!sync.syncKey) { toast("'API 키도 같이 저장'을 켜야 서버가 대신 보낼 수 있어요"); return; }
+          if (!settings.serverInit) { toast("'앱이 꺼져 있어도 먼저 톡 보내기'를 켜 주세요"); return; }
+          toast("서버에 부탁하는 중…");
+          try {
+            for (let i = 0; i < 40 && syncing; i++) await new Promise((r) => setTimeout(r, 250));
+            clearTimeout(pushTimer); await pushSync(); if (syncErr) { toast("동기화 실패: " + syncErr); return; }
+            const r = await fbCall("initiativeNow"); const why = (r && (r.skip || r.error)) || "?";
+            toast(r && r.sent ? "서버가 톡을 보냈어요" : "안 보냈어요: " + (SKIP_TEXT[why] || why)); if (r && r.sent) pullSync();
+          } catch (e) { toast("실패: " + fbErr(e)); }
         };
         $("pushBtn").onclick = async () => {
           if (!syncOn()) { toast("먼저 로그인해 주세요"); return; }
