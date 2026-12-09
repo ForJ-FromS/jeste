@@ -380,7 +380,8 @@
       .cbtn { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #d8d8dc; display: grid; place-items: center; color: #6e6e73; background: #fff; }
       .cbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
       .fieldpill { flex: 1; min-width: 0; display: flex; align-items: flex-end; border-radius: 24px; min-height: 46px; padding: 0 4px 0 0; border: 1.5px solid #d8d8dc; background: #fff; }
-      .composer textarea { flex: 1; min-height: 43px; max-height: 150px; padding: 11px 6px 11px 16px; border: 0; background: transparent; color: #000; resize: none; outline: none; line-height: 1.3; font-size: 17.5px; }
+      .composer textarea { flex: 1; min-height: 44px; max-height: 150px; padding: 11px 6px 11px 16px; border: 0; background: transparent; color: #000; resize: none; outline: none; line-height: 22px; font-size: 17.5px; overflow: hidden; scrollbar-width: thin; }
+      .composer textarea.scroll { overflow-y: auto; }
       .composer textarea::placeholder { color: #8e8e93; }
       .send { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: 4px 3px; border-radius: 50%; background: var(--cacc); color: var(--accent-ink); transition: transform 0.12s, opacity 0.12s; }
       .send:disabled { opacity: 0.32; cursor: default; }
@@ -847,7 +848,7 @@
           el.phone.classList.toggle("darktext", ["photos", "notes", "cal", "chat"].includes(which));
           el.sbTime.textContent = which === "lock" ? (settings.carrier || "SKT") : el.sbTime.dataset.t || el.sbTime.textContent;
           el.homebar.classList.toggle("dark", false);
-          if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); setTimeout(() => el.input.focus(), 50); }
+          if (which === "chat") { chat.unread = 0; chat.messages.forEach((m) => { delete m.unread; }); saveChat(); renderNotis(); renderThread(); autosize(); setTimeout(() => el.input.focus(), 50); }
           if (which === "home") renderHome();
           if (which === "lock") renderNotis();
           if (which === "cal") renderCal();
@@ -1387,7 +1388,7 @@
         setInterval(() => { const min = Number(settings.autolock) || 0; if (!min || view === "lock" || view === "pass" || busy || noteBusy) return; if (Date.now() - lastActive > min * 60000) lock(); }, 5000);
 
         // ---------- composer ----------
-        function autosize() { el.input.style.height = "auto"; el.input.style.height = Math.min(150, el.input.scrollHeight) + "px"; el.sendBtn.disabled = busy || (!el.input.value.trim() && !pendingImgs.length); }
+        function autosize() { el.input.style.height = "auto"; const h = el.input.scrollHeight; el.input.style.height = Math.min(150, Math.max(44, h)) + "px"; el.input.classList.toggle("scroll", h > 150); el.sendBtn.disabled = busy || (!el.input.value.trim() && !pendingImgs.length); }
         el.input.addEventListener("input", autosize);
         el.input.addEventListener("keydown", (e) => { const coarse = matchMedia("(pointer: coarse)").matches; if (e.key === "Enter" && !e.shiftKey && !coarse && !e.isComposing) { e.preventDefault(); sendMessage(); } });
         el.composer.addEventListener("submit", (e) => { e.preventDefault(); sendMessage(); });
