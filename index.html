@@ -553,7 +553,7 @@
       .card h3 a { color: var(--ios-blue); font-size: 13px; font-weight: 400; text-decoration: none; letter-spacing: 0; text-transform: none; }
       .field { display: grid; gap: 6px; }
       .field label { font-size: 15px; font-weight: 400; }
-      .field input[type="text"], .field input[type="password"], .field select, .field textarea { width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: #f2f2f7; color: #000; outline: none; font-size: 15px; color-scheme: light; }
+      .field input[type="text"], .field input[type="email"], .field input[type="password"], .field select, .field textarea { width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: #f2f2f7; color: #000; outline: none; font-size: 15px; color-scheme: light; }
       .field textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
       .field textarea.tall { min-height: 180px; }
       .field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 2px var(--ios-blue); }
@@ -833,15 +833,19 @@
               <div class="field"><label>포인트 색 (버튼 · 미드나잇 말풍선)</label><div class="accents" id="accents"></div></div>
             </div>
             <div class="card">
-              <h3>동기화 서버</h3>
-              <div class="field"><label for="fSyncUrl">서버 주소</label><input id="fSyncUrl" type="text" placeholder="https://jeste-sync.내계정.workers.dev" autocomplete="off" spellcheck="false" /></div>
-              <div class="field"><label for="fSyncCode">동기화 코드</label><input id="fSyncCode" type="password" placeholder="6자 이상 · 기기마다 같은 코드" autocomplete="off" /></div>
-              <label class="toggle"><input id="fSyncKey" type="checkbox" /> API 키도 서버에 같이 저장 (다른 기기에서 다시 안 넣어도 돼요)</label>
+              <h3>동기화 (Firebase)</h3>
+              <div class="field"><label for="fFbCfg">Firebase 설정 (콘솔의 firebaseConfig 붙여넣기)</label><textarea id="fFbCfg" rows="4" placeholder='apiKey: "AIza…", authDomain: "…", projectId: "…", messagingSenderId: "…", appId: "…"' autocomplete="off" spellcheck="false"></textarea></div>
+              <div id="fbLoginBox">
+                <div class="two"><div class="field"><label for="fFbEmail">이메일</label><input id="fFbEmail" type="email" autocomplete="username" spellcheck="false" /></div><div class="field"><label for="fFbPass">비밀번호</label><input id="fFbPass" type="password" placeholder="6자 이상" autocomplete="current-password" /></div></div>
+                <div class="btn-row"><button class="btn ios" id="fbLogin" type="button">로그인 / 가입</button><button class="btn light" id="fbGoogle" type="button">구글로 로그인</button></div>
+              </div>
+              <label class="toggle"><input id="fSyncKey" type="checkbox" /> API 키도 같이 저장 (다른 기기에서 다시 안 넣어도 돼요)</label>
               <label class="toggle"><input id="fServerInit" type="checkbox" /> 앱이 꺼져 있어도 먼저 톡 보내기 (서버가 대신 보냄 · API 키 저장 필요)</label>
               <div class="two"><div class="field"><label for="fQuiet">조용한 시간 (시)</label><input id="fQuiet" type="text" placeholder="1-8" autocomplete="off" /></div><div class="field"><label>푸시 알림</label><button class="btn ios" id="pushBtn" type="button">이 기기에서 켜기</button></div></div>
+              <div class="field"><label for="fVapid">웹 푸시 인증서 키 (선택)</label><input id="fVapid" type="text" placeholder="비워도 돼요" autocomplete="off" spellcheck="false" /></div>
               <p class="help" id="syncStatus">연결 안 됨</p>
-              <div class="btn-row"><button class="btn light" id="syncNow" type="button">지금 동기화</button><button class="btn light" id="syncOff" type="button" style="color:#ff3b30">연결 끊기</button></div>
-              <p class="help">내 Cloudflare 계정에 올리는 작은 서버예요(무료). 만드는 법은 README의 "동기화 서버". 같은 코드를 넣은 기기끼리 대화·메모·설정·사진이 맞춰지고, 홈 화면에 설치한 폰에서 푸시 알림을 켜면 앱이 꺼져 있어도 제스테 톡이 알림으로 와요.</p>
+              <div class="btn-row"><button class="btn light" id="syncNow" type="button">지금 동기화</button><button class="btn light" id="fbTest" type="button">먼저 톡 테스트</button><button class="btn light" id="syncOff" type="button" style="color:#ff3b30">로그아웃</button></div>
+              <p class="help">내 Firebase 프로젝트(Firestore)에 저장돼요. 만드는 법은 README의 "동기화 (Firebase)". 같은 계정으로 로그인한 기기끼리 대화·메모·설정·사진이 실시간으로 맞춰지고, 홈 화면에 설치한 폰에서 푸시 알림을 켜면 앱이 꺼져 있어도 제스테 톡이 알림으로 와요. "먼저 톡 보내기"와 푸시는 Cloud Functions를 배포해야 돼요(Blaze 요금제).</p>
             </div>
             <div class="card">
               <h3>백업</h3>
@@ -955,7 +959,7 @@
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: "peach",
+          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: "jeti",
         };
 
         const $ = (id) => document.getElementById(id);
@@ -1671,7 +1675,7 @@
           el.fExamples.value = settings.examples; el.fGreeting.value = settings.greeting; el.fStatus.value = settings.status; el.fActions.checked = !!settings.actions;
           el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
           pendingAvatar = settings.avatar; pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false; $("fLockWidgets").checked = !!settings.lockWidgets; $("fCarrier").value = settings.carrier || "";
-          $("fSyncUrl").value = sync.url || ""; $("fSyncCode").value = sync.code || ""; $("fSyncKey").checked = !!sync.syncKey; $("fServerInit").checked = !!settings.serverInit; $("fQuiet").value = settings.quiet || "1-8"; renderSyncStatus();
+          $("fFbCfg").value = sync.cfg ? JSON.stringify(sync.cfg) : ""; $("fFbEmail").value = sync.email || ""; $("fbLoginBox").hidden = !!sync.uid; $("fVapid").value = sync.vapid || ""; $("fSyncKey").checked = !!sync.syncKey; $("fServerInit").checked = !!settings.serverInit; $("fQuiet").value = settings.quiet || "1-8"; renderSyncStatus();
           fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); pendingChatTheme = chatThemeId(settings.chatTheme); renderChatThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         let pendingTheme = settings.theme;
@@ -1683,8 +1687,7 @@
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
           settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, lockWidgets: $("fLockWidgets").checked, carrier: $("fCarrier").value.trim() || "SKT", serverInit: $("fServerInit").checked, quiet: $("fQuiet").value.trim() || "1-8", chatTheme: pendingChatTheme };
-          const nu = $("fSyncUrl").value.trim().replace(/\/+$/, ""), nc = $("fSyncCode").value.trim(); if (nc && nc.length < 6) { toast("동기화 코드는 6자 이상이에요"); return; }
-          if (nu !== sync.url || nc !== sync.code) { sync.rev = 0; sync.up = {}; sync.pushEndpoint = ""; } sync.url = nu; sync.code = nc; sync.syncKey = $("fSyncKey").checked; saveSync();
+          sync.syncKey = $("fSyncKey").checked; sync.vapid = $("fVapid").value.trim(); saveSync();
           const newKey = el.fKey.value.trim(); if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
           if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -1768,12 +1771,82 @@
 
         // ---------- sync (optional Cloudflare Worker, server/worker.js) ----------
         const KEY_SYNC = "jeste.v2.sync";
-        let sync = { url: "", code: "", syncKey: false, rev: 0, lastAt: 0, up: {}, tomb: { notes: [], photos: [] }, pushEndpoint: "", ...loadJSON(KEY_SYNC, {}) };
+        let sync = { cfg: null, uid: "", email: "", syncKey: false, vapid: "", rev: 0, lastAt: 0, up: {}, tomb: { notes: [], photos: [] }, pushToken: "", ...loadJSON(KEY_SYNC, {}) };
         sync.tomb = sync.tomb || { notes: [], photos: [] }; sync.up = sync.up || {};
         function saveSync() { localStorage.setItem(KEY_SYNC, JSON.stringify(sync)); }
-        const syncOn = () => !!(sync.url && sync.code);
-        const syncBase = () => sync.url.replace(/\/+$/, "");
-        function syncFetch(path, opts = {}) { return fetch(syncBase() + path, { ...opts, headers: { authorization: "Bearer " + sync.code, ...(opts.headers || {}) } }); }
+        const syncOn = () => !!(sync.cfg && sync.uid);
+        // Firebase (Auth + Firestore). The SDK in vendor/ is only loaded once a config has been pasted.
+        // Layout under users/<uid>/: sync/head {rev, gen, n} + sync/<gen>_<i> {d} (the state as JSON, cut into pieces under
+        // Firestore's 1MB-per-document limit), blobs/<id> {n} + blobs/<id>~<i> {d} (pictures), push/<hash> {token}.
+        const SYNC_CHUNK = 250000; // same value as CHUNK in firebase/functions/index.js
+        let FB = null, fbLoading = null, fbUnsub = null, remoteRev = 0;
+        // short print of "what the server already has", kept across restarts so an unchanged state is never written again
+        const fph = (d) => { const str = fp(d); let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } return `${str.length}:${(h1 >>> 0).toString(36)}${(h2 >>> 0).toString(36)}`; };
+        function parseFbCfg(t) {
+          let o = {}; try { const j = JSON.parse(t); if (j && typeof j === "object") o = j; } catch { const re = /["']?(\w+)["']?\s*:\s*["']([^"'\n]*)["']/g; let m; while ((m = re.exec(t || ""))) o[m[1]] = m[2]; }
+          return o.apiKey && o.projectId ? o : null;
+        }
+        function splitText(str) { const out = []; for (let i = 0; i < str.length;) { let end = Math.min(i + SYNC_CHUNK, str.length); const c = str.charCodeAt(end - 1); if (end < str.length && c >= 0xd800 && c <= 0xdbff) end--; out.push(str.slice(i, end)); i = end; } return out.length ? out : [""]; }
+        const FB_ERRORS = { "auth/email-already-in-use": "이미 있는 계정이에요. 비밀번호를 확인해 주세요", "auth/wrong-password": "비밀번호가 틀렸어요", "auth/invalid-email": "이메일 형식이 이상해요", "auth/weak-password": "비밀번호는 6자 이상이에요", "auth/operation-not-allowed": "Firebase 콘솔 → Authentication에서 이 로그인 방식을 켜 주세요", "auth/unauthorized-domain": "Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 이 사이트 주소를 추가해 주세요", "auth/popup-blocked": "팝업이 막혔어요. 이메일 로그인을 써 보세요", "auth/popup-closed-by-user": "로그인 창이 닫혔어요", "auth/network-request-failed": "네트워크 연결을 확인해 주세요", "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Firebase 설정의 apiKey가 맞지 않아요", "permission-denied": "권한이 없어요. Firestore 규칙을 배포했는지 확인해 주세요", "unavailable": "Firebase에 연결하지 못했어요" };
+        const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
+        function fbLoad() {
+          if (FB) return Promise.resolve(FB); if (!sync.cfg) return Promise.reject(new Error("Firebase 설정이 없어요"));
+          if (!fbLoading) fbLoading = (async () => {
+            const [A, AU, FS] = await Promise.all([import("./vendor/firebase-app.js"), import("./vendor/firebase-auth.js"), import("./vendor/firebase-firestore.js")]);
+            const app = A.initializeApp(sync.cfg, "jeste-" + Date.now()); const auth = AU.getAuth(app); const db = FS.getFirestore(app);
+            const emu = sync.cfg._emu; if (emu) { AU.connectAuthEmulator(auth, emu.auth, { disableWarnings: true }); const [h, p] = emu.fs.split(":"); FS.connectFirestoreEmulator(db, h, Number(p)); }
+            await auth.authStateReady(); FB = { A, AU, FS, app, auth, db }; return FB;
+          })().catch((e) => { fbLoading = null; throw e; });
+          return fbLoading;
+        }
+        async function fbReset() { fbStopWatch(); if (FB) { try { await FB.A.deleteApp(FB.app); } catch {} } FB = null; fbLoading = null; }
+        async function fbUser() { const f = await fbLoad(); const u = f.auth.currentUser; if (!u) throw new Error("로그인이 풀렸어요. 설정에서 다시 로그인해 주세요"); return { f, uid: u.uid }; }
+        const fbCol = (f, uid, name) => f.FS.collection(f.db, "users", uid, name);
+        async function fbGetState(since) {
+          const { f, uid } = await fbUser(); const col = fbCol(f, uid, "sync");
+          for (let attempt = 0; attempt < 4; attempt++) {
+            const head = await f.FS.getDoc(f.FS.doc(col, "head")); if (!head.exists()) return { rev: 0, data: null };
+            const h = head.data(); if (h.rev === since) return null;
+            const parts = await Promise.all(Array.from({ length: h.n }, (_, i) => f.FS.getDoc(f.FS.doc(col, `${h.gen}_${i}`))));
+            if (parts.every((p) => p.exists())) return { rev: h.rev, data: JSON.parse(parts.map((p) => p.data().d).join("")) };
+            await new Promise((r) => setTimeout(r, 500)); // another device is mid-write: read the head again
+          }
+          throw new Error("동기화 데이터를 읽지 못했어요");
+        }
+        async function fbPutState(baseRev, data) {
+          const { f, uid } = await fbUser(); const { FS } = f; const col = fbCol(f, uid, "sync"); const headRef = FS.doc(col, "head");
+          const parts = splitText(JSON.stringify(data)); const gen = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          await Promise.all(parts.map((d, i) => FS.setDoc(FS.doc(col, `${gen}_${i}`), { d })));
+          const drop = (g, n) => Promise.all(Array.from({ length: n }, (_, i) => FS.deleteDoc(FS.doc(col, `${g}_${i}`)).catch(() => {})));
+          let prev;
+          try {
+            prev = await FS.runTransaction(f.db, async (tx) => {
+              const h = await tx.get(headRef); const cur = h.exists() ? h.data() : { rev: 0, n: 0, gen: "" };
+              if (cur.rev !== baseRev) return { conflict: true };
+              tx.set(headRef, { rev: cur.rev + 1, gen, n: parts.length, t: Date.now() });
+              tx.set(FS.doc(f.db, "users", uid), { serverEnabled: !!(data.server && data.server.enabled), t: Date.now() }, { merge: true });
+              return cur;
+            });
+          } catch (e) { drop(gen, parts.length); throw e; }
+          if (prev.conflict) { await drop(gen, parts.length); const r = await fbGetState(-1); return { conflict: true, rev: r.rev, data: r.data }; }
+          drop(prev.gen, prev.n); return { rev: prev.rev + 1 };
+        }
+        const blobKey = (id) => id.replace(/[^\w.\-]/g, "_");
+        async function fbPutBlob(id, text) { const { f, uid } = await fbUser(); const col = fbCol(f, uid, "blobs"), k = blobKey(id), parts = splitText(text); await Promise.all(parts.map((d, i) => f.FS.setDoc(f.FS.doc(col, `${k}~${i}`), { d }))); await f.FS.setDoc(f.FS.doc(col, k), { n: parts.length, t: Date.now() }); }
+        async function fbGetBlob(id) { const { f, uid } = await fbUser(); const col = fbCol(f, uid, "blobs"), k = blobKey(id); const head = await f.FS.getDoc(f.FS.doc(col, k)); if (!head.exists()) return null; const parts = await Promise.all(Array.from({ length: head.data().n }, (_, i) => f.FS.getDoc(f.FS.doc(col, `${k}~${i}`)))); return parts.every((p) => p.exists()) ? parts.map((p) => p.data().d).join("") : null; }
+        const putBlob = async (id, text) => { try { await fbPutBlob(id, text); return true; } catch { return false; } };
+        function fbWatch() {
+          if (fbUnsub || !syncOn()) return;
+          fbUser().then(({ f, uid }) => { if (fbUnsub) return; fbUnsub = f.FS.onSnapshot(f.FS.doc(fbCol(f, uid, "sync"), "head"), (snap) => { remoteRev = snap.exists() ? snap.data().rev : 0; if (remoteRev !== sync.rev && !syncing && !busy) pullSync(); }, () => {}); })
+            .catch((e) => { syncErr = fbErr(e); renderSyncStatus(); });
+        }
+        function fbStopWatch() { if (fbUnsub) { try { fbUnsub(); } catch {} fbUnsub = null; } }
+        async function fbCall(action) {
+          const { f } = await fbUser(); const tok = await f.auth.currentUser.getIdToken(); const emu = sync.cfg._emu;
+          const base = emu ? `${emu.fn}/${sync.cfg.projectId}/us-central1` : `https://us-central1-${sync.cfg.projectId}.cloudfunctions.net`;
+          const res = await fetch(`${base}/jesteCall`, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ data: { action } }) });
+          const j = await res.json().catch(() => ({})); if (!res.ok) throw new Error((j.error && j.error.message) || (res.status === 404 ? "Cloud Functions가 아직 배포되지 않았어요" : "HTTP " + res.status)); return j.result;
+        }
         const msgKey = (m) => `${m.ts}|${m.role}|${(textOf(m) || "").slice(0, 40)}`;
         async function hashId(str) { try { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)); return [...new Uint8Array(d)].slice(0, 10).map((b) => b.toString(16).padStart(2, "0")).join(""); } catch { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return (h >>> 0).toString(16) + str.length; } }
         const wallBlobId = async (v) => "wall:" + await hashId(v.slice(0, 4000) + ":" + v.length);
@@ -1823,17 +1896,17 @@
           let touched = false;
           for (const it of need) {
             try {
-              if (it.kind === "img") { if (await idbGetIn("chatimg", it.id)) { imgCache.set(it.id, (await idbGetIn("chatimg", it.id)).data); continue; } const res = await syncFetch("/v1/blob/img:" + encodeURIComponent(it.id)); if (!res.ok) continue; const data = await res.text(); await idbPutIn("chatimg", { id: it.id, data, ts: it.ts || Date.now() }); imgCache.set(it.id, data); sync.up[it.id] = 1; touched = true; }
-              else if (it.kind === "photo") { const res = await syncFetch("/v1/blob/photo:" + encodeURIComponent(it.id)); if (!res.ok) continue; const j = await res.json(); await idbPut({ id: it.id, data: j.data, ts: j.ts || it.ts || Date.now() }); userPhotos = (await idbAll()).sort((a, b) => b.ts - a.ts); sync.up["photo:" + it.id] = 1; touched = true; }
-              else if (it.kind === "wall") { const res = await syncFetch("/v1/blob/" + encodeURIComponent(it.id)); if (!res.ok) continue; const v = await res.text(); if (it.target === "lock") { wallLock = v; localStorage.setItem(KEY_LOCKWALL, v); } else { wallHome = v; localStorage.setItem(KEY_WALL, v); } sync.up[it.id] = 1; touched = true; }
+              if (it.kind === "img") { if (await idbGetIn("chatimg", it.id)) { imgCache.set(it.id, (await idbGetIn("chatimg", it.id)).data); continue; } const data = await fbGetBlob("img:" + it.id); if (!data) continue; await idbPutIn("chatimg", { id: it.id, data, ts: it.ts || Date.now() }); imgCache.set(it.id, data); sync.up[it.id] = 1; touched = true; }
+              else if (it.kind === "photo") { const raw = await fbGetBlob("photo:" + it.id); if (!raw) continue; const j = JSON.parse(raw); await idbPut({ id: it.id, data: j.data, ts: j.ts || it.ts || Date.now() }); userPhotos = (await idbAll()).sort((a, b) => b.ts - a.ts); sync.up["photo:" + it.id] = 1; touched = true; }
+              else if (it.kind === "wall") { const v = await fbGetBlob(it.id); if (!v) continue; if (it.target === "lock") { wallLock = v; localStorage.setItem(KEY_LOCKWALL, v); } else { wallHome = v; localStorage.setItem(KEY_WALL, v); } sync.up[it.id] = 1; touched = true; }
             } catch {}
           }
           if (touched) { saveSync(); rerenderAll(); }
         }
         async function uploadBlobs() {
-          for (const m of mainChat.messages) for (const id of m.imgs || []) { if (sync.up[id]) continue; const d = await getImg(id); if (!d) continue; const res = await syncFetch("/v1/blob/img:" + encodeURIComponent(id), { method: "PUT", body: d }); if (res.ok) sync.up[id] = 1; }
-          for (const p of userPhotos) { if (sync.up["photo:" + p.id]) continue; const res = await syncFetch("/v1/blob/photo:" + encodeURIComponent(p.id), { method: "PUT", body: JSON.stringify({ data: p.data, ts: p.ts }) }); if (res.ok) sync.up["photo:" + p.id] = 1; }
-          for (const v of [wallLock, wallHome]) { if (!v || !v.startsWith("data:")) continue; const id = await wallBlobId(v); if (sync.up[id]) continue; const res = await syncFetch("/v1/blob/" + encodeURIComponent(id), { method: "PUT", body: v }); if (res.ok) sync.up[id] = 1; }
+          for (const m of mainChat.messages) for (const id of m.imgs || []) { if (sync.up[id]) continue; const d = await getImg(id); if (!d) continue; if (await putBlob("img:" + id, d)) sync.up[id] = 1; }
+          for (const p of userPhotos) { if (sync.up["photo:" + p.id]) continue; if (await putBlob("photo:" + p.id, JSON.stringify({ data: p.data, ts: p.ts }))) sync.up["photo:" + p.id] = 1; }
+          for (const v of [wallLock, wallHome]) { if (!v || !v.startsWith("data:")) continue; const id = await wallBlobId(v); if (sync.up[id]) continue; if (await putBlob(id, v)) sync.up[id] = 1; }
           saveSync();
         }
         let syncing = false, pushTimer, syncErr = "", pushPending = false;
@@ -1841,48 +1914,83 @@
         async function pullSync() {
           if (!syncOn() || syncing) return; syncing = true;
           try {
-            const res = await syncFetch(`/v1/state?since=${sync.rev}`);
-            if (res.status === 204) { sync.lastAt = Date.now(); syncErr = ""; }
-            else if (!res.ok) throw new Error("HTTP " + res.status);
-            else { const j = await res.json(); if (j.data) { const m = mergeRemote(j.data); sync.rev = j.rev; await applyMerged(m); if (fp(await buildSyncData()) !== fp(j.data)) pushPending = true; } else { sync.rev = 0; pushPending = true; } sync.lastAt = Date.now(); syncErr = ""; }
-          } catch (e) { syncErr = e.message || String(e); }
-          finally { syncing = false; saveSync(); renderSyncStatus(); if (pushPending) { pushPending = false; schedulePush(); } }
+            const r = await fbGetState(sync.rev);
+            if (r) { if (r.data) { const m = mergeRemote(r.data); sync.rev = r.rev; sync.fp = fph(r.data); await applyMerged(m); if (fph(await buildSyncData()) !== sync.fp) pushPending = true; } else { sync.rev = 0; sync.fp = ""; pushPending = true; } }
+            sync.lastAt = Date.now(); syncErr = "";
+          } catch (e) { syncErr = fbErr(e); }
+          finally { syncing = false; saveSync(); renderSyncStatus(); if (pushPending) { pushPending = false; schedulePush(); } else if (remoteRev > sync.rev && !syncErr) setTimeout(pullSync, 300); }
         }
         async function pushSync() {
           if (!syncOn()) return; if (syncing) { schedulePush(); return; } syncing = true;
           try {
             await uploadBlobs();
             for (let attempt = 0; attempt < 3; attempt++) {
-              const data = await buildSyncData();
-              const res = await syncFetch("/v1/state", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ baseRev: sync.rev, data }) });
-              if (res.status === 409) { const j = await res.json(); sync.rev = j.rev; if (j.data) { const m = mergeRemote(j.data); await applyMerged(m); } continue; }
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              const j = await res.json(); sync.rev = j.rev; break;
+              const data = await buildSyncData(); const print = fph(data);
+              if (sync.rev && print === sync.fp) break; // nothing new since the last pull/push: skip the write
+              const r = await fbPutState(sync.rev, data);
+              if (r.conflict) { sync.rev = r.rev; sync.fp = r.data ? fph(r.data) : ""; if (r.data) { const m = mergeRemote(r.data); await applyMerged(m); } continue; }
+              sync.rev = r.rev; sync.fp = print; break;
             }
             sync.lastAt = Date.now(); syncErr = "";
-          } catch (e) { syncErr = e.message || String(e); }
-          finally { syncing = false; saveSync(); renderSyncStatus(); }
+          } catch (e) { syncErr = fbErr(e); }
+          finally { syncing = false; saveSync(); renderSyncStatus(); if (remoteRev > sync.rev && !syncErr) setTimeout(pullSync, 300); }
         }
         function schedulePush() { if (!syncOn()) return; clearTimeout(pushTimer); pushTimer = setTimeout(pushSync, 2500); }
-        function renderSyncStatus() { const el2 = $("syncStatus"); if (!el2) return; if (!syncOn()) { el2.textContent = "연결 안 됨 · 서버 주소와 코드를 넣고 저장하세요"; return; } el2.textContent = (syncErr ? `오류: ${syncErr}` : sync.lastAt ? `동기화됨 · ${relTime(sync.lastAt)} (rev ${sync.rev})` : "연결됨 · 아직 동기화 전") + (sync.pushEndpoint ? " · 푸시 켜짐" : ""); }
-        $("syncNow").onclick = async () => { if (!syncOn()) { toast("먼저 서버 주소와 코드를 저장해 주세요"); return; } toast("동기화 중…"); await pullSync(); await pushSync(); toast(syncErr ? "동기화 실패: " + syncErr : "동기화했어요"); };
-        $("syncOff").onclick = () => { if (!confirm("이 기기에서 동기화 연결을 끊을까요? 서버의 데이터는 남아 있어요.")) return; sync = { url: "", code: "", syncKey: false, rev: 0, lastAt: 0, up: {}, tomb: sync.tomb, pushEndpoint: "" }; saveSync(); fillForm(); toast("연결을 끊었어요"); };
-        const b64uToU8 = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); };
+        function renderSyncStatus() {
+          const el2 = $("syncStatus"); if (!el2) return; const box = $("fbLoginBox"); if (box) box.hidden = !!sync.uid;
+          if (!sync.cfg) { el2.textContent = "연결 안 됨 · Firebase 설정을 붙여넣고 로그인하세요"; return; }
+          if (!sync.uid) { el2.textContent = "설정됨 · 로그인이 필요해요"; return; }
+          el2.textContent = `${sync.email || "로그인됨"} · ` + (syncErr ? `오류: ${syncErr}` : sync.lastAt ? `동기화됨 · ${relTime(sync.lastAt)} (rev ${sync.rev})` : "아직 동기화 전") + (sync.pushToken ? " · 푸시 켜짐" : "");
+        }
+        async function fbSignIn(kind) {
+          const cfg = parseFbCfg($("fFbCfg").value); if (!cfg) { toast("Firebase 설정을 먼저 붙여넣어 주세요 (apiKey, projectId …)"); return; }
+          if (JSON.stringify(cfg) !== JSON.stringify(sync.cfg)) { await fbReset(); sync.cfg = cfg; sync.uid = ""; saveSync(); }
+          try {
+            const f = await fbLoad(); let cred;
+            if (kind === "google") cred = await f.AU.signInWithPopup(f.auth, new f.AU.GoogleAuthProvider());
+            else {
+              const email = $("fFbEmail").value.trim(), pw = $("fFbPass").value; if (!email || pw.length < 6) { toast("이메일과 6자 이상 비밀번호를 넣어 주세요"); return; }
+              try { cred = await f.AU.signInWithEmailAndPassword(f.auth, email, pw); }
+              catch (e) {
+                if (!["auth/invalid-credential", "auth/user-not-found", "auth/invalid-login-credentials"].includes(e.code)) throw e;
+                if (!confirm("로그인하지 못했어요.\n처음이면 '확인'을 눌러 이 이메일로 새 계정을 만들어요.\n이미 만든 계정이면 '취소'를 누르고 비밀번호를 확인해 주세요.")) return;
+                cred = await f.AU.createUserWithEmailAndPassword(f.auth, email, pw);
+              }
+            }
+            const u = cred.user; if (u.uid !== sync.uid) { sync.rev = 0; sync.fp = ""; sync.up = {}; sync.pushToken = ""; }
+            sync.uid = u.uid; sync.email = u.email || ""; sync.syncKey = $("fSyncKey").checked; saveSync(); $("fFbPass").value = ""; renderSyncStatus();
+            toast("로그인했어요. 동기화 중…"); fbWatch(); await pullSync(); await pushSync(); toast(syncErr ? "동기화 실패: " + syncErr : "동기화했어요");
+          } catch (e) { toast(fbErr(e)); }
+        }
+        $("fbLogin").onclick = () => fbSignIn("email");
+        $("fbGoogle").onclick = () => fbSignIn("google");
+        $("syncNow").onclick = async () => { if (!syncOn()) { toast("먼저 로그인해 주세요"); return; } toast("동기화 중…"); await pullSync(); await pushSync(); toast(syncErr ? "동기화 실패: " + syncErr : "동기화했어요"); };
+        $("syncOff").onclick = async () => {
+          if (!sync.uid) { toast("로그인되어 있지 않아요"); return; } if (!confirm("이 기기에서 로그아웃할까요? Firebase에 저장된 데이터와 이 기기의 대화는 그대로 남아요.")) return;
+          fbStopWatch(); try { const f = await fbLoad(); await f.AU.signOut(f.auth); } catch {}
+          sync = { ...sync, uid: "", email: "", rev: 0, fp: "", lastAt: 0, up: {}, pushToken: "" }; syncErr = ""; saveSync(); fillForm(); toast("로그아웃했어요");
+        };
+        $("fbTest").onclick = async () => {
+          if (!syncOn()) { toast("먼저 로그인해 주세요"); return; } toast("서버에 부탁하는 중…");
+          try { await pushSync(); const r = await fbCall("initiativeNow"); toast(r && r.sent ? "서버가 톡을 보냈어요" : "안 보냈어요: " + ((r && (r.skip || r.error)) || "?")); if (r && r.sent) pullSync(); }
+          catch (e) { toast("실패: " + fbErr(e)); }
+        };
         $("pushBtn").onclick = async () => {
-          if (!syncOn()) { toast("먼저 서버 주소와 코드를 저장해 주세요"); return; }
+          if (!syncOn()) { toast("먼저 로그인해 주세요"); return; }
           if (!("serviceWorker" in navigator) || !("PushManager" in window) || !location.protocol.startsWith("http")) { toast("이 브라우저에선 푸시가 안 돼요. 아이폰은 홈 화면에 설치한 앱에서 켜 주세요"); return; }
           try {
             const perm = await Notification.requestPermission(); if (perm !== "granted") { toast("알림 권한이 거부됐어요"); return; }
-            const reg = await navigator.serviceWorker.ready;
-            const { key } = await (await syncFetch("/v1/vapid")).json(); if (!key) { toast("서버에 VAPID 키가 없어요. README의 푸시 설정을 봐 주세요"); return; }
-            const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(key) });
-            const res = await syncFetch("/v1/push", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(sub.toJSON()) }); if (!res.ok) throw new Error("HTTP " + res.status);
-            sync.pushEndpoint = sub.endpoint; saveSync(); renderSyncStatus(); toast("푸시 알림을 켰어요. 테스트 알림을 보냈어요");
-            syncFetch("/v1/push/test", { method: "POST" }).catch(() => {});
-          } catch (e) { toast("푸시 설정 실패: " + (e.message || e)); }
+            const { f, uid } = await fbUser(); const M = await import("./vendor/firebase-messaging.js");
+            if (!(await M.isSupported())) { toast("이 브라우저에선 푸시가 안 돼요"); return; }
+            const reg = await navigator.serviceWorker.ready; const opts = { serviceWorkerRegistration: reg }; const vk = $("fVapid").value.trim(); if (vk) opts.vapidKey = vk;
+            const token = await M.getToken(M.getMessaging(f.app), opts); if (!token) throw new Error("토큰을 받지 못했어요");
+            await f.FS.setDoc(f.FS.doc(fbCol(f, uid, "push"), await hashId(token)), { token, t: Date.now(), ua: navigator.userAgent.slice(0, 120) });
+            sync.pushToken = token; sync.vapid = vk; saveSync(); renderSyncStatus(); toast("푸시 알림을 켰어요. 테스트 알림을 보낼게요");
+            fbCall("pushTest").catch((e) => toast("테스트 알림 실패: " + fbErr(e)));
+          } catch (e) { toast("푸시 설정 실패: " + fbErr(e)); }
         };
-        setInterval(() => { if (!document.hidden && syncOn() && !busy) pullSync(); }, 45000);
-        document.addEventListener("visibilitychange", () => { if (!document.hidden && syncOn()) pullSync(); });
+        setInterval(() => { if (!document.hidden && syncOn() && !busy) pullSync(); }, 120000);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && syncOn()) { fbWatch(); pullSync(); } });
 
         // ---------- boot ----------
         if (!chat.messages.length && settings.greeting && !localStorage.getItem(KEY_CHAT)) { chat.messages.push({ role: "assistant", content: settings.greeting, ts: Date.now() }); saveChat(); }
@@ -1891,7 +1999,8 @@
         render(); autosize(); show("lock");
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
         if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "open-chat") { selectRoom("main"); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); } if (e.data && e.data.type === "sync" && syncOn()) pullSync(); });
-        if (syncOn()) setTimeout(pullSync, 800);
+        if (syncOn()) { fbWatch(); setTimeout(pullSync, 800); }
+        else if (!sync.cfg && location.protocol.startsWith("http")) fetch("firebase-config.json").then((r) => (r.ok ? r.text() : "")).then((t) => { const c = t && parseFbCfg(t); if (c && !sync.cfg) { sync.cfg = c; saveSync(); } }).catch(() => {});
         if (location.hash === "#chat") { history.replaceState(null, "", location.pathname); setTimeout(() => tryUnlock("chat"), 300); }
         window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__installPrompt = e; const b = $("installBtn"); if (b) b.hidden = false; });
         $("installBtn").onclick = async () => { const p = window.__installPrompt; if (!p) return; p.prompt(); await p.userChoice; window.__installPrompt = null; $("installBtn").hidden = true; };

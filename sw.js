@@ -1,5 +1,5 @@
 // Jeste Phone service worker: offline shell + cached photos
-const VERSION = "jeste-v4";
+const VERSION = "jeste-v5";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -14,6 +14,7 @@ self.addEventListener("fetch", (e) => {
 });
 self.addEventListener("push", (e) => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
+  d = d.data || d.notification || d; // FCM wraps our fields in "data"
   e.waitUntil(Promise.all([
     self.registration.showNotification(d.title || "메시지", { body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || "jeste", renotify: true, data: { ts: d.ts } }),
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((l) => l.forEach((c) => c.postMessage({ type: "sync" }))),
