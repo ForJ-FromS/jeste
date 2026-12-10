@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Build the shareable single-file edition: share/index.html (+ optional share/sw.js).
+
+index.html carries two kinds of markers:
+  /*@mine*/ ... /*@end*/   and  <!--@mine--> ... <!--@end-->     personal parts, dropped here
+  /*@share ... @end*/      and  <!--@share ... @end-->           shared-edition parts, switched on here
+Run from the repository root:  python3 tools/build_share.py
+"""
+import base64, pathlib, re, sys
+
+root = pathlib.Path(__file__).resolve().parent.parent
+src = (root / "index.html").read_text(encoding="utf-8")
+
+# 1) drop personal parts, switch shared parts on
+out = re.sub(r"/\*@mine\*/.*?/\*@end\*/", "", src, flags=re.S)
+out = re.sub(r"<!--@mine-->.*?<!--@end-->", "", out, flags=re.S)
+out = re.sub(r"/\*@share (.*?) @end\*/", r"\1", out, flags=re.S)
+out = re.sub(r"<!--@share (.*?) @end-->", r"\1", out, flags=re.S)
+
+# 2) icons travel inside the file
+svg = (root / "icon.svg").read_bytes()
+png = (root / "apple-touch-icon.png").read_bytes()
+icons = (
+    '<link rel="icon" href="data:image/svg+xml;base64,%s" type="image/svg+xml" />\n'
+    '    <link rel="apple-touch-icon" href="data:image/png;base64,%s" />'
+    % (base64.b64encode(svg).decode(), base64.b64encode(png).decode())
+)
+assert out.count("__SHARE_ICONS__") == 1
+out = out.replace("__SHARE_ICONS__", icons)
+
+# 3) nothing personal may be left
+leftovers = ["@mine", "@share", "@end", "제스테", "설아", "세레니티", "0901", "photos/p", "cats/", "서울본부", "manifest.webmanifest", "./vendor/"]
+bad = [w for w in leftovers if w in out]
+if bad:
+    for w in bad:
+        i = out.index(w)
+        print("left over:", w, "->", out[max(0, i - 60): i + 60].replace("\n", " "), file=sys.stderr)
+    sys.exit(1)
+
+(root / "share").mkdir(exist_ok=True)
+(root / "share" / "index.html").write_text(out, encoding="utf-8")
+
+# 4) the optional service worker (only needed for push notifications and offline start)
+sw = (root / "sw.js").read_text(encoding="utf-8")
+sw = re.sub(r'const VERSION = "[^"]+";', 'const VERSION = "talk-v1";', sw)
+sw = re.sub(r"const SHELL = \[[^\]]*\];", 'const SHELL = ["./", "./index.html"];', sw)
+sw = sw.replace('icon: "icon-192.png", badge: "icon-192.png", ', "")
+sw = sw.replace("// Jeste Phone service worker: offline shell + cached photos", "// Service worker: offline start + push notifications")
+assert "icon-192" not in sw and "Jeste" not in sw
+(root / "share" / "sw.js").write_text(sw, encoding="utf-8")
+print("share/index.html", len(out.encode("utf-8")) // 1024, "KB · share/sw.js", len(sw), "bytes")

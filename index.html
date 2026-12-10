@@ -6,13 +6,15 @@
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Jeste" />
+    <!--@mine--><meta name="apple-mobile-web-app-title" content="Jeste" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" /><!--@end-->
+    <!--@share <meta name="apple-mobile-web-app-title" content="캐릭터 톡" />
+    __SHARE_ICONS__ @end-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Nunito:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-    <title>Jeste Phone</title>
+    <!--@mine--><title>Jeste Phone</title><!--@end--><!--@share <title>캐릭터 톡</title> @end-->
     <style>
       :root {
         color-scheme: dark;
@@ -193,6 +195,7 @@
       .kk-av.me { display: grid; place-items: center; }
       .kk-av.me img { width: 78%; height: auto; object-fit: contain; border-radius: 0; }
       .kk-av.me.photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+      .kk-av.me .sil { width: 100%; height: 100%; opacity: 0.55; }
       .kk-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
       .kk-tx b { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 15.5px; font-weight: 600; }
       .kk-tx b span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -509,6 +512,10 @@
         --t-bg: #fff; --m-bg: #fee500; --m-ink: #1c1c1e; --b-r: 14px; --ct-comp: #fff; --ct-field: #f2f3f5; --ct-send: #fee500; --ct-send-ink: #1c1c1e; --ct-pin: #fff; }
       .chat[data-ct="classic"] .them:not(.cont) .bubble:not(.pic)::before { content: ""; width: 8px; height: 10px; left: -6px; top: 7px; background: var(--t-bg); clip-path: polygon(0 0, 100% 0, 100% 100%); }
       .chat[data-ct="classic"] .me:not(.cont) .bubble:not(.pic)::before { content: ""; width: 8px; height: 10px; right: -6px; top: 7px; background: var(--m-bg); clip-path: polygon(0 0, 100% 0, 0 100%); }
+      .chat[data-ct="imsg"] { --ct-bg: #fff; --ct-ink: #000; --ct-sub: #8e8e93; --ct-name: #8e8e93; --ct-date: transparent; --ct-date-ink: #8e8e93; --ct-one: #8e8e93;
+        --t-bg: #e9e9eb; --t-ink: #000; --m-bg: #007aff; --m-ink: #fff; --b-r: 19px; --ct-comp: #fff; --ct-field: #fff; --ct-field-line: #c7c7cc; --ct-send: #007aff; --ct-send-ink: #fff; --ct-pin: #f2f2f7; }
+      .chat[data-ct="custom"] { background-position: center; }
+      .chat[data-ct="custom"] .msg .avatar { background: var(--t-bg); color: var(--t-ink); }
       .chat[data-ct="jeti"] { --ct-bg: #121731; --ct-ink: #eef1fa; --ct-sub: #8d97b6; --ct-name: #dfe3f2; --ct-date: rgba(255,255,255,0.09); --ct-date-ink: #c4cbe0; --ct-one: #ffd36e;
         --t-bg: linear-gradient(#2a3150, #222842); --t-ink: #f1f2fb; --t-line: #4a5378; --b-bw: 1.3px; --t-shadow: inset 0 1.5px 0 rgba(255,255,255,0.08), 0 2px 8px rgba(0,0,0,0.18);
         --m-bg: linear-gradient(#ffffff, #f2f4fa); --m-ink: #23273a; --m-line: #3a3f4f; --m-shadow: inset 0 -2px 0 rgba(40,50,90,0.08), 0 2px 8px rgba(0,0,0,0.18);
@@ -531,6 +538,14 @@
       .ctpick .pv i { display: block; height: 17px; border-radius: 9px; border: 1.3px solid transparent; }
       .ctpick .pv i:nth-of-type(1) { width: 64%; } .ctpick .pv i:nth-of-type(2) { width: 50%; align-self: flex-end; }
       .ctpick .pv b.img { width: 38px; height: 24px; right: 3px; top: 6px; }
+      .ctedit .ctprev { display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; border-radius: 16px; background-size: cover; background-position: center; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.15); margin-bottom: 12px; }
+      .ctedit .ctprev span { max-width: 70%; padding: 8px 13px; font-size: 15px; line-height: 1.4; }
+      .ctedit .ctprev .a { align-self: flex-start; } .ctedit .ctprev .b { align-self: flex-end; }
+      .ctedit .ctgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-bottom: 12px; }
+      .ctedit .ctgrid label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; margin: 0; }
+      .ctedit input[type="color"] { width: 100%; height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.2); }
+      .ctedit input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; } .ctedit input[type="color"]::-webkit-color-swatch { border: 0; }
+      .ctedit .ctrange { display: flex; align-items: center; gap: 12px; font-size: 13px; margin: 0 0 12px; } .ctedit .ctrange input { flex: 1; }
       .ctpick .pv b { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; background: no-repeat center / contain; }
       .menu { position: absolute; right: 10px; top: calc(var(--sb) + env(safe-area-inset-top) + 52px); z-index: 6; display: grid; min-width: 236px; padding: 6px; border-radius: 16px; background: rgba(255,255,255,0.96); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 14px 40px rgba(0,0,0,0.18); color: #000; transform-origin: top right; animation: pop 0.15s ease-out; }
       .menu button { text-align: left; padding: 11px 14px; border-radius: 10px; font-size: 15.5px; font-weight: 500; color: #000; display: flex; align-items: center; gap: 12px; }
@@ -615,7 +630,7 @@
           <div class="lockwidgets" id="lockWidgets"></div>
           <div class="notis" id="notis"></div>
           <div class="bottom">
-            <img class="lockcats" src="cats/couple-sleep.png" alt="" />
+            <!--@mine--><img class="lockcats" src="cats/couple-sleep.png" alt="" /><!--@end-->
             <span class="hint" id="lockHint">탭해서 열기</span>
           </div>
         </section>
@@ -635,10 +650,10 @@
           <div class="kk-pane" data-pane="friends">
             <header class="kk-head"><h1>친구</h1><button type="button" class="kk-ib" id="kkSet" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1.1 2.5 1.1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1.1-2.5-1.1-2.5 2.4-1.4.6-2.7 2.7.6z"/></svg></button></header>
             <div class="kk-body">
-              <div class="kk-me" id="kkMe" role="button" tabindex="0"><span class="kk-av me" id="kkMyAv"><img src="cats/w-sit.png" alt="" /></span><span class="kk-tx"><b><span id="kkMyName">나</span></b><small id="kkMyMsg"></small></span></div>
+              <div class="kk-me" id="kkMe" role="button" tabindex="0"><span class="kk-av me" id="kkMyAv"></span><span class="kk-tx"><b><span id="kkMyName">나</span></b><small id="kkMyMsg"></small></span></div>
               <div class="kk-sec">친구 1</div>
-              <div class="kk-row" id="kkFriend" role="button" tabindex="0"><span class="avatar kk-av" id="kkFriendAv">제</span><span class="kk-tx"><b><span id="kkFriendName">제스테</span><img class="kk-cat" src="cats/b-loaf.png" alt="" /></b><small id="kkFriendSub"></small></span><span class="kk-pill" id="kkFriendMsg" hidden></span></div>
-              <img class="kk-foot" src="cats/couple-sleep.png" alt="" />
+              <div class="kk-row" id="kkFriend" role="button" tabindex="0"><span class="avatar kk-av" id="kkFriendAv">제</span><span class="kk-tx"><b><span id="kkFriendName">캐릭터</span><!--@mine--><img class="kk-cat" src="cats/b-loaf.png" alt="" /><!--@end--></b><small id="kkFriendSub"></small></span><span class="kk-pill" id="kkFriendMsg" hidden></span></div>
+              <!--@mine--><img class="kk-foot" src="cats/couple-sleep.png" alt="" /><!--@end-->
             </div>
           </div>
           <div class="kk-pane" data-pane="chats" hidden>
@@ -658,9 +673,9 @@
 
         <!-- ===== rooms with him ===== -->
         <section class="screen kk" id="roomsScreen" hidden>
-          <header class="kk-head sub"><button type="button" class="kk-ib" id="roomsBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="roomsTitle">제스테</h1><button type="button" class="kk-txtbtn" id="roomsEdit">편집</button></header>
+          <header class="kk-head sub"><button type="button" class="kk-ib" id="roomsBack" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="roomsTitle">캐릭터</h1><button type="button" class="kk-txtbtn" id="roomsEdit">편집</button></header>
           <div class="kk-body">
-            <div class="kk-prof"><span class="avatar kk-av" id="roomsAv">제</span><b><span id="roomsName">제스테</span><img class="kk-cat" src="cats/b-sit.png" alt="" /></b><small id="roomsStatus"></small></div>
+            <div class="kk-prof"><span class="avatar kk-av" id="roomsAv">제</span><b><span id="roomsName">캐릭터</span><!--@mine--><img class="kk-cat" src="cats/b-sit.png" alt="" /><!--@end--></b><small id="roomsStatus"></small></div>
             <div class="kk-sec">채팅방 <span id="roomsCount">1</span></div>
             <div id="roomsList"></div>
             <button type="button" class="kk-new" id="roomsNew">＋ 새 채팅방 만들기</button>
@@ -673,7 +688,7 @@
             <button class="hbtn back" id="backBtn" type="button" aria-label="홈으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button class="head-main" id="openProfile" type="button" aria-label="캐릭터 설정 열기">
               <div class="avatar" id="headAvatar">제<i class="dot" id="statusDot"></i></div>
-              <div class="head-title"><strong id="headName">제스테</strong><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+              <div class="head-title"><strong id="headName">캐릭터</strong><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
               <small class="head-status" id="headStatus">온라인</small>
             </button>
             <div class="right">
@@ -685,7 +700,7 @@
           <main class="thread" id="thread" aria-live="polite"></main>
           <div class="menu" id="menu" hidden>
             <button type="button" id="menuTheme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.4-1-1.6-1-3 0-1 .8-2 2-2h2.5A3.5 3.5 0 0 0 21 10.5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>채팅 테마</button>
-            <button type="button" id="menuNote"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8"/></svg>제스테에게 메모 부탁</button>
+            <button type="button" id="menuNote"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8"/></svg><span id="menuNoteLabel">메모 부탁하기</span></button>
             <button type="button" id="menuSettings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button>
             <button type="button" id="pokeBtn"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1 9.8-9.8a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg>먼저 말 걸어달라고 하기</button>
             <button type="button" id="regenBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>마지막 답장 다시 받기</button>
@@ -707,7 +722,7 @@
           <div class="appbody"><div class="bigtitle" id="photoTitle">최근 저장된 항목</div><div class="subtitle"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg><span id="photoCount">0개의 항목</span></div><div class="pgrid" id="photoGrid"></div></div>
           <div class="floatbar"><div class="glass tabpill" id="photoTabs"><button type="button" class="on" data-tab="all"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.2 3 2.7 3.2-3.5L20 16.5"/></svg>보관함</button><button type="button" data-tab="mine"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H10l1.5 2H17.5A2.5 2.5 0 0 1 20 10.5v6A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/></svg>내 사진</button></div><button class="glass fab26" type="button" id="photoSearch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div>
           <div class="viewer" id="viewer" hidden>
-            <div class="appbar26"><button class="glass gcircle" type="button" id="vClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="glass gpill sub"><span id="vCount">1 / 13</span><small id="vSub">제스테 · 설아</small></div><button class="glass gcircle" type="button" id="vDel" aria-label="삭제" style="color:#ff3b30"><svg viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M8 7l.8 12h6.4L16 7"/></svg></button></div>
+            <div class="appbar26"><button class="glass gcircle" type="button" id="vClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="glass gpill sub"><span id="vCount">1 / 13</span><small id="vSub"></small></div><button class="glass gcircle" type="button" id="vDel" aria-label="삭제" style="color:#ff3b30"><svg viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M8 7l.8 12h6.4L16 7"/></svg></button></div>
             <div class="vstage"><img id="vImg" alt="" /><button type="button" class="glass gcircle vnav prev" id="vPrev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><button type="button" class="glass gcircle vnav next" id="vNext" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
             <div class="vstrip" id="vStrip"></div>
             <div class="vtools"><button class="glass gcircle" type="button" id="vShare" aria-label="저장"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button><div class="glass gpill"><button type="button" id="vLock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>잠금 배경</button><button type="button" id="vHome" style="display:none"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>홈 배경</button><button type="button" id="vWidget"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M4 17l4.5-4.2 3 2.7 3.2-3.5L20 16.5"/></svg>위젯</button></div><button class="glass gcircle" type="button" id="vInfo" aria-label="정보"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
@@ -717,7 +732,7 @@
         <!-- ===== notes ===== -->
         <section class="screen appscreen light grouped" id="notesScreen" hidden>
           <div id="noteListView" style="display:flex;flex-direction:column;flex:1;min-height:0">
-            <div class="appbar26"><button class="glass gcircle" type="button" data-home aria-label="홈"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="glass gpill title">메모</div><div class="right"><button class="glass gpill" type="button" id="noteAsk" style="padding:0 16px;gap:8px"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1 9.8-9.8a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg>제스테 메모</button><button class="glass gcircle" type="button" id="noteNew" aria-label="새 메모"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+            <div class="appbar26"><button class="glass gcircle" type="button" data-home aria-label="홈"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><div class="glass gpill title">메모</div><div class="right"><button class="glass gpill" type="button" id="noteAsk" style="padding:0 16px;gap:8px"><svg viewBox="0 0 24 24"><path d="M4 20l4.5-1 9.8-9.8a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg><span id="noteAskLabel">메모 부탁</span></button><button class="glass gcircle" type="button" id="noteNew" aria-label="새 메모"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
             <div class="appbody"><div class="bigtitle">메모</div><div class="subtitle" id="noteCount"></div><div class="group notelist" id="noteList"></div></div>
           </div>
           <div id="noteEditView" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
@@ -763,7 +778,7 @@
 
         <button class="banner" id="banner" type="button" aria-label="새 메시지">
           <div class="nav"><div class="avatar" id="bannerAvatar">제</div><i class="appbadge"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 5 3.6 6.5L4.8 21l3.8-1.9c1.1.3 2.2.4 3.4.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg></i></div>
-          <div class="noti-body"><div class="noti-top"><span class="noti-name" id="bannerName">제스테</span><span class="noti-time">지금</span></div><div class="noti-text" id="bannerText" style="-webkit-line-clamp:2"></div></div>
+          <div class="noti-body"><div class="noti-top"><span class="noti-name" id="bannerName">캐릭터</span><span class="noti-time">지금</span></div><div class="noti-text" id="bannerText" style="-webkit-line-clamp:2"></div></div>
         </button>
         <div class="toast" id="toast"></div>
         <div class="homebar" id="homebar" hidden></div>
@@ -778,7 +793,8 @@
           <div class="sheet-body">
             <div class="bannerbox" id="firstRun" hidden>
               <strong>처음 오셨네요</strong>
-              캐릭터는 이미 채워져 있어요. 아래 "연결"에서 Claude API 키만 넣고 저장하면 바로 대화할 수 있어요. 잠금 비밀번호는 기본 <b>0901</b>이고 아래에서 바꿀 수 있어요. 모든 정보는 이 브라우저에만 저장돼요.
+              <!--@mine-->캐릭터는 이미 채워져 있어요. 아래 "연결"에서 Claude API 키만 넣고 저장하면 바로 대화할 수 있어요. 잠금 비밀번호는 기본 <b>0901</b>이고 아래에서 바꿀 수 있어요. 모든 정보는 이 브라우저에만 저장돼요.<!--@end-->
+              <!--@share 아래 "연결"에 Claude API 키를 넣고, "캐릭터"에 이름과 설정을 적은 뒤 저장하면 바로 대화할 수 있어요. 모든 정보는 이 브라우저에만 저장돼요. @end-->
             </div>
             <div class="card">
               <h3>연결 <a href="https://platform.claude.com/" target="_blank" rel="noopener">API 키 발급 ↗</a></h3>
@@ -830,7 +846,21 @@
             </div>
             <div class="card">
               <h3>테마</h3>
-              <div class="field"><label>채팅 테마</label><div class="ctpick" id="chatThemes"></div><p class="help">카톡 테마처럼 말풍선·배경·꾸밈 캐릭터가 바뀌어요. 미드나잇은 아래 포인트 색을 내 말풍선에 써요.</p></div>
+              <div class="field"><label>채팅 테마</label><div class="ctpick" id="chatThemes"></div><!--@mine--><p class="help">카톡 테마처럼 말풍선·배경·꾸밈 캐릭터가 바뀌어요. 미드나잇은 아래 포인트 색을 내 말풍선에 써요.</p><!--@end--><!--@share <p class="help">말풍선과 배경이 바뀌어요. "내 테마"를 고르면 색과 배경 사진을 직접 정할 수 있어요.</p> @end--></div>
+              <div class="field ctedit" id="ctEdit" hidden>
+                <label>내 테마 꾸미기</label>
+                <div class="ctprev" id="ctPrev"><span class="a">안녕, 뭐 해?</span><span class="b">그냥 있어 ㅎㅎ</span></div>
+                <div class="ctgrid">
+                  <label>배경<input type="color" id="ctBg" /></label>
+                  <label>상대 말풍선<input type="color" id="ctT" /></label>
+                  <label>상대 글자<input type="color" id="ctTi" /></label>
+                  <label>내 말풍선<input type="color" id="ctM" /></label>
+                  <label>내 글자<input type="color" id="ctMi" /></label>
+                </div>
+                <label class="ctrange">말풍선 둥글기<input type="range" id="ctR" min="4" max="22" step="1" /></label>
+                <div class="btn-row"><label class="btn light" for="ctImg">배경 사진 넣기</label><input id="ctImg" type="file" accept="image/*" hidden /><button class="btn light" id="ctImgClear" type="button">배경 사진 빼기</button></div>
+                <p class="help">위 미리보기에 바로 보여요. 맨 위 "저장"을 눌러야 채팅방에 적용돼요.</p>
+              </div>
               <div class="field"><label>위젯 재질</label><div class="accents" id="themes"></div><p class="help">밝은 유리(슬레이트~그레이) 또는 어두운 유리(차콜·미드나잇). 배경 사진 톤에 맞춰 골라요.</p></div>
               <label class="toggle"><input id="fHomeBlur" type="checkbox" /> 홈 화면 배경 흐리게 (아이콘이 잘 보여요)</label>
               <label class="toggle"><input id="fLockWidgets" type="checkbox" /> 잠금 화면 위젯 (배터리·날짜·D+·안 읽은 톡)</label>
@@ -850,11 +880,11 @@
               <div class="field"><label for="fVapid">웹 푸시 인증서 키 (선택)</label><input id="fVapid" type="text" placeholder="비워도 돼요" autocomplete="off" spellcheck="false" /></div>
               <p class="help" id="syncStatus">연결 안 됨</p>
               <div class="btn-row"><button class="btn light" id="syncNow" type="button">지금 동기화</button><button class="btn light" id="fbTest" type="button">먼저 톡 테스트</button><button class="btn light" id="syncOff" type="button" style="color:#ff3b30">로그아웃</button></div>
-              <p class="help">내 Firebase 프로젝트(Firestore)에 저장돼요. 만드는 법은 README의 "동기화 (Firebase)". 같은 계정으로 로그인한 기기끼리 대화·메모·설정·사진이 실시간으로 맞춰지고, 홈 화면에 설치한 폰에서 푸시 알림을 켜면 앱이 꺼져 있어도 제스테 톡이 알림으로 와요. "먼저 톡 보내기"와 푸시는 Cloud Functions를 배포해야 돼요(Blaze 요금제).</p>
+              <p class="help">내 Firebase 프로젝트(Firestore)에 저장돼요. 만드는 법은 <!--@mine-->README의 "동기화 (Firebase)"<!--@end--><!--@share 가이드의 "동기화" 장 @end-->에 있어요. 같은 계정으로 로그인한 기기끼리 대화·메모·설정·사진이 실시간으로 맞춰지고, 홈 화면에 설치한 폰에서 푸시 알림을 켜면 앱이 꺼져 있어도 톡이 알림으로 와요. "먼저 톡 보내기"와 푸시는 Cloud Functions를 배포해야 돼요(Blaze 요금제).</p>
             </div>
             <div class="card">
               <h3>백업</h3>
-              <div class="btn-row"><button class="btn light" id="exportSettings" type="button">설정 내보내기</button><label class="btn light" for="importSettings">설정 가져오기</label><input id="importSettings" type="file" accept="application/json" hidden /><button class="btn light" id="restoreDefaults" type="button">기본 캐릭터로 되돌리기</button></div>
+              <div class="btn-row"><button class="btn light" id="exportSettings" type="button">설정 내보내기</button><label class="btn light" for="importSettings">설정 가져오기</label><input id="importSettings" type="file" accept="application/json" hidden /><button class="btn light" id="restoreDefaults" type="button"><!--@mine-->기본 캐릭터로 되돌리기<!--@end--><!--@share 캐릭터 설정 비우기 @end--></button></div>
               <p class="help">캐릭터 설정과 기억을 파일로 저장해서 다른 기기로 옮길 수 있어요. API 키와 대화 내용은 포함되지 않아요.</p>
             </div>
           </div>
@@ -872,7 +902,7 @@
         const MAX_TOKENS = 16000, HISTORY_WINDOW = 80;
         const KEY_SETTINGS = "jeste.v2.settings", KEY_CHAT = "jeste.v2.chat", KEY_API = "jeste.v2.apikey", KEY_WALL = "jeste.v2.wallpaper", KEY_LOCKWALL = "jeste.v2.lockwall", KEY_NOTES = "jeste.v2.notes";
         const ACCENTS = [["gold", "#ffd36e", "#14110a"], ["mint", "#3fc1a0", "#ffffff"], ["blue", "#0a84ff", "#ffffff"], ["pink", "#ff8fb1", "#ffffff"]];
-        const INITIATIVE = { slow: [120, 180], rare: [15, 40], often: [3, 10] }; // minutes of silence before 제스테 texts first
+        const INITIATIVE = { slow: [120, 180], rare: [15, 40], often: [3, 10] }; // minutes of silence before the character texts first
         const LONG_ABSENCE_H = 3;
         const NIGHT_SKY = (() => {
           let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -885,22 +915,25 @@
           return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
         })();
         const PRESETS = {
-          jeti: NIGHT_SKY,
+          /*@mine*/jeti: NIGHT_SKY,/*@end*/
           aurora: "radial-gradient(at 20% 15%, #6b4ff5 0, transparent 50%), radial-gradient(at 85% 10%, #ff6ea6 0, transparent 45%), radial-gradient(at 60% 85%, #2fb6ff 0, transparent 50%), linear-gradient(180deg, #1b1340, #0a0a1a)",
           dusk: "radial-gradient(at 30% 20%, #ff9a5a 0, transparent 50%), radial-gradient(at 80% 60%, #ff4d7d 0, transparent 50%), radial-gradient(at 20% 90%, #5a3dff 0, transparent 55%), linear-gradient(180deg, #2b1030, #0a0612)",
           ocean: "radial-gradient(at 20% 20%, #1fd1c1 0, transparent 50%), radial-gradient(at 80% 30%, #1f6fff 0, transparent 50%), radial-gradient(at 50% 95%, #0b2a5c 0, transparent 60%), linear-gradient(180deg, #06203a, #020a16)",
           gold: "radial-gradient(at 25% 25%, rgba(255,211,110,0.55) 0, transparent 45%), radial-gradient(at 80% 80%, rgba(255,160,60,0.35) 0, transparent 50%), linear-gradient(180deg, #1a1408, #070604)",
           mono: "radial-gradient(at 50% 0%, #3a3d48 0, transparent 60%), linear-gradient(180deg, #16181d, #000)",
         };
-        const PHOTOS = Array.from({ length: 13 }, (_, i) => `photos/p${String(i + 1).padStart(2, "0")}.jpg`);
-        const THUMB = (src) => src.startsWith("photos/p") ? src.replace("photos/p", "photos/t") : src;
-        const DEFAULT_LOCK = "preset:jeti", DEFAULT_HOME = "photos/p08.jpg";
+        // Edition switch: tools/build_share.py drops the personal parts and turns the shared-edition parts on
+        const SHARE = /*@mine*/false/*@end*//*@share true @end*/;
+        const PHOTOS = /*@mine*/Array.from({ length: 13 }, (_, i) => `photos/p${String(i + 1).padStart(2, "0")}.jpg`)/*@end*//*@share [] @end*/;
+        const THUMB = (src) => /*@mine*/src.startsWith("photos/p") ? src.replace("photos/p", "photos/t") : /*@end*/src;
+        const DEFAULT_LOCK = /*@mine*/"preset:jeti"/*@end*//*@share "preset:aurora" @end*/, DEFAULT_HOME = /*@mine*/"photos/p08.jpg"/*@end*//*@share "preset:mono" @end*/;
         const THEMES = [
           ["slate", "슬레이트", "#8593a8", "#f6f8fb", false], ["dusty", "더스티 블루", "#a3b1c6", "#ffffff", false], ["mocha", "모카", "#a89482", "#fff8f2", false],
           ["sage", "세이지", "#98a594", "#f7faf5", false], ["grey", "그레이", "#9b9ca2", "#ffffff", false], ["charcoal", "차콜", "#3a3d44", "#e9eaee", true], ["night", "미드나잇", "#22262f", "#ffd36e", true],
         ];
 
         const DEFAULT_SETTINGS = {
+          /*@mine*/
           name: "제스테", user: "윤설아", status: "서울본부 · 온라인", greeting: "…왔어?",
           persona: `코드네임: 제스테 / S급 센티넬
 이름: 한재준
@@ -963,8 +996,11 @@
 "재미없는 거? 네가 나 말고 다른 걸 보는 모든 순간."
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
+          /*@end*/
+          /*@share name: "캐릭터", user: "", status: "온라인", greeting: "", persona: "", relation: "", memory: "", examples: "", @end*/
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "slow", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: "jeti",
+          initiative: "slow", sound: true, notify: false, passcode: /*@mine*/"0901"/*@end*//*@share "" @end*/, anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: /*@mine*/"jeti"/*@end*//*@share "classic" @end*/,
+          customTheme: { bg: "#f4f1ec", t: "#ffffff", ti: "#1c1c1e", m: "#7aa7ff", mi: "#ffffff", r: 18, img: "", imgDark: false },
         };
 
         const $ = (id) => document.getElementById(id);
@@ -974,7 +1010,7 @@
         // ---------- state ----------
         const storedSettings = loadJSON(KEY_SETTINGS, {});
         let settings = { ...DEFAULT_SETTINGS, ...storedSettings };
-        if (!storedSettings.passMigrated) { if (storedSettings.passcode === undefined || storedSettings.passcode === "0000") settings.passcode = "0901"; settings.passMigrated = true; localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
+        /*@mine*/if (!storedSettings.passMigrated) { if (storedSettings.passcode === undefined || storedSettings.passcode === "0000") settings.passcode = "0901"; settings.passMigrated = true; localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }/*@end*/
         let chat = loadJSON(KEY_CHAT, { messages: [], stripThinking: false, unread: 0, awaitingUser: false });
         if (!Array.isArray(chat.messages)) chat.messages = [];
         let apiKey = localStorage.getItem(KEY_API) || "";
@@ -983,8 +1019,8 @@
         const okWall = (v) => v && (v.startsWith("preset:") || v.startsWith("data:") || v.startsWith("photos/"));
         if (!okWall(wallHome)) wallHome = DEFAULT_HOME; if (!okWall(wallLock)) wallLock = DEFAULT_LOCK;
         let notes = loadJSON(KEY_NOTES, []);
-        if (!settings.slowMigrated) { if (settings.initiative !== "off") settings.initiative = "slow"; settings.slowMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
-        if (!settings.jetiMigrated) { settings.chatTheme = "jeti"; if (wallLock === "photos/p13.jpg") { wallLock = DEFAULT_LOCK; localStorage.setItem(KEY_LOCKWALL, wallLock); } settings.jetiMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
+        /*@mine*/if (!settings.slowMigrated) { if (settings.initiative !== "off") settings.initiative = "slow"; settings.slowMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
+        if (!settings.jetiMigrated) { settings.chatTheme = "jeti"; if (wallLock === "photos/p13.jpg") { wallLock = DEFAULT_LOCK; localStorage.setItem(KEY_LOCKWALL, wallLock); } settings.jetiMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }/*@end*/
         // several chat rooms with him: "main" lives in KEY_CHAT (and is the only one synced), the rest in KEY_CHAT.<id>
         const KEY_ROOMS = "jeste.v2.rooms";
         const tagRoom = (c, id) => { Object.defineProperty(c, "_id", { value: id, writable: true, configurable: true, enumerable: false }); if (!Array.isArray(c.messages)) c.messages = []; return c; };
@@ -996,8 +1032,12 @@
         const roomChats = new Map();
         let chatBack = "rooms", busyRoom = null;
         let pendingAvatar = settings.avatar, pendingAccent = settings.accent, pendingMyAvatar = settings.userAvatar || "";
-        const MY_CAT = "cats/w-sit.png"; // my default picture: the white cat
-        function fillMyAvatar(node, src) { node.classList.toggle("cat", !src); node.classList.toggle("photo", !!src); node.innerHTML = ""; const img = document.createElement("img"); img.src = src || MY_CAT; img.alt = ""; node.appendChild(img); }
+        const MY_CAT = /*@mine*/"cats/w-sit.png"/*@end*//*@share "" @end*/; // my default picture: the white cat (none in the shared edition)
+        function fillMyAvatar(node, src) {
+          node.classList.toggle("cat", !src && !!MY_CAT); node.classList.toggle("photo", !!src); node.innerHTML = "";
+          if (!src && !MY_CAT) { node.innerHTML = '<svg class="sil" viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M8 62c2-14 12-22 24-22s22 8 24 22z" fill="currentColor"/></svg>'; return; }
+          const img = document.createElement("img"); img.src = src || MY_CAT; img.alt = ""; node.appendChild(img);
+        }
         let busy = false, abortCtrl = null, view = "lock", idleTimer = null, afterUnlock = "home", passBuf = "";
 
         function loadJSON(key, fb) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fb; } catch { return fb; } }
@@ -1274,7 +1314,7 @@
           if (away) { m.unread = true; room.unread = (room.unread || 0) + 1; saveChat(room); renderNotis(); if (view === "home" || view === "rooms") renderHome(); if (view !== "pass") showBanner(m, room); }
           if (settings.sound && (away || document.hidden)) chime();
           if (settings.notify && document.hidden && "Notification" in window && Notification.permission === "granted") {
-            const opts = { body: splitBubbles(textOf(m)).join("\n"), icon: settings.avatar || "icon-192.png", badge: "icon-192.png", tag: "jeste-" + m.ts, renotify: true };
+            const opts = { body: splitBubbles(textOf(m)).join("\n"), icon: settings.avatar || APP_ICON || undefined, badge: APP_ICON || undefined, tag: "jeste-" + m.ts, renotify: true };
             const fallback = () => { try { const n = new Notification(settings.name, opts); n.onclick = () => { window.focus(); selectRoom(room._id || "main"); if (view === "lock" || view === "pass") tryUnlock("chat"); else show("chat"); n.close(); }; } catch {} };
             if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then((reg) => reg ? reg.showNotification(settings.name, opts).catch(fallback) : fallback()).catch(fallback); else fallback();
           }
@@ -1284,6 +1324,7 @@
 
         // ---------- chat rendering ----------
         // ---------- chat themes (KakaoTalk theme style) ----------
+        const APP_ICON = /*@mine*/"icon-192.png"/*@end*//*@share "" @end*/;
         const svgUrl = (x) => `url("data:image/svg+xml,${encodeURIComponent(x)}")`;
         const SV = (vb, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${body}</svg>`;
         const at = (x, y, w, body, vb = "0 0 24 24") => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="${vb}">${body}</svg>`;
@@ -1312,44 +1353,83 @@
           jetiStars: SV("0 0 220 220", `<g fill="#fff"><circle cx="18" cy="22" r="1.1" opacity=".7"/><circle cx="70" cy="58" r=".7" opacity=".45"/><circle cx="150" cy="16" r="1" opacity=".6"/><circle cx="204" cy="84" r=".9" opacity=".5"/><circle cx="42" cy="128" r="1" opacity=".55"/><circle cx="118" cy="104" r=".7" opacity=".4"/><circle cx="182" cy="168" r="1.1" opacity=".6"/><circle cx="92" cy="198" r=".8" opacity=".45"/><circle cx="12" cy="182" r=".6" opacity=".4"/></g>` + at(100, 34, 11, G_SPARK("#ffe9a8", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".75" ') + at(166, 122, 8, G_SPARK("#fff", "none"), "0 0 18 18").replace("<svg ", '<svg opacity=".55" ')),
         });
         const CATS_W = ["w-sit", "w-look", "w-sleep", "w-heart", "w-wash"], CATS_B = ["b-sit", "b-loaf", "b-what", "b-heart", "b-wash"];
-        const catFor = (list, ts) => `url("cats/${list[Math.floor((ts || 0) / 1000) % list.length]}.png")`;
+        const catFor = (list, ts) => /*@mine*/`url("cats/${list[Math.floor((ts || 0) / 1000) % list.length]}.png")`/*@end*//*@share "none" @end*/;
         const CHAT_THEMES = {
-          jeti: { label: "제티", dark: true, tile: ART.jetiStars, moon: ART.jetiMoon, pvImg: "cats/couple-sleep.png", pv: { bg: "#151a2e", t: "#262c44", tl: "#4a5378", m: "#fff", ml: "#3a3f4f" } },
+          /*@mine*/jeti: { label: "제티", dark: true, tile: ART.jetiStars, moon: ART.jetiMoon, pvImg: "cats/couple-sleep.png", pv: { bg: "#151a2e", t: "#262c44", tl: "#4a5378", m: "#fff", ml: "#3a3f4f" } },
+/*@end*/
           peach: { label: "말랑 피치", deco: ART.peach, name: ART.peach, mascot: ART.bunny, tile: ART.peachTile, pv: { bg: "#fdf8f6", t: "#fbd9cf", tl: "#eaa999", m: "#fbd9cf", ml: "#eaa999" } },
-          mono: { label: "우주 몽글", deco: ART.star, name: ART.planet, mascot: ART.puppy, pv: { bg: "#f2f2f2", t: "#fff", tl: "#262626", m: "#fff", ml: "#262626" } },
+          /*@mine*/mono: { label: "우주 몽글", deco: ART.star, name: ART.planet, mascot: ART.puppy, pv: { bg: "#f2f2f2", t: "#fff", tl: "#262626", m: "#fff", ml: "#262626" } },
           soda: { label: "크림소다", deco: ART.spark, deco2: ART.plus, name: ART.heart, mascot: ART.soda, tile: ART.sodaTile, pv: { bg: "#fff", t: "#e1f3fd", tl: "#2d3440", m: "#fff", ml: "#2d3440" } },
           midnight: { label: "미드나잇", dark: true, deco: ART.goldSpark, name: ART.goldStar, mascot: ART.moon, tile: ART.nightTile, pv: { bg: "#141821", t: "#232a37", tl: "#343d4f", m: "var(--accent)", ml: "transparent" } },
-          classic: { label: "클래식", pv: { bg: "#b2c7d9", t: "#fff", tl: "transparent", m: "#fee500", ml: "transparent" } },
+/*@end*/
+          classic: { label: /*@mine*/"클래식"/*@end*//*@share "카톡" @end*/, pv: { bg: "#b2c7d9", t: "#fff", tl: "transparent", m: "#fee500", ml: "transparent" } },
+          /*@share imsg: { label: "아이메세지", pv: { bg: "#fff", t: "#e9e9eb", tl: "transparent", m: "#007aff", ml: "transparent" } },
+          custom: { label: "내 테마", custom: true, pv: { bg: "#f4f1ec", t: "#fff", tl: "transparent", m: "#7aa7ff", ml: "transparent" } }, @end*/
         };
-        const chatThemeId = (id) => (CHAT_THEMES[id] ? id : "jeti");
-        const darkView = (v) => ["photos", "notes", "cal"].includes(v) || (["chat", "home", "rooms"].includes(v) && !CHAT_THEMES[chatThemeId(settings.chatTheme)].dark);
+        const chatThemeId = (id) => (CHAT_THEMES[id] ? id : DEFAULT_SETTINGS.chatTheme);
+        // "내 테마": colours and an optional background picture chosen by the user
+        let customDraft = null; // while the settings sheet is open
+        const customTheme = () => ({ ...DEFAULT_SETTINGS.customTheme, ...(customDraft || settings.customTheme || {}) });
+        const hexLum = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return 1; const n = parseInt(m[1], 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+        const customDark = (c) => (c.img ? !!c.imgDark : hexLum(c.bg) < 0.45);
+        const themeDark = (id) => (CHAT_THEMES[id].custom ? customDark(customTheme()) : !!CHAT_THEMES[id].dark);
+        function customVars(c) {
+          const d = customDark(c);
+          return { "--ct-bg": c.bg, "--ct-ink": d ? "#f2f3f7" : "#1c1c1e", "--ct-sub": d ? "#a3aabb" : "#70757d", "--ct-name": d ? "#e3e6ef" : "#33383f", "--ct-date": d ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.1)", "--ct-date-ink": d ? "#e1e5ef" : "#4b5158", "--ct-one": d ? "#ffd36e" : "#d99a00",
+            "--t-bg": c.t, "--t-ink": c.ti, "--m-bg": c.m, "--m-ink": c.mi, "--b-r": c.r + "px", "--ct-comp": d ? "#1c1f27" : "#ffffff", "--ct-field": d ? "#2a2e39" : "#f2f3f5", "--ct-send": c.m, "--ct-send-ink": c.mi, "--ct-pin": d ? "#232733" : "#ffffff",
+            "--ct-pattern": c.img ? `url("${c.img}")` : "none", "--ct-pattern-size": "cover" };
+        }
+        const CUSTOM_VARS = Object.keys(customVars(DEFAULT_SETTINGS.customTheme));
+        const darkView = (v) => ["photos", "notes", "cal"].includes(v) || (["chat", "home", "rooms"].includes(v) && !themeDark(chatThemeId(settings.chatTheme)));
         function applyChatTheme(id) {
           id = chatThemeId(id); const t = CHAT_THEMES[id], node = el.chatScreen; node.dataset.ct = id;
           [["--svg-deco", t.deco], ["--svg-deco2", t.deco2], ["--svg-name", t.name], ["--svg-mascot", t.mascot], ["--svg-tile", t.tile], ["--svg-moon", t.moon]].forEach(([k, v]) => node.style.setProperty(k, v ? svgUrl(v) : "none"));
-          const kk = id === "jeti" ? "jeti" : t.dark ? "dark" : "light"; [el.homeScreen, el.roomsScreen].forEach((n) => { n.dataset.kk = kk; n.style.setProperty("--kk-tile", svgUrl(ART.jetiStars)); });
+          const dark = themeDark(id), cv = t.custom ? customVars(customTheme()) : null; CUSTOM_VARS.forEach((k) => { if (cv) node.style.setProperty(k, cv[k]); else node.style.removeProperty(k); });
+          const kk = id === "jeti" ? "jeti" : dark ? "dark" : "light"; [el.homeScreen, el.roomsScreen].forEach((n) => { n.dataset.kk = kk; n.style.setProperty("--kk-tile", svgUrl(ART.jetiStars)); });
           if (t.mascot) node.dataset.mascot = "1"; else delete node.dataset.mascot;
-          if (["chat", "home", "rooms"].includes(view) && !el.sheet.classList.contains("open")) el.phone.classList.toggle("darktext", !t.dark);
+          if (["chat", "home", "rooms"].includes(view) && !el.sheet.classList.contains("open")) el.phone.classList.toggle("darktext", !dark);
         }
-        let pendingChatTheme = "jeti";
+        let pendingChatTheme = DEFAULT_SETTINGS.chatTheme;
         function renderChatThemes() {
           const box = $("chatThemes"); box.innerHTML = "";
           Object.entries(CHAT_THEMES).forEach(([id, t]) => {
             const b = document.createElement("button"); b.type = "button"; b.className = pendingChatTheme === id ? "on" : "";
-            const pv = document.createElement("div"); pv.className = "pv"; pv.style.backgroundColor = t.pv.bg; if (t.tile) pv.style.backgroundImage = svgUrl(t.tile);
-            const i1 = document.createElement("i"); i1.style.background = t.pv.t; i1.style.borderColor = t.pv.tl; const i2 = document.createElement("i"); i2.style.background = t.pv.m; i2.style.borderColor = t.pv.ml;
+            const c = t.custom ? customTheme() : null, pvc = c ? { bg: c.bg, t: c.t, tl: "transparent", m: c.m, ml: "transparent" } : t.pv;
+            const pv = document.createElement("div"); pv.className = "pv"; pv.style.backgroundColor = pvc.bg; if (t.tile) pv.style.backgroundImage = svgUrl(t.tile); if (c && c.img) { pv.style.backgroundImage = `url("${c.img}")`; pv.style.backgroundSize = "cover"; pv.style.backgroundPosition = "center"; }
+            const i1 = document.createElement("i"); i1.style.background = pvc.t; i1.style.borderColor = pvc.tl; const i2 = document.createElement("i"); i2.style.background = pvc.m; i2.style.borderColor = pvc.ml;
             pv.appendChild(i1); pv.appendChild(i2); if (t.mascot || t.pvImg) { const m = document.createElement("b"); if (t.pvImg) { m.className = "img"; m.style.backgroundImage = `url("${t.pvImg}")`; } else m.style.backgroundImage = svgUrl(t.mascot); pv.appendChild(m); }
             b.appendChild(pv); b.appendChild(document.createTextNode(t.label));
             b.onclick = () => { pendingChatTheme = id; renderChatThemes(); applyChatTheme(id); };
             box.appendChild(b);
           });
+          renderCustomEditor();
         }
+        const CT_FIELDS = [["ctBg", "bg"], ["ctT", "t"], ["ctTi", "ti"], ["ctM", "m"], ["ctMi", "mi"]];
+        function renderCustomEditor() {
+          const on = !!(CHAT_THEMES[pendingChatTheme] && CHAT_THEMES[pendingChatTheme].custom); $("ctEdit").hidden = !on; if (!on) return;
+          const c = customTheme(); CT_FIELDS.forEach(([id, k]) => { $(id).value = c[k]; }); $("ctR").value = c.r; $("ctImgClear").hidden = !c.img;
+          const pv = $("ctPrev"); pv.style.backgroundColor = c.bg; pv.style.backgroundImage = c.img ? `url("${c.img}")` : "none";
+          const [a, b] = pv.children; a.style.background = c.t; a.style.color = c.ti; b.style.background = c.m; b.style.color = c.mi; a.style.borderRadius = b.style.borderRadius = c.r + "px";
+        }
+        function editCustom(patch) { customDraft = { ...customTheme(), ...patch }; renderChatThemes(); applyChatTheme(pendingChatTheme); }
+        CT_FIELDS.forEach(([id, k]) => { $(id).addEventListener("input", (e) => editCustom({ [k]: e.target.value })); });
+        $("ctR").addEventListener("input", (e) => editCustom({ r: Number(e.target.value) }));
+        $("ctImgClear").onclick = () => editCustom({ img: "", imgDark: false });
+        $("ctImg").onchange = (e) => {
+          loadImage(e.target.files[0], 900, 1600, false, (d) => {
+            const im = new Image(); // is the picture dark overall? decides whether names and dates are drawn light or dark
+            im.onload = () => { let dark = false; try { const c = document.createElement("canvas"); c.width = c.height = 16; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 16, 16); const px = x.getImageData(0, 0, 16, 16).data; let sum = 0; for (let i = 0; i < px.length; i += 4) sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]; dark = sum / (px.length / 4) / 255 < 0.45; } catch {} editCustom({ img: d, imgDark: dark }); };
+            im.src = d;
+          });
+          e.target.value = "";
+        };
         const kTime = (ts) => { const d = new Date(ts), h = d.getHours(); return `${h < 12 ? "오전" : "오후"} ${h % 12 || 12}:${pad(d.getMinutes())}`; };
         const kDate = (ts) => { const d = new Date(ts); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`; };
 
         function render() {
           applyAccent(settings.accent); applyChatTheme(settings.chatTheme); applyTheme(settings.theme); applyWalls();
           renderHead(); el.headStatus.textContent = busy && busyRoom === chat ? "입력 중…" : settings.status || "온라인";
-          fillAvatar(el.headAvatar, settings.avatar, settings.name); document.title = `${settings.name || "Jeste"} Phone`;
+          fillAvatar(el.headAvatar, settings.avatar, settings.name); document.title = /*@mine*/`${settings.name || "Jeste"} Phone`/*@end*//*@share settings.name || "캐릭터 톡" @end*/; $("menuNoteLabel").textContent = `${settings.name || "캐릭터"}에게 메모 부탁`; $("noteAskLabel").textContent = `${settings.name || "캐릭터"} 메모`;
           renderThread(); renderNotis(); renderHome();
         }
         function renderPin() { const n = notes.filter((x) => x.author === "jeste").sort((a, b) => b.ts - a.ts)[0]; $("pin").hidden = !n; if (n) $("pinText").textContent = n.text.split(/\n+/).map((l) => l.trim()).filter(Boolean).join("  "); }
@@ -1684,17 +1764,17 @@
           el.fKey.value = apiKey; el.fModel.value = settings.model; el.fEffort.value = settings.effort; el.fInitiative.value = settings.initiative; el.fSound.checked = !!settings.sound; el.fNotify.checked = !!settings.notify; el.fPass.value = settings.passcode || ""; el.fAutolock.value = String(settings.autolock ?? 5);
           pendingAvatar = settings.avatar; pendingMyAvatar = settings.userAvatar || ""; fillMyAvatar($("formMyAvatar"), pendingMyAvatar); pendingAccent = settings.accent; pendingTheme = settings.theme; el.fClockFont.value = settings.clockFont || "default"; $("fHomeBlur").checked = settings.homeBlur !== false; $("fLockWidgets").checked = !!settings.lockWidgets; $("fCarrier").value = settings.carrier || "";
           $("fFbCfg").value = sync.cfg ? JSON.stringify(sync.cfg) : ""; $("fFbEmail").value = sync.email || ""; $("fbLoginBox").hidden = !!sync.uid; $("fVapid").value = sync.vapid || ""; $("fSyncKey").checked = !!sync.syncKey; $("fServerInit").checked = !!settings.serverInit; $("fQuiet").value = settings.quiet || "1-8"; renderSyncStatus();
-          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); pendingChatTheme = chatThemeId(settings.chatTheme); renderChatThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
+          fillAvatar(el.formAvatar, pendingAvatar, settings.name); renderAccents(); renderThemes(); pendingChatTheme = chatThemeId(settings.chatTheme); customDraft = { ...DEFAULT_SETTINGS.customTheme, ...(settings.customTheme || {}) }; renderChatThemes(); el.testStatus.textContent = ""; el.testStatus.className = "status";
         }
         let pendingTheme = settings.theme;
         function renderThemes() { el.themes.innerHTML = ""; THEMES.forEach(([id, label, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingTheme === id ? " on" : ""); b.style.background = hex; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => { pendingTheme = id; renderThemes(); }; el.themes.appendChild(b); }); }
         function renderAccents() { el.accents.innerHTML = ""; ACCENTS.forEach(([id, hex]) => { const b = document.createElement("button"); b.type = "button"; b.className = "accent-swatch" + (pendingAccent === id ? " on" : ""); b.style.background = hex; b.setAttribute("aria-label", id); b.onclick = () => { pendingAccent = id; renderAccents(); applyAccent(id); }; el.accents.appendChild(b); }); }
         function openSheet(first) { el.phone.classList.add("darktext"); fillForm(); renderPresets(); el.firstRun.hidden = !first; el.sheet.classList.add("open"); el.menu.hidden = true; }
-        function closeSheet() { el.sheet.classList.remove("open"); applyAccent(settings.accent); applyChatTheme(settings.chatTheme); el.phone.classList.toggle("darktext", darkView(view)); }
+        function closeSheet() { el.sheet.classList.remove("open"); customDraft = null; applyAccent(settings.accent); applyChatTheme(settings.chatTheme); el.phone.classList.toggle("darktext", darkView(view)); }
         async function applyForm() {
           const before = buildSystem();
           const pass = el.fPass.value.replace(/\D/g, "").slice(0, 6); if (pass && pass.length < 4) { toast("비밀번호는 4~6자리 숫자예요"); return; }
-          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, userAvatar: pendingMyAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, lockWidgets: $("fLockWidgets").checked, carrier: $("fCarrier").value.trim() || "SKT", serverInit: $("fServerInit").checked, quiet: $("fQuiet").value.trim() || "1-8", chatTheme: pendingChatTheme };
+          settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, userAvatar: pendingMyAvatar, accent: pendingAccent, model: el.fModel.value, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, lockWidgets: $("fLockWidgets").checked, carrier: $("fCarrier").value.trim() || "SKT", serverInit: $("fServerInit").checked, quiet: $("fQuiet").value.trim() || "1-8", chatTheme: pendingChatTheme, customTheme: customTheme() };
           sync.syncKey = $("fSyncKey").checked; sync.vapid = $("fVapid").value.trim(); saveSync();
           const newKey = el.fKey.value.trim(); if (newKey !== apiKey) { apiKey = newKey; if (apiKey) localStorage.setItem(KEY_API, apiKey); else localStorage.removeItem(KEY_API); }
           saveSettings();
@@ -1734,7 +1814,7 @@
           if (!chat.messages.length || chat.messages.at(-1).role !== "user") { toast("다시 받을 답장이 없어요"); saveChat(); renderThread(); return; }
           saveChat(); renderThread(); await respond();
         }
-        function restoreDefaults() { if (!confirm("캐릭터 설정·관계·기억·말투 예시를 기본값(제스테)으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "userAvatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier", "lockWidgets", "chatTheme", "jetiMigrated"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast("기본 캐릭터로 되돌렸어요"); }
+        function restoreDefaults() { if (!confirm(SHARE ? "캐릭터 이름·설정·관계·기억·말투 예시를 모두 비울까요? 직접 적은 내용은 사라져요." : "캐릭터 설정·관계·기억·말투 예시를 기본값으로 되돌릴까요? 직접 고친 내용은 사라져요.")) return; const keep = pick(settings, ["model", "effort", "avatar", "userAvatar", "accent", "initiative", "sound", "notify", "passcode", "anniversary", "autolock", "passMigrated", "theme", "clockFont", "widgetPhotos", "homeBlur", "carrier", "lockWidgets", "chatTheme", "customTheme", "jetiMigrated", "slowMigrated", "serverInit", "quiet"]); settings = { ...DEFAULT_SETTINGS, ...keep }; saveSettings(); fillForm(); toast(SHARE ? "캐릭터 설정을 비웠어요" : "기본 캐릭터로 되돌렸어요"); }
 
         // ---------- auto lock ----------
         let lastActive = Date.now();
@@ -1803,7 +1883,8 @@
         const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
         // Firebase keeps the login under the app name, so the name has to be the same on every load.
         const FB_APP = "jeste";
-        const BUILD = "1210-2"; // shown in sync diagnostics so a stale cached page is easy to spot
+        const FB_SRC = /*@mine*/"./vendor/"/*@end*//*@share "https://www.gstatic.com/firebasejs/13.4.0/" @end*/; // the shared single file loads the SDK from Google's CDN
+        const BUILD = "1210-3"; // shown in sync diagnostics so a stale cached page is easy to spot
         // Earlier builds used a new name per load ("jeste-<time>"), which lost the login on refresh: move that login over once.
         async function fbAdoptSession(apiKey) {
           const pre = "firebase:authUser:" + apiKey + ":", want = pre + FB_APP, old = pre + FB_APP + "-";
@@ -1832,7 +1913,7 @@
         function fbLoad() {
           if (FB) return Promise.resolve(FB); if (!sync.cfg) return Promise.reject(new Error("Firebase 설정이 없어요"));
           if (!fbLoading) fbLoading = (async () => {
-            const [A, AU, FS] = await Promise.all([import("./vendor/firebase-app.js"), import("./vendor/firebase-auth.js"), import("./vendor/firebase-firestore.js")]);
+            const [A, AU, FS] = await Promise.all([import(FB_SRC + "firebase-app.js"), import(FB_SRC + "firebase-auth.js"), import(FB_SRC + "firebase-firestore.js")]);
             const stale = A.getApps().find((a) => a.name === FB_APP); if (stale) { try { await A.deleteApp(stale); } catch {} }
             await fbAdoptSession(sync.cfg.apiKey);
             const app = A.initializeApp(sync.cfg, FB_APP); const auth = AU.getAuth(app); const db = FS.getFirestore(app);
@@ -2054,9 +2135,10 @@
           if (!("serviceWorker" in navigator) || !("PushManager" in window) || !location.protocol.startsWith("http")) { toast("이 브라우저에선 푸시가 안 돼요. 아이폰은 홈 화면에 설치한 앱에서 켜 주세요"); return; }
           try {
             const perm = await Notification.requestPermission(); if (perm !== "granted") { toast("알림 권한이 거부됐어요"); return; }
-            const { f, uid } = await fbUser(); const M = await import("./vendor/firebase-messaging.js");
+            const { f, uid } = await fbUser(); const M = await import(FB_SRC + "firebase-messaging.js");
             if (!(await M.isSupported())) { toast("이 브라우저에선 푸시가 안 돼요"); return; }
-            const reg = await navigator.serviceWorker.ready; const opts = { serviceWorkerRegistration: reg }; const vk = $("fVapid").value.trim(); if (vk) opts.vapidKey = vk;
+            const reg = await navigator.serviceWorker.getRegistration(); if (!reg) { toast("푸시는 sw.js 파일이 같은 곳에 올라가 있어야 켤 수 있어요"); return; }
+            await navigator.serviceWorker.ready; const opts = { serviceWorkerRegistration: reg }; const vk = $("fVapid").value.trim(); if (vk) opts.vapidKey = vk;
             const token = await M.getToken(M.getMessaging(f.app), opts); if (!token) throw new Error("토큰을 받지 못했어요");
             await f.FS.setDoc(f.FS.doc(fbCol(f, uid, "push"), await hashId(token)), { token, t: Date.now(), ua: navigator.userAgent.slice(0, 120) });
             sync.pushToken = token; sync.vapid = vk; saveSync(); renderSyncStatus(); toast("푸시 알림을 켰어요. 테스트 알림을 보낼게요");
