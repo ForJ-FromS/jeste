@@ -113,15 +113,19 @@ function gText(j) {
 }
 async function askGemini(srv, messages) {
   const headers = { "content-type": "application/json", "x-goog-api-key": srv.apiKey }; // 앱(브라우저)과 똑같은 요청을 보내요
-  const call = async (flat) => {
-    const body = { model: srv.model || "gemini-4-hydrogen", store: false, system_instruction: srv.system, input: flat ? gFlatten(messages, srv) : gSteps(messages), generation_config: { max_output_tokens: 8192 } }; // 생각 토큰도 이 한도에 들어가요
-    if (!flat) body.generation_config.thinking_level = srv.effort || "low";
+  // mode 0: 단계 목록 + 생각 깊이 · 1: 글 하나 + 생각 깊이 · 2: 글 하나만. 형식 문제(400)면 다음 형태로 한 번씩 더 보내요.
+  const call = async (mode) => {
+    const body = { model: srv.model || "gemini-4-hydrogen", store: false, system_instruction: srv.system, input: mode ? gFlatten(messages, srv) : gSteps(messages), generation_config: { max_output_tokens: 8192 } }; // 생각 토큰도 이 한도에 들어가요
+    if (mode < 2) body.generation_config.thinking_level = srv.effort || "low"; // 안 보내면 모델 기본 깊이로 생각해서 느려져요
     const res = await fetch(G_URL, { method: "POST", headers, body: JSON.stringify(body) });
     if (!res.ok) return { status: res.status, error: `api ${res.status}: ${(await res.text()).slice(0, 200)}` };
     return { text: gText(await res.json()) };
   };
-  let r = await call(false);
-  if (r.status === 400 && !/API key|safety|blocked|prohibited/i.test(r.error)) r = await call(true); // 형식 문제일 수 있으니 한 번만 단순한 형태로
+  let r;
+  for (let mode = 0; mode < 3; mode++) {
+    r = await call(mode);
+    if (!(r.status === 400 && !/API key|safety|blocked|prohibited/i.test(r.error))) break;
+  }
   return r;
 }
 if (process.env.JESTE_TEST) exports._test = { gSteps, gFlatten, gText, askGemini, runInitiative: (...a) => runInitiative(...a) }; // 테스트에서만

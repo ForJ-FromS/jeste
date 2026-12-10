@@ -1696,19 +1696,20 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
           const imgs = parts.filter((x) => x.type === "image"), all = head + (text || "(사진을 보냈다)");
           return imgs.length ? [{ type: "text", text: all }, ...imgs] : all; // the plainest forms the API takes: a string, or a bare list of parts
         }
-        let gFlat = false; // set once the fallback was needed and worked
+        let gMode = 0; // 0: step list + thinking level · 1: plain text + thinking level · 2: plain text only. Stays at the first one that worked.
         function gBody(system, messages, maxTokens, o = {}) {
-          const b = { model: o.model || curModel(), store: false, input: o.flat ? gFlatten(messages) : gSteps(messages), generation_config: { max_output_tokens: maxTokens } };
-          if (system) b.system_instruction = system; if (!o.flat) b.generation_config.thinking_level = settings.effort || "low"; if (o.stream) b.stream = true; return b;
+          const mode = o.mode || 0, b = { model: o.model || curModel(), store: false, input: mode ? gFlatten(messages) : gSteps(messages), generation_config: { max_output_tokens: maxTokens } };
+          if (system) b.system_instruction = system; if (mode < 2) b.generation_config.thinking_level = o.level || settings.effort || "low"; if (o.stream) b.stream = true; return b; // without a level the model thinks at its default depth, which is slower
         }
         const gTextOf = (j) => { const st = Array.isArray(j.steps) ? j.steps : Array.isArray(j.outputs) ? j.outputs.map((c) => ({ type: "model_output", content: [c] })) : []; return st.filter((x) => x && x.type === "model_output").map((x) => (x.content || []).filter((c) => c && c.type === "text").map((c) => c.text || "").join("")).join(""); };
         async function gError(res) { const e = await readError(res); e.gemini = true; return e; }
         // A 400 that is neither a wrong key nor a safety block may be about the shape of the history or the thinking level: try once in the plain form.
         const gRetryFlat = (err) => err.gemini && err.status === 400 && !gBlocked(err) && err.code !== "api_key_invalid" && !/API key/i.test(String(err.message));
-        async function gWithFallback(run) { if (gFlat) return run(true); try { return await run(false); } catch (err) { if (!gRetryFlat(err)) throw err; const r = await run(true); gFlat = true; return r; } }
+        async function gLadder(run, from) { for (let mode = from; ; mode++) { try { return { r: await run(mode), mode }; } catch (err) { if (mode >= 2 || !gRetryFlat(err)) throw err; } } }
+        async function gWithFallback(run) { const x = await gLadder(run, gMode); gMode = x.mode; return x.r; }
         function gEmpty(status) { const e = new Error("empty"); e.friendly = status === "incomplete" ? "답이 중간에 끊겼어요. 생각 깊이를 낮추거나 다시 보내 보세요." : "빈 답이 왔어요. 다시 보내 보세요."; return e; }
-        async function gStreamOnce(messages, onText, signal, flat) {
-          const res = await fetch(G_URL + "?alt=sse", { method: "POST", headers: gHeaders(), body: JSON.stringify(gBody(buildSystem(), messages, MAX_TOKENS, { stream: true, flat })), signal });
+        async function gStreamOnce(messages, onText, signal, mode) {
+          const res = await fetch(G_URL + "?alt=sse", { method: "POST", headers: gHeaders(), body: JSON.stringify(gBody(buildSystem(), messages, MAX_TOKENS, { stream: true, mode })), signal });
           if (!res.ok) throw await gError(res);
           const reader = res.body.getReader(); const decoder = new TextDecoder(); let buf = "", text = "", status = "";
           const add = (t) => { if (typeof t === "string" && t) { text += t; onText(text); } };
@@ -1729,10 +1730,10 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
           if (!text.trim()) throw gEmpty(status);
           return { content: [{ type: "text", text }], stopReason: status === "incomplete" ? "max_tokens" : "end_turn", text };
         }
-        const gStream = (messages, onText, signal) => gWithFallback((flat) => gStreamOnce(messages, onText, signal, flat));
+        const gStream = (messages, onText, signal) => gWithFallback((mode) => gStreamOnce(messages, onText, signal, mode));
         async function gSimple(system, messages, maxTokens) {
-          return gWithFallback(async (flat) => {
-            const res = await fetch(G_URL, { method: "POST", headers: gHeaders(), body: JSON.stringify(gBody(system, messages, Math.max(maxTokens, 4096), { flat })) }); // thinking counts toward the limit
+          return gWithFallback(async (mode) => {
+            const res = await fetch(G_URL, { method: "POST", headers: gHeaders(), body: JSON.stringify(gBody(system, messages, Math.max(maxTokens, 4096), { mode })) }); // thinking counts toward the limit
             if (!res.ok) throw await gError(res);
             const j = await res.json(), text = gTextOf(j).trim(); if (!text) throw gEmpty(j.status); return text;
           });
@@ -2017,7 +2018,7 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
           settings = { ...settings, name: el.fName.value.trim() || "캐릭터", user: el.fUser.value.trim(), persona: el.fPersona.value, relation: el.fRelation.value, memory: el.fMemory.value, examples: el.fExamples.value, greeting: el.fGreeting.value.trim(), status: el.fStatus.value.trim() || "온라인", actions: el.fActions.checked, avatar: pendingAvatar, userAvatar: pendingMyAvatar, accent: pendingAccent, provider: formProvider, model: formModels.claude, gmodel: formModels.gemini, effort: el.fEffort.value, initiative: el.fInitiative.value, sound: el.fSound.checked, notify: el.fNotify.checked, passcode: pass, autolock: Number(el.fAutolock.value), theme: pendingTheme, clockFont: el.fClockFont.value, homeBlur: $("fHomeBlur").checked, lockWidgets: $("fLockWidgets").checked, carrier: $("fCarrier").value.trim() || "SKT", serverInit: $("fServerInit").checked, quiet: $("fQuiet").value.trim() || "1-8", chatTheme: pendingChatTheme, customTheme: customTheme() };
           if (ktDraft !== undefined) { ktheme = ktDraft; ktDraft = undefined; kvSet("ktheme", ktheme).catch(() => toast("저장 공간이 부족해서 카톡 테마를 이 기기에 남기지 못했어요")); }
           sync.syncKey = $("fSyncKey").checked; sync.vapid = $("fVapid").value.trim(); saveSync();
-          ["claude", "gemini"].forEach((p) => { if ((formKeys[p] || "") !== keys[p]) setKey(p, formKeys[p] || ""); }); useKey(); gFlat = false;
+          ["claude", "gemini"].forEach((p) => { if ((formKeys[p] || "") !== keys[p]) setKey(p, formKeys[p] || ""); }); useKey(); gMode = 0;
           if (provider() !== beforeProvider && chat.messages.length) { chat.stripThinking = true; saveChat(); }
           saveSettings();
           if (settings.notify && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
@@ -2029,8 +2030,8 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
           const key = el.fKey.value.trim(); if (!key) { el.testStatus.textContent = "API 키를 먼저 넣어 주세요."; el.testStatus.className = "status bad"; return; }
           el.testStatus.textContent = "확인 중…"; el.testStatus.className = "status"; $("testBtn").disabled = true;
           if (formProvider === "gemini") {
-            stashProvider();
-            try { const res = await fetch(G_URL, { method: "POST", headers: gHeaders(key), body: JSON.stringify({ model: formModels.gemini, store: false, input: [{ type: "user_input", content: [{ type: "text", text: "안녕" }] }], generation_config: { thinking_level: "low", max_output_tokens: 1024 } }) }); if (!res.ok) throw await gError(res); el.testStatus.textContent = "연결 성공! 저장을 눌러 주세요."; el.testStatus.className = "status ok"; }
+            stashProvider(); const t0 = performance.now(), talk = [{ role: "user", content: "안녕" }, { role: "assistant", content: "응." }, { role: "user", content: "뭐 해?" }]; // the shape a real chat turn has
+            try { const x = await gLadder(async (mode) => { const res = await fetch(G_URL, { method: "POST", headers: gHeaders(key), body: JSON.stringify(gBody("", talk, 1024, { model: formModels.gemini, mode, level: el.fEffort.value })) }); if (!res.ok) throw await gError(res); return res; }, 0); el.testStatus.textContent = `연결 성공! 저장을 눌러 주세요. (${((performance.now() - t0) / 1000).toFixed(1)}초 · 형식 ${x.mode + 1})`; el.testStatus.className = "status ok"; }
             catch (err) { el.testStatus.textContent = friendly(err); el.testStatus.className = "status bad"; } finally { $("testBtn").disabled = false; }
             return;
           }
