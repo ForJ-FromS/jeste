@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the shareable single-file edition: share/index.html (+ optional share/sw.js).
+"""Build the shareable single-file edition: share/index.html, the optional share/sw.js and a zip of both.
 
 index.html carries two kinds of markers:
   /*@mine*/ ... /*@end*/   and  <!--@mine--> ... <!--@end-->     personal parts, dropped here
@@ -48,4 +48,10 @@ sw = sw.replace('icon: "icon-192.png", badge: "icon-192.png", ', "")
 sw = sw.replace("// Jeste Phone service worker: offline shell + cached photos", "// Service worker: offline start + push notifications")
 assert "icon-192" not in sw and "Jeste" not in sw
 (root / "share" / "sw.js").write_text(sw, encoding="utf-8")
-print("share/index.html", len(out.encode("utf-8")) // 1024, "KB · share/sw.js", len(sw), "bytes")
+# 5) both files in one download (fixed timestamps so an unchanged build gives an identical zip)
+import zipfile
+with zipfile.ZipFile(root / "share" / "character-talk.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for name in ("index.html", "sw.js"):
+        info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
+        z.writestr(info, (root / "share" / name).read_bytes())
+print("share/index.html", len(out.encode("utf-8")) // 1024, "KB · share/sw.js", len(sw), "bytes · share/character-talk.zip")
