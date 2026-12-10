@@ -553,6 +553,9 @@
       .menu button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
       .menu button:hover { background: rgba(0,0,0,0.05); }
       .menu button.danger { color: #ff3b30; }
+      .menu.msg-menu { right: auto; min-width: 176px; z-index: 7; }
+      .msg.picked .bubble { filter: brightness(0.88); }
+      @media (pointer: coarse) { .thread .bubble { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .thread .bubble img { -webkit-touch-callout: none; } }
       .toast { position: absolute; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; padding: 9px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
       .toast.show { opacity: 1; }
 
@@ -707,6 +710,10 @@
             <button type="button" id="regenBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg>마지막 답장 다시 받기</button>
             <button type="button" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>대화 내보내기 (txt)</button>
             <button type="button" id="resetBtn" class="danger"><svg viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M8 7l.8 12h6.4L16 7"/></svg>대화 지우기</button>
+          </div>
+          <div class="menu msg-menu" id="msgMenu" hidden>
+            <button type="button" id="msgCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>복사</button>
+            <button type="button" id="msgDel" class="danger"><svg viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M8 7l.8 12h6.4L16 7"/></svg>이 메시지 지우기</button>
           </div>
           <form class="composer" id="composer">
             <div class="attach" id="attach" hidden></div>
@@ -1606,7 +1613,7 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
         }
         function renderPin() { const n = notes.filter((x) => x.author === "jeste").sort((a, b) => b.ts - a.ts)[0]; $("pin").hidden = !n; if (n) $("pinText").textContent = n.text.split(/\n+/).map((l) => l.trim()).filter(Boolean).join("  "); }
         function renderThread() {
-          renderPin(); el.thread.innerHTML = "";
+          renderPin(); el.thread.innerHTML = ""; $("msgMenu").hidden = true;
           const msgs = chat.messages.filter(visible);
           if (!msgs.length) {
             const box = document.createElement("div"); box.className = "empty";
@@ -1617,17 +1624,17 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
             else { p.textContent = "아직 대화가 없어요. 첫 메시지를 보내 보세요."; box.appendChild(p); }
             el.thread.appendChild(box); return;
           }
-          let prev = null, lastA = -1; msgs.forEach((m, i) => { if (m.role === "assistant") lastA = i; });
+          let prev = null, lastA = -1; msgs.forEach((m, i) => { if (m.role === "assistant") lastA = i; }); const at = new Map(chat.messages.map((m, i) => [m, i]));
           msgs.forEach((m, i) => {
             if (!prev || !sameDay(m.ts, prev.ts)) { const d = document.createElement("button"); d.type = "button"; d.className = "day"; d.textContent = kDate(m.ts); d.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'); d.onclick = () => show("cal"); el.thread.appendChild(d); }
             if (m.role === "notice") { const n = document.createElement("div"); n.className = "notice" + (m.error ? " error" : ""); n.textContent = m.text; el.thread.appendChild(n); prev = m; return; }
             const cont = prev && prev.role === m.role && m.ts - prev.ts < 60000;
             let k = 0;
             const one = m.role === "user" && i > lastA;
-            if (m.role === "user" && m.imgs && m.imgs.length) { m.imgs.forEach((id) => appendImage("user", id, cont || k++ > 0, m.ts, one)); }
+            if (m.role === "user" && m.imgs && m.imgs.length) { m.imgs.forEach((id) => { appendImage("user", id, cont || k++ > 0, m.ts, one).wrap.dataset.mi = at.get(m); }); }
             const raw = m.role === "assistant" ? textOf(m) : (typeof m.content === "string" ? m.content : textOf(m));
             const bubbles = m.role === "assistant" ? splitBubbles(raw) : (raw.trim() ? [raw] : []);
-            bubbles.forEach((b) => appendBubble(m.role, b, m.ts, cont || k++ > 0, one));
+            bubbles.forEach((b) => { appendBubble(m.role, b, m.ts, cont || k++ > 0, one).wrap.dataset.mi = at.get(m); });
             prev = m;
           });
           scrollBottom(false);
@@ -2131,6 +2138,40 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
         document.addEventListener("click", (e) => { if (!el.menu.hidden && !el.menu.contains(e.target)) el.menu.hidden = true; });
         $("exportBtn").onclick = () => { el.menu.hidden = true; exportChat(); };
         $("resetBtn").onclick = resetChat;
+        // ---------- one message: long press (touch) or right click ----------
+        const msgMenu = $("msgMenu"); let pickMi = -1, pressTimer = null, pressXY = null, menuAt = 0;
+        function closeMsgMenu() { msgMenu.hidden = true; pickMi = -1; el.thread.querySelectorAll(".msg.picked").forEach((n) => n.classList.remove("picked")); }
+        function openMsgMenu(wrap, x, y) {
+          const mi = Number(wrap.dataset.mi); if (!chat.messages[mi]) return;
+          closeMsgMenu(); el.menu.hidden = true; pickMi = mi; menuAt = Date.now();
+          el.thread.querySelectorAll(`.msg[data-mi="${mi}"]`).forEach((n) => n.classList.add("picked"));
+          msgMenu.hidden = false; $("msgCopy").hidden = !(textOf(chat.messages[mi]) || "").trim();
+          const box = el.chatScreen.getBoundingClientRect(), k = box.width / el.chatScreen.offsetWidth || 1, w = msgMenu.offsetWidth, h = msgMenu.offsetHeight, W = el.chatScreen.offsetWidth, H = el.chatScreen.offsetHeight;
+          const rs = [...el.thread.querySelectorAll(".msg.picked .bubble")].map((n) => n.getBoundingClientRect()), up = (Math.min(...rs.map((r) => r.top)) - box.top) / k, down = (Math.max(...rs.map((r) => r.bottom)) - box.top) / k; // sit above the message, or below it when there is no room
+          const px = (x - box.left) / k, top = up - h - 8 < 96 ? down + 8 : up - h - 8;
+          msgMenu.style.left = Math.max(8, Math.min(px - w / 2, W - w - 8)) + "px"; msgMenu.style.top = Math.max(8, Math.min(top, H - h - 8)) + "px";
+        }
+        function deleteMsg(mi) {
+          const m = chat.messages[mi]; if (!m) return;
+          if (busy && busyRoom === chat) { toast("답장을 받는 중에는 지울 수 없어요"); return; }
+          if (!confirm("이 메시지를 지울까요? 되돌릴 수 없어요.")) return;
+          const gone = [m]; if (m.role === "assistant") for (let i = mi - 1; i >= 0 && chat.messages[i].hidden; i--) gone.push(chat.messages[i]); // the hidden nudge that produced it goes too
+          if (lastRealMsg() !== m) chat.stripThinking = true; // what came before a later reply has changed
+          chat.messages = chat.messages.filter((x) => !gone.includes(x));
+          gone.forEach((x) => (x.imgs || []).forEach((id) => { idbDelIn("chatimg", id); imgCache.delete(id); }));
+          const last = lastRealMsg(), li = chat.messages.indexOf(last); chat.awaitingUser = !!last && li > 0 && last.role === "assistant" && !!chat.messages[li - 1].hidden;
+          if (chat === mainChat) { const now = Date.now(); sync.tomb.msgs = [...(sync.tomb.msgs || []), ...gone.map((x) => ({ id: msgKey(x), ts: now }))].slice(-200); saveSync(); }
+          saveChat(); renderThread(); renderNotis(); scheduleIdle();
+        }
+        $("msgDel").onclick = () => { const mi = pickMi; closeMsgMenu(); deleteMsg(mi); };
+        $("msgCopy").onclick = async () => { const m = chat.messages[pickMi]; closeMsgMenu(); if (!m) return; try { await navigator.clipboard.writeText(textOf(m) || ""); toast("복사했어요"); } catch { toast("복사하지 못했어요"); } };
+        const pressOff = () => { clearTimeout(pressTimer); pressTimer = null; };
+        el.thread.addEventListener("contextmenu", (e) => { const b = e.target.closest(".bubble"), w = b && b.closest(".msg[data-mi]"); if (!w) return; e.preventDefault(); pressOff(); openMsgMenu(w, e.clientX, e.clientY); });
+        el.thread.addEventListener("pointerdown", (e) => { pressOff(); if (e.pointerType === "mouse") return; const b = e.target.closest(".bubble"), w = b && b.closest(".msg[data-mi]"); if (!w) return; pressXY = [e.clientX, e.clientY]; pressTimer = setTimeout(() => { pressTimer = null; if (w.isConnected) openMsgMenu(w, pressXY[0], pressXY[1]); }, 480); });
+        el.thread.addEventListener("pointermove", (e) => { if (pressTimer && pressXY && Math.hypot(e.clientX - pressXY[0], e.clientY - pressXY[1]) > 10) pressOff(); });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => el.thread.addEventListener(ev, pressOff)); el.thread.addEventListener("scroll", () => { pressOff(); if (!msgMenu.hidden) closeMsgMenu(); }, { passive: true });
+        el.thread.addEventListener("click", (e) => { if (Date.now() - menuAt < 700) { e.stopPropagation(); e.preventDefault(); } }, true); // the tap that ends a long press is not a click on the picture
+        document.addEventListener("click", (e) => { if (!msgMenu.hidden && !msgMenu.contains(e.target) && Date.now() - menuAt > 700) closeMsgMenu(); });
         $("regenBtn").onclick = regenerate;
         $("pokeBtn").onclick = () => { el.menu.hidden = true; chat.awaitingUser = false; initiate("poke"); };
         el.fName.addEventListener("input", () => { if (!pendingAvatar) el.formAvatar.textContent = initials(el.fName.value); });
@@ -2142,7 +2183,7 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
         // ---------- sync (optional Cloudflare Worker, server/worker.js) ----------
         const KEY_SYNC = "jeste.v2.sync";
         let sync = { cfg: null, uid: "", email: "", syncKey: false, vapid: "", rev: 0, lastAt: 0, up: {}, tomb: { notes: [], photos: [] }, pushToken: "", ...loadJSON(KEY_SYNC, {}) };
-        sync.tomb = sync.tomb || { notes: [], photos: [] }; sync.up = sync.up || {};
+        sync.tomb = sync.tomb || { notes: [], photos: [] }; sync.tomb.msgs = sync.tomb.msgs || []; sync.up = sync.up || {};
         function saveSync() { localStorage.setItem(KEY_SYNC, JSON.stringify(sync)); }
         const syncOn = () => !!(sync.cfg && sync.uid);
         // Firebase (Auth + Firestore). The SDK in vendor/ is only loaded once a config has been pasted.
@@ -2264,7 +2305,7 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
             server: { enabled: !!settings.serverInit && !!sync.syncKey && !!apiKey, apiKey: settings.serverInit && sync.syncKey ? apiKey : "", provider: provider(), model: curModel(), effort: settings.effort, system: settings.serverInit ? buildSystem() : "", initiative: settings.initiative === "slow" ? "rare" : settings.initiative, range: INITIATIVE[settings.initiative] || null, quiet: settings.quiet || "1-8", name: settings.name, user: settings.user, tz: -new Date().getTimezoneOffset() },
           };
         }
-        const fp = (d) => JSON.stringify({ m: ((d.chat && d.chat.messages) || []).map((m) => msgKey(m) + (m.unread ? "!" : "")), n: (d.notes || []).map((x) => x.id + ":" + x.ts), s: d.settingsAt || 0, wl: d.wallLock, wh: d.wallHome, p: (d.photos || []).map((x) => x.id).sort(), c: (d.chat && d.chat.clearedAt) || 0, tn: ((d.tomb && d.tomb.notes) || []).length, tp: ((d.tomb && d.tomb.photos) || []).length, k: !!d.apiKey, gk: !!d.gkey, srv: !!(d.server && d.server.enabled) });
+        const fp = (d) => JSON.stringify({ m: ((d.chat && d.chat.messages) || []).map((m) => msgKey(m) + (m.unread ? "!" : "")), n: (d.notes || []).map((x) => x.id + ":" + x.ts), s: d.settingsAt || 0, wl: d.wallLock, wh: d.wallHome, p: (d.photos || []).map((x) => x.id).sort(), c: (d.chat && d.chat.clearedAt) || 0, tn: ((d.tomb && d.tomb.notes) || []).length, tp: ((d.tomb && d.tomb.photos) || []).length, tm: ((d.tomb && d.tomb.msgs) || []).length, k: !!d.apiKey, gk: !!d.gkey, srv: !!(d.server && d.server.enabled) });
         function mergeTomb(a, b) { const m = new Map(); [...(a || []), ...(b || [])].forEach((t) => { const c = m.get(t.id); if (!c || t.ts > c.ts) m.set(t.id, t); }); return [...m.values()].slice(-200); }
         function isAutoGreetingOnly() { return mainChat.messages.length === 1 && mainChat.messages[0].role === "assistant" && textOf(mainChat.messages[0]) === settings.greeting; }
         function mergeRemote(r) {
@@ -2276,16 +2317,17 @@ ${sel}::before { content: ""; inset: 0; z-index: -1; border-style: solid; border
           useKey();
           const rc = r.chat || { messages: [] };
           const clearedAt = Math.max(mainChat.clearedAt || 0, rc.clearedAt || 0);
+          const deadMsgs = mergeTomb(sync.tomb.msgs, r.tomb && r.tomb.msgs), dead = new Set(deadMsgs.map((t) => t.id));
           const map = new Map(); const local = isAutoGreetingOnly() && (rc.messages || []).length ? [] : mainChat.messages;
           local.forEach((m) => map.set(msgKey(m), m));
-          (rc.messages || []).forEach((m) => { const k = msgKey(m); const l = map.get(k); if (!l) { map.set(k, m); if (m.role === "assistant" && m.unread && m.ts >= clearedAt) newUnread.push(m); } else { if (l.unread && m.unread) l.unread = true; else delete l.unread; if (m.imgs && !l.imgs) l.imgs = m.imgs; } });
-          const msgs = [...map.values()].filter((m) => (m.ts || 0) >= clearedAt).sort((a, b) => a.ts - b.ts);
+          (rc.messages || []).forEach((m) => { const k = msgKey(m); const l = map.get(k); if (!l) { map.set(k, m); if (m.role === "assistant" && m.unread && m.ts >= clearedAt && !dead.has(k)) newUnread.push(m); } else { if (l.unread && m.unread) l.unread = true; else delete l.unread; if (m.imgs && !l.imgs) l.imgs = m.imgs; } });
+          const msgs = [...map.values()].filter((m) => (m.ts || 0) >= clearedAt && !dead.has(msgKey(m))).sort((a, b) => a.ts - b.ts);
           mainChat.messages = msgs; mainChat.clearedAt = clearedAt; mainChat.stripThinking = !!(mainChat.stripThinking || rc.stripThinking);
           mainChat.unread = msgs.filter((m) => m.role === "assistant" && m.unread).length;
           const li = msgs.map((m) => m.role === "user" || m.role === "assistant").lastIndexOf(true);
           mainChat.awaitingUser = li > 0 && msgs[li].role === "assistant" && !!msgs[li - 1].hidden;
           localStorage.setItem(KEY_CHAT, JSON.stringify(mainChat));
-          sync.tomb = { notes: mergeTomb(sync.tomb.notes, r.tomb && r.tomb.notes), photos: mergeTomb(sync.tomb.photos, r.tomb && r.tomb.photos) };
+          sync.tomb = { notes: mergeTomb(sync.tomb.notes, r.tomb && r.tomb.notes), photos: mergeTomb(sync.tomb.photos, r.tomb && r.tomb.photos), msgs: deadMsgs };
           const nm = new Map(notes.map((x) => [x.id, x])); (r.notes || []).forEach((x) => { const l = nm.get(x.id); if (!l || (x.ts || 0) > (l.ts || 0)) nm.set(x.id, x); });
           notes = [...nm.values()].filter((x) => !sync.tomb.notes.some((t) => t.id === x.id && t.ts >= (x.ts || 0))); localStorage.setItem(KEY_NOTES, JSON.stringify(notes));
           [["lock", r.wallLock], ["home", r.wallHome]].forEach(([t, v]) => { const rAt = (r.wallAt && r.wallAt[t]) || 0; if (rAt > wallAt(t) && v) { localStorage.setItem("jeste.v2.wallAt." + t, String(rAt)); if (v.blob) need.push({ kind: "wall", target: t, id: v.blob }); else if (okWall(v)) { if (t === "lock") { wallLock = v; localStorage.setItem(KEY_LOCKWALL, v); } else { wallHome = v; localStorage.setItem(KEY_WALL, v); } } } });
