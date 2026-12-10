@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build the shareable single-file edition: share/index.html, the optional share/sw.js and a zip of both.
+"""Build the shareable single-file edition: index.html, the optional sw.js and a zip of both.
+
+The output goes to share/ (kept out of this repository) or to the folder given as the first argument,
+for example a checkout of the separate distribution repository.
 
 index.html carries two kinds of markers:
   /*@mine*/ ... /*@end*/   and  <!--@mine--> ... <!--@end-->     personal parts, dropped here
   /*@share ... @end*/      and  <!--@share ... @end-->           shared-edition parts, switched on here
-Run from the repository root:  python3 tools/build_share.py
+Run from the repository root:  python3 tools/build_share.py [output folder]
 """
 import base64, pathlib, re, sys
 
@@ -37,8 +40,9 @@ if bad:
         print("left over:", w, "->", out[max(0, i - 60): i + 60].replace("\n", " "), file=sys.stderr)
     sys.exit(1)
 
-(root / "share").mkdir(exist_ok=True)
-(root / "share" / "index.html").write_text(out, encoding="utf-8")
+dest = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / "share"
+dest.mkdir(parents=True, exist_ok=True)
+(dest / "index.html").write_text(out, encoding="utf-8")
 
 # 4) the optional service worker (only needed for push notifications and offline start)
 sw = (root / "sw.js").read_text(encoding="utf-8")
@@ -47,11 +51,11 @@ sw = re.sub(r"const SHELL = \[[^\]]*\];", 'const SHELL = ["./", "./index.html"];
 sw = sw.replace('icon: "icon-192.png", badge: "icon-192.png", ', "")
 sw = sw.replace("// Jeste Phone service worker: offline shell + cached photos", "// Service worker: offline start + push notifications")
 assert "icon-192" not in sw and "Jeste" not in sw
-(root / "share" / "sw.js").write_text(sw, encoding="utf-8")
+(dest / "sw.js").write_text(sw, encoding="utf-8")
 # 5) both files in one download (fixed timestamps so an unchanged build gives an identical zip)
 import zipfile
-with zipfile.ZipFile(root / "share" / "character-talk.zip", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(dest / "character-talk.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for name in ("index.html", "sw.js"):
         info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
-        z.writestr(info, (root / "share" / name).read_bytes())
-print("share/index.html", len(out.encode("utf-8")) // 1024, "KB · share/sw.js", len(sw), "bytes · share/character-talk.zip")
+        z.writestr(info, (dest / name).read_bytes())
+print(dest, "· index.html", len(out.encode("utf-8")) // 1024, "KB · sw.js", len(sw), "bytes · character-talk.zip")
