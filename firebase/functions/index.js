@@ -16,6 +16,8 @@ const API_URL = process.env.JESTE_API_URL || "https://api.anthropic.com/v1/messa
 const API_VERSION = "2026-10-21";
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
+// Gemini (Interactions API). 앱이 server.provider = "gemini" 으로 알려 주면 이쪽으로 보내요.
+const G_URL = process.env.JESTE_GEMINI_URL || "https://generativelanguage.googleapis.com/v1beta/interactions";
 const INITIATIVE = { slow: [120, 180], rare: [15, 40], often: [3, 10] };
 const CRON_MINUTES = 15; // 아래 schedule과 같은 값
 const LONG_ABSENCE_H = 3;
@@ -86,6 +88,44 @@ function inQuiet(quiet, tzMin) {
   const h = new Date(Date.now() + (tzMin || 0) * 60000).getUTCHours();
   return a <= b ? h >= a && h < b : h >= a || h < b;
 }
+// ---------- Gemini ----------
+// 같은 쪽 말이 이어지면 한 단계로 합쳐요.
+function gSteps(messages) {
+  const out = [];
+  for (const m of messages) {
+    const type = m.role === "assistant" ? "model_output" : "user_input";
+    const part = { type: "text", text: m.content || "…" };
+    const last = out[out.length - 1];
+    if (last && last.type === type) last.content.push(part); else out.push({ type, content: [part] });
+  }
+  return out;
+}
+// 단계 목록을 받아 주지 않을 때 쓰는 가장 단순한 형태: 대화 전체를 글 하나로.
+function gFlatten(messages, srv) {
+  const me = srv.user || "상대", them = srv.name || "캐릭터";
+  const prev = messages.slice(0, -1), last = messages[messages.length - 1];
+  const head = prev.length ? `[지금까지의 대화]\n${prev.map((m) => `${m.role === "assistant" ? them : me}: ${m.content}`).join("\n")}\n\n` : "";
+  return head + last.content;
+}
+function gText(j) {
+  const steps = Array.isArray(j.steps) ? j.steps : Array.isArray(j.outputs) ? j.outputs.map((c) => ({ type: "model_output", content: [c] })) : [];
+  return steps.filter((x) => x && x.type === "model_output").map((x) => (x.content || []).filter((c) => c && c.type === "text").map((c) => c.text || "").join("")).join("").trim();
+}
+async function askGemini(srv, messages) {
+  const headers = { "content-type": "application/json", "x-goog-api-key": srv.apiKey }; // 앱(브라우저)과 똑같은 요청을 보내요
+  const call = async (flat) => {
+    const body = { model: srv.model || "gemini-4-hydrogen", store: false, system_instruction: srv.system, input: flat ? gFlatten(messages, srv) : gSteps(messages), generation_config: { max_output_tokens: 8192 } }; // 생각 토큰도 이 한도에 들어가요
+    if (!flat) body.generation_config.thinking_level = srv.effort || "low";
+    const res = await fetch(G_URL, { method: "POST", headers, body: JSON.stringify(body) });
+    if (!res.ok) return { status: res.status, error: `api ${res.status}: ${(await res.text()).slice(0, 200)}` };
+    return { text: gText(await res.json()) };
+  };
+  let r = await call(false);
+  if (r.status === 400 && !/API key|safety|blocked|prohibited/i.test(r.error)) r = await call(true); // 형식 문제일 수 있으니 한 번만 단순한 형태로
+  return r;
+}
+if (process.env.JESTE_TEST) exports._test = { gSteps, gFlatten, gText, askGemini, runInitiative: (...a) => runInitiative(...a) }; // 테스트에서만
+
 async function runInitiative(uid, force) {
   const st = await readState(uid);
   if (!st || !st.data) return { skip: "no state" };
@@ -118,13 +158,20 @@ async function runInitiative(uid, force) {
     : `(시스템 안내: ${user}가 ${gap} 동안 답이 없다. 지금 ${clock}. 네가 먼저 짧게 톡을 보낸다. 재촉일 수도, 딴 얘기일 수도, 그냥 생각난 말일 수도 있다. 한두 마디만.)`;
   const history = real.slice(-40).map((m) => ({ role: m.role, content: (textOf(m) || (m.imgs && m.imgs.length ? "(사진을 보냄)" : "…")).slice(0, 4000) }));
   while (history.length && history[0].role !== "user") history.shift();
+  let out;
+  if (srv.provider === "gemini") {
+    const r = await askGemini(srv, [...history, { role: "user", content: note }]);
+    if (r.error) return { error: r.error };
+    out = r.text;
+  } else {
   const body = { model: srv.model || "claude-opus-5-5", max_tokens: 1200, system: srv.system, messages: [...history, { role: "user", content: note }], output_config: { effort: srv.effort || "low" } };
   const headers = { "content-type": "application/json", "x-api-key": srv.apiKey, "anthropic-version": API_VERSION };
   if (FALLBACK_MODELS.has(body.model)) { body.fallbacks = "default"; headers["anthropic-beta"] = FALLBACK_BETA; }
   const res = await fetch(API_URL, { method: "POST", headers, body: JSON.stringify(body) });
   if (!res.ok) return { error: `api ${res.status}: ${(await res.text()).slice(0, 200)}` };
   const j = await res.json();
-  const out = (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+  out = (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+  }
   if (!out) return { skip: "empty" };
   const ts = Date.now();
   chat.messages.push({ role: "user", content: note, ts, hidden: true });
