@@ -791,7 +791,7 @@
               <h3>폰</h3>
               <div class="two">
                 <div class="field"><label for="fPass">잠금 비밀번호</label><input id="fPass" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="4~6자리 숫자, 비우면 잠금 없음" autocomplete="off" /></div>
-                <div class="field"><label for="fInitiative">먼저 연락하기</label><select id="fInitiative"><option value="off">안 함</option><option value="rare">가끔 (15~40분)</option><option value="often">자주 (3~10분)</option></select></div>
+                <div class="field"><label for="fInitiative">먼저 연락하기</label><select id="fInitiative"><option value="off">안 함</option><option value="slow">드물게 (2~3시간)</option><option value="rare">가끔 (15~40분)</option><option value="often">자주 (3~10분)</option></select></div>
               </div>
               <p class="help">창을 열어둔 채 내가 조용하면 캐릭터가 먼저 톡을 보내요. 오랜만에 접속해도 먼저 인사해요. 한 번 보내면 내가 답할 때까지 기다려요.</p>
               <label class="toggle"><input id="fSound" type="checkbox" /> 알림음</label>
@@ -867,7 +867,7 @@
         const MAX_TOKENS = 16000, HISTORY_WINDOW = 80;
         const KEY_SETTINGS = "jeste.v2.settings", KEY_CHAT = "jeste.v2.chat", KEY_API = "jeste.v2.apikey", KEY_WALL = "jeste.v2.wallpaper", KEY_LOCKWALL = "jeste.v2.lockwall", KEY_NOTES = "jeste.v2.notes";
         const ACCENTS = [["gold", "#ffd36e", "#14110a"], ["mint", "#3fc1a0", "#ffffff"], ["blue", "#0a84ff", "#ffffff"], ["pink", "#ff8fb1", "#ffffff"]];
-        const INITIATIVE = { rare: [15, 40], often: [3, 10] };
+        const INITIATIVE = { slow: [120, 180], rare: [15, 40], often: [3, 10] }; // minutes of silence before 제스테 texts first
         const LONG_ABSENCE_H = 3;
         const NIGHT_SKY = (() => {
           let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -959,7 +959,7 @@
 "그러니까 이제 다치지 마. 명령이야, 이건."
 "좋아. 겨울에는 눈 보러 가자. 당신이랑 나, 둘이서만."`,
           actions: false, avatar: "", accent: "gold", model: "claude-opus-5-5", effort: "low",
-          initiative: "rare", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: "jeti",
+          initiative: "slow", sound: true, notify: false, passcode: "0901", anniversary: "", autolock: 5, theme: "slate", clockFont: "default", widgetPhotos: [0, 9], homeBlur: true, carrier: "SKT", lockWidgets: false, serverInit: false, quiet: "1-8", chatTheme: "jeti",
         };
 
         const $ = (id) => document.getElementById(id);
@@ -978,6 +978,7 @@
         const okWall = (v) => v && (v.startsWith("preset:") || v.startsWith("data:") || v.startsWith("photos/"));
         if (!okWall(wallHome)) wallHome = DEFAULT_HOME; if (!okWall(wallLock)) wallLock = DEFAULT_LOCK;
         let notes = loadJSON(KEY_NOTES, []);
+        if (!settings.slowMigrated) { if (settings.initiative !== "off") settings.initiative = "slow"; settings.slowMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
         if (!settings.jetiMigrated) { settings.chatTheme = "jeti"; if (wallLock === "photos/p13.jpg") { wallLock = DEFAULT_LOCK; localStorage.setItem(KEY_LOCKWALL, wallLock); } settings.jetiMigrated = true; settings._at = Date.now(); localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings)); }
         // several chat rooms with him: "main" lives in KEY_CHAT (and is the only one synced), the rest in KEY_CHAT.<id>
         const KEY_ROOMS = "jeste.v2.rooms";
@@ -1793,7 +1794,7 @@
         const fbErr = (e) => FB_ERRORS[e && e.code] || (e && e.message) || String(e);
         // Firebase keeps the login under the app name, so the name has to be the same on every load.
         const FB_APP = "jeste";
-        const BUILD = "1209-7"; // shown in sync diagnostics so a stale cached page is easy to spot
+        const BUILD = "1210-1"; // shown in sync diagnostics so a stale cached page is easy to spot
         // Earlier builds used a new name per load ("jeste-<time>"), which lost the login on refresh: move that login over once.
         async function fbAdoptSession(apiKey) {
           const pre = "firebase:authUser:" + apiKey + ":", want = pre + FB_APP, old = pre + FB_APP + "-";
@@ -1890,7 +1891,7 @@
             chat: { messages: mainChat.messages, stripThinking: !!mainChat.stripThinking, unread: mainChat.unread || 0, awaitingUser: !!mainChat.awaitingUser, clearedAt: mainChat.clearedAt || 0 },
             notes, tomb: sync.tomb, wallLock: await wall(wallLock), wallHome: await wall(wallHome), wallAt: { lock: wallAt("lock"), home: wallAt("home") },
             photos: userPhotos.map((p) => ({ id: p.id, ts: p.ts })),
-            server: { enabled: !!settings.serverInit && !!sync.syncKey && !!apiKey, apiKey: settings.serverInit && sync.syncKey ? apiKey : "", model: settings.model, effort: settings.effort, system: settings.serverInit ? buildSystem() : "", initiative: settings.initiative, quiet: settings.quiet || "1-8", name: settings.name, user: settings.user, tz: -new Date().getTimezoneOffset() },
+            server: { enabled: !!settings.serverInit && !!sync.syncKey && !!apiKey, apiKey: settings.serverInit && sync.syncKey ? apiKey : "", model: settings.model, effort: settings.effort, system: settings.serverInit ? buildSystem() : "", initiative: settings.initiative === "slow" ? "rare" : settings.initiative, range: INITIATIVE[settings.initiative] || null, quiet: settings.quiet || "1-8", name: settings.name, user: settings.user, tz: -new Date().getTimezoneOffset() },
           };
         }
         const fp = (d) => JSON.stringify({ m: ((d.chat && d.chat.messages) || []).map((m) => msgKey(m) + (m.unread ? "!" : "")), n: (d.notes || []).map((x) => x.id + ":" + x.ts), s: d.settingsAt || 0, wl: d.wallLock, wh: d.wallHome, p: (d.photos || []).map((x) => x.id).sort(), c: (d.chat && d.chat.clearedAt) || 0, tn: ((d.tomb && d.tomb.notes) || []).length, tp: ((d.tomb && d.tomb.photos) || []).length, k: !!d.apiKey, srv: !!(d.server && d.server.enabled) });

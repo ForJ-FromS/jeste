@@ -16,7 +16,7 @@ const API_URL = process.env.JESTE_API_URL || "https://api.anthropic.com/v1/messa
 const API_VERSION = "2026-10-21";
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
-const INITIATIVE = { rare: [15, 40], often: [3, 10] };
+const INITIATIVE = { slow: [120, 180], rare: [15, 40], often: [3, 10] };
 const CRON_MINUTES = 15; // 아래 schedule과 같은 값
 const LONG_ABSENCE_H = 3;
 const CHUNK = 250000; // 앱(index.html)의 SYNC_CHUNK와 같은 값. 문서 하나가 1MB를 넘지 않게 나눠 저장
@@ -98,7 +98,9 @@ async function runInitiative(uid, force) {
   const real = chat.messages.filter((m) => m.role === "user" || m.role === "assistant");
   const last = real[real.length - 1];
   const mins = last ? (Date.now() - last.ts) / 60000 : 24 * 60;
-  const lvl = INITIATIVE[srv.initiative];
+  // 앱이 보낸 범위(분)를 우선 쓴다. 없으면 단계 이름으로 찾는다.
+  const okRange = Array.isArray(srv.range) && srv.range.length === 2 && srv.range.every((n) => Number.isFinite(n) && n > 0) && srv.range[0] <= srv.range[1];
+  const lvl = srv.initiative === "off" ? null : okRange ? srv.range : INITIATIVE[srv.initiative];
   if (!lvl && !force) return { skip: "initiative off" };
   if (!force) {
     if (inQuiet(srv.quiet, srv.tz)) return { skip: "quiet hours" };
