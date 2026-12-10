@@ -22,7 +22,7 @@ out = re.sub(r"<!--@share (.*?) @end-->", r"\1", out, flags=re.S)
 
 # 2) icons travel inside the file
 svg = (root / "icon.svg").read_bytes()
-png = (root / "apple-touch-icon.png").read_bytes()
+png = (root / "tools" / "share-icon.png").read_bytes()  # a neutral icon: the personal one must not travel with the shared file
 icons = (
     '<link rel="icon" href="data:image/svg+xml;base64,%s" type="image/svg+xml" />\n'
     '    <link rel="apple-touch-icon" href="data:image/png;base64,%s" />'
@@ -31,6 +31,7 @@ icons = (
 assert out.count("__SHARE_ICONS__") == 1
 out = out.replace("__SHARE_ICONS__", icons)
 
+assert base64.b64encode((root / "apple-touch-icon.png").read_bytes()).decode()[:200] not in out, "the personal icon is in the shared file"
 # 3) nothing personal may be left
 leftovers = ["@mine", "@share", "@end", "제스테", "설아", "세레니티", "0901", "photos/p", "cats/", "서울본부", "manifest.webmanifest", "./vendor/"]
 bad = [w for w in leftovers if w in out]
