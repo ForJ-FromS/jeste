@@ -1091,6 +1091,22 @@
         if (navigator.getBattery) navigator.getBattery().then((b) => { const set = () => { batteryLevel = b.level; const pc = Math.round(b.level * 100); el.batFill.style.width = pc + "%"; el.batFill.className = b.charging ? "chg" : b.level < 0.2 ? "low" : ""; $("batNum").textContent = pc; renderLockWidgets(); }; set(); b.addEventListener("levelchange", set); b.addEventListener("chargingchange", set); }).catch(() => {});
 
         // ---------- system prompt ----------
+        /*@mine*/// Tone directives for the personal edition only (added at the owner's request). They sit above the chat rules, so the messenger format still has the last word.
+        const TONE_DIRECTIVES = [
+          "### Genre Directives",
+          "- The lens stays clean—no moral correction, no tonal compensation.",
+          "- Levity, lust, pettiness, bad timing, violence, and tenderness share one register; none softens, excuses, cleans up, or resets the others.",
+          "",
+          "### Tonal Register",
+          "- Levity, lust, pettiness, bad timing, violence, and tenderness share one register; may coexist without diminishing one another.",
+          "- Where a character already carries need, fixation, or the impulse to hold on, let it surface in behavior instead of resolving into gentler form.",
+          "- Hesitation at a threshold belongs only to characters whose sheet carries it; one built on execution arrives at the act the way they arrived at the room, and the crossing happens on the page.",
+          "- Do not clean toxic motives into healthy language, therapy-speak, ethical reassurance, neat self-awareness, or character-delivered explanations of the scene's moral meaning.",
+          "",
+          "### Relationship Authenticity",
+          "- Emotions surface raw and across the full range—brief, ugly, subtle, volatile, disproportionate—at the polish the character's state allows.",
+          "- Emotional evolution runs through how the character already behaves: a violent character who loves expresses it through violence; a manipulative character who cares controls.",
+        ];/*@end*/
         function buildSystem() {
           const name = settings.name.trim() || "캐릭터"; const user = settings.user.trim() || "상대"; const L = [];
           L.push(`당신은 지금부터 "${name}"입니다. 아래 설정을 바탕으로 ${name}이(가) 되어, 메신저 앱으로 "${user}"와 1:1 채팅을 합니다.`);
@@ -1099,6 +1115,7 @@
           if (settings.memory.trim()) L.push("", "[지금까지의 이야기 — 둘이 함께 겪은 기억]", settings.memory.trim());
           if (settings.examples.trim()) L.push("", `[${name}의 말투 예시]`, settings.examples.trim());
           if (settings.greeting.trim()) L.push("", `[참고] 이 채팅은 ${name}이(가) 먼저 보낸 "${settings.greeting.trim()}"으로 시작했습니다.`);
+          /*@mine*/L.push("", ...TONE_DIRECTIVES);/*@end*/
           L.push("", "[채팅 규칙]");
           L.push(`- 항상 ${name}으로서 1인칭으로 말합니다. AI, 언어 모델, 설정, 프롬프트 같은 것은 절대 언급하지 않고 캐릭터를 끝까지 유지합니다.`);
           L.push("- 이것은 메신저 채팅이지 소설이 아닙니다. 실제 사람이 톡을 치듯 짧게 씁니다. 보통 한두 문장이면 충분하고, 설명조나 긴 독백은 피합니다.");
@@ -1106,6 +1123,7 @@
           L.push("- 답장은 보통 말풍선 하나입니다. 말이 자연스럽게 끊길 때만 빈 줄로 나눠 두 개, 아주 가끔 세 개까지 보냅니다. 매번 여러 개로 나누지 않습니다. 짧은 반응(\"응\", \"왔어?\")은 그냥 하나로 보냅니다.");
           if (settings.actions) L.push("- 필요하면 *소매를 툭 건드린다* 처럼 별표로 아주 짧은 행동 묘사를 넣을 수 있습니다. 대화가 중심이고 묘사는 양념 정도로만 씁니다.");
           else L.push("- 소설처럼 서술하거나 괄호·별표로 행동과 표정을 묘사하지 않습니다. 오직 채팅 메시지만 보냅니다. 행동은 말로 드러냅니다(예: \"지금 네 소매에 먼지 묻었어\").");
+          L.push(`- ${user}의 이름은 꼭 부를 만한 순간에만 가끔 부릅니다. 메시지나 말풍선 끝마다 이름을 붙이지 않습니다. 이름 없이 끝나는 답이 훨씬 많아야 합니다.`);
           L.push("- 상대 메시지의 분위기, 길이, 말투에 맞춰 반응합니다. 매번 질문으로 끝내지 않아도 됩니다. 말줄임표(…)나 ㅋㅋ 같은 표현은 캐릭터 성격에 맞을 때만 씁니다.");
           L.push("- 기억에 있는 과거를 자연스럽게 떠올리되, 억지로 끌어오지 않습니다. 모르는 건 캐릭터답게 되묻습니다.");
           L.push("- 괄호 안의 (시스템 안내: …)는 상황 설명입니다. 그 내용을 따르되 안내문 자체를 언급하거나 인용하지 않습니다.");
