@@ -55,7 +55,8 @@ assert "icon-192" not in sw and "Jeste" not in sw
 # 5) both files in one download (fixed timestamps so an unchanged build gives an identical zip)
 import zipfile
 with zipfile.ZipFile(dest / "character-talk.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for name in ("index.html", "sw.js"):
+    # maker.html (the log-to-character page) lives in the distribution repository; it joins the zip when it is in the output folder
+    for name in [n for n in ("index.html", "sw.js", "maker.html") if (dest / n).exists()]:
         info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED; info.external_attr = 0o644 << 16
         z.writestr(info, (dest / name).read_bytes())
 print(dest, "· index.html", len(out.encode("utf-8")) // 1024, "KB · sw.js", len(sw), "bytes · character-talk.zip")
