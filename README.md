@@ -265,6 +265,7 @@ firebase functions:log --only jesteXbot --project <내 프로젝트 ID> -n 30
 | `XBOT_OWNER` | (배포할 때 물어봄) | 내 트위터 아이디 |
 | `XBOT_POSTS_PER_DAY` | `2` | 혼자 올리는 트윗 수(하루). `0`이면 안 올려요. |
 | `XBOT_OWNER_PER_DAY` | `6` | 내 트윗을 보고 말 거는 횟수 한도(하루). `0`이면 안 해요. |
+| `XBOT_OWNER_CHANCE` | `30` | 내 트윗 하나하나에 반응할 확률(%). `30`이면 셋 중 하나꼴, `100`이면 전부. 지나친 글은 다시 보지 않아요. |
 | `XBOT_OWNER_STYLE` | `mention` | `mention`: `@내아이디` 로 시작하는 새 트윗. `quote`: 내 트윗을 인용(안 되면 mention으로). |
 | `XBOT_REPLY_TO` | `all` | `all`: 누구의 멘션에나 답해요. `owner`: 내 멘션에만 답해요. |
 | `XBOT_MAX_REPLIES_PER_DAY` | `40` | 멘션 답글 한도(하루, 전체) |

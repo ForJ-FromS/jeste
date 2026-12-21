@@ -17,6 +17,7 @@ const X_CLIENT_ID = defineSecret("X_CLIENT_ID"), X_CLIENT_SECRET = defineSecret(
 const OWNER = defineString("XBOT_OWNER", { description: "내 트위터 아이디 (@ 없이). 봇이 이 계정의 새 트윗을 보고 말을 걸어요." });
 const POSTS_PER_DAY = defineInt("XBOT_POSTS_PER_DAY", { default: 2, description: "봇이 혼자 올리는 트윗 수 (하루). 0이면 안 올려요." });
 const OWNER_PER_DAY = defineInt("XBOT_OWNER_PER_DAY", { default: 6, description: "내 트윗을 보고 말을 거는 횟수 한도 (하루). 0이면 안 해요." });
+const OWNER_CHANCE = defineInt("XBOT_OWNER_CHANCE", { default: 30, description: "내 트윗 하나하나에 반응할 확률 (%). 30이면 셋 중 하나꼴. 100이면 전부." });
 const OWNER_STYLE = defineString("XBOT_OWNER_STYLE", { default: "mention", description: "내 트윗에 반응하는 방식. mention: @내아이디 로 시작하는 새 트윗. quote: 내 트윗을 인용 (안 되면 mention으로)." });
 const MAX_REPLIES_PER_DAY = defineInt("XBOT_MAX_REPLIES_PER_DAY", { default: 40, description: "멘션에 다는 답글 수 한도 (하루, 전체)." });
 const REPLY_TO = defineString("XBOT_REPLY_TO", { default: "all", description: "all: 누구의 멘션에나 답해요. owner: 내 멘션에만 답해요." });
@@ -217,6 +218,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
           if (done.has(t.id)) return; // 봇을 멘션한 글은 위에서 이미 답했어요
           if (quiet || n.owner >= OWNER_PER_DAY.value()) { out.skipped++; return; }
           const said = fullText(t).replace(/https?:\/\/\S+/g, "").trim(); if (!said) { out.skipped++; return; } // 사진·링크만 있는 글
+          if (Math.random() * 100 >= OWNER_CHANCE.value()) { out.skipped++; done.add(t.id); return; } // 전부에 반응하면 시끄러우니 몇 개에 하나만. 지나친 글은 다시 보지 않아요
           const quote = /^q/i.test(OWNER_STYLE.value() || ""), prefix = `@${state.owner} `, room = 280 - xLength(prefix);
           const note = `(시스템 안내: 지금은 트위터다. 지금 ${clock}.\n${recentLog(state)}${user}(@${state.owner})가 방금 트위터에 이런 글을 올렸다. 너에게 한 말이 아니라 혼자 올린 글이다:\n"${said.slice(0, 600)}"\n\n네가 그 글을 보고 ${quote ? "그 글을 인용해서 한마디 한다" : `${user}에게 말을 건다. 답글이 아니라 새 트윗이고, 맨 앞에 @${state.owner} 는 자동으로 붙는다. 무슨 글을 보고 하는 말인지 드러나게 쓴다`}. 트윗 본문만 써라.)`;
           const a = await say(srv.system + rules(state.bot), [...history, { role: "user", content: note }], room);
