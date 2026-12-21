@@ -29,7 +29,7 @@ const SCOPES = "tweet.read tweet.write users.read offline.access"; // offline.ac
 const AUTH_FN = "jestexauth"; // 트위터 앱의 콜백 주소에 들어가는 이름 (소문자만)
 const PER_RUN = 4; // 한 번 돌 때 올리는 글 수 한도 (시간 제한 안에 끝나도록)
 const STRANGER_PER_DAY = 3; // 내가 아닌 한 사람에게 하루에 답하는 한도
-const THREAD_PER_DAY = 8; // 한 타래에서 하루에 답하는 한도 (봇끼리 끝없이 주고받지 않게)
+const THREAD_PER_DAY = 8; // 한 타래에서 하루에 답하는 한도 (봇끼리 끝없이 주고받지 않게). 내가 거는 말에는 한도가 없어요
 const POST_GAP_MIN = 90; // 혼자 올리는 트윗 사이 최소 간격(분)
 const CRON_MINUTES = 15; // 아래 schedule과 같은 값
 
@@ -177,7 +177,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
           const isOwner = !!state.ownerId && t.author_id === state.ownerId;
           const who = users.get(t.author_id) || {}, handle = who.username || "someone";
           const conv = t.conversation_id || t.id;
-          if ((ownerOnly && !isOwner) || n.reply >= MAX_REPLIES_PER_DAY.value() || (!isOwner && (n.by[t.author_id] || 0) >= STRANGER_PER_DAY) || (n.thread[conv] || 0) >= THREAD_PER_DAY) { out.skipped++; return; }
+          if ((ownerOnly && !isOwner) || n.reply >= MAX_REPLIES_PER_DAY.value() || (!isOwner && ((n.by[t.author_id] || 0) >= STRANGER_PER_DAY || (n.thread[conv] || 0) >= THREAD_PER_DAY))) { out.skipped++; return; }
           const said = stripMentions(fullText(t)); if (!said) { out.skipped++; return; }
           const parentId = ((t.referenced_tweets || []).find((x) => x.type === "replied_to") || {}).id, parent = parentId && mine.get(parentId);
           const whoLine = isOwner ? `${user}(@${handle})` : `모르는 사람(@${handle}${who.name ? `, 이름 "${who.name}"` : ""})`;
