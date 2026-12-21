@@ -31,7 +31,9 @@ const PER_RUN = 4; // 한 번 돌 때 올리는 글 수 한도 (시간 제한 �
 const STRANGER_PER_DAY = 3; // 내가 아닌 한 사람에게 하루에 답하는 한도
 const THREAD_PER_DAY = 8; // 한 타래에서 하루에 답하는 한도 (봇끼리 끝없이 주고받지 않게). 내가 거는 말에는 한도가 없어요
 const POST_GAP_MIN = 90; // 혼자 올리는 트윗 사이 최소 간격(분)
-const CRON_MINUTES = 15; // 아래 schedule과 같은 값
+const CRON_MINUTES = 2; // 아래 schedule과 같은 값. 대화 중엔 이 간격으로 봐요
+const FULL_MINUTES = 15; // 조용할 때 트위터를 보는 간격
+const ACTIVE_MINUTES = 30; // 마지막으로 글이 오간 뒤 이만큼은 "대화 중"으로 봐요
 
 // ---------- 트위터 API 부르기 (OAuth 2.0 사용자 토큰) ----------
 const enc = (s) => encodeURIComponent(String(s));
@@ -129,6 +131,10 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     const snap = await stateRef(uid).get();
     const state = snap.exists ? snap.data() : {};
     const out = { replied: 0, spoke: 0, posted: 0, skipped: 0, notes: [] };
+    // 2분마다 돌지만, 최근 30분 안에 오간 글이 없으면 15분에 한 번만 트위터를 봐요 (읽기 요금과 호출 수를 아끼려고)
+    const nowMs = Date.now(), active = nowMs < (state.lastActivity || 0) + ACTIVE_MINUTES * 60000;
+    if (!opts.force && state.bootAt && !active && nowMs - (state.lastFull || 0) < (FULL_MINUTES - 1) * 60000) return { idle: true };
+    state.lastFull = nowMs;
     const save = async () => { state.log = (state.log || []).slice(-30); state.mine = (state.mine || []).slice(-60); state.t = Date.now(); await stateRef(uid).set(state); };
 
     // 계정 확인 (봇 계정은 연결할 때 적어 둔 것, 내 계정은 처음 한 번과 아이디를 바꿨을 때 찾아봐요)
@@ -139,7 +145,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
       else { state.ownerId = r.json.data.id; state.owner = r.json.data.username; state.ownerSince = ""; }
     }
     // 맨 처음에는 "지금부터"만 표시하고 끝내요. 예전 글에는 답하지 않아요.
-    if (!state.bootAt) { state.bootAt = new Date().toISOString().replace(/\.\d+Z$/, "Z"); await save(); return { boot: true, bot: state.bot, owner: state.owner || null }; }
+    if (!state.bootAt) { state.bootAt = new Date().toISOString().replace(/\.\d+Z$/, "Z"); state.lastActivity = nowMs; await save(); return { boot: true, bot: state.bot, owner: state.owner || null }; }
 
     const day = localDay(srv.tz);
     if (state.day !== day) {
@@ -159,6 +165,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     const post = async (text, to = {}) => {
       if (dry) return { id: "dry-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6) };
       const r = await xCall(k, "POST", "/2/tweets", null, to.reply ? { text, reply: { in_reply_to_tweet_id: to.reply } } : to.quote ? { text, quote_tweet_id: to.quote } : { text });
+      if (r.ok && r.json.data) state.lastActivity = Date.now(); // 글이 오갔으니 당분간 자주 봐요
       return r.ok && r.json.data ? { id: r.json.data.id } : { error: r.err || "x: no id" };
     };
     const remember = (id, text) => { state.mine = [...(state.mine || []), { id, text }]; mine.set(id, text); state.log = [...(state.log || []), { who: "나", text }]; };
@@ -233,7 +240,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     // ---------- 3) 가끔 혼자 올리기 ----------
     const perDay = POSTS_PER_DAY.value();
     if (budget > 0 && perDay > 0 && n.post < perDay && !inQuiet(srv.quiet, srv.tz) && Date.now() - (state.lastPost || 0) >= POST_GAP_MIN * 60000) {
-      const awakeRuns = Math.max(1, Math.round((16 * 60) / CRON_MINUTES)); // 깨어 있는 16시간 동안 고르게
+      const awakeRuns = Math.max(1, Math.round((16 * 60) / (active ? CRON_MINUTES : FULL_MINUTES))); // 깨어 있는 16시간 동안 고르게 (실제로 트위터를 보는 횟수 기준)
       if (opts.force || Math.random() < perDay / awakeRuns) {
         const before = (state.mine || []).slice(-6).map((m) => `- ${m.text}`).join("\n");
         const note = `(시스템 안내: 지금은 트위터다. 지금 ${clock}.\n${before ? `[최근에 네가 올린 글 — 겹치지 않게]\n${before}\n\n` : ""}누구에게 하는 말이 아니라, 혼잣말처럼 트윗 하나를 올린다. 지금 하는 일, 문득 든 생각, ${user} 생각 같은 것. 트윗 본문만 써라.)`;
@@ -279,7 +286,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     if (prev && prev.botId && prev.botId !== id) return page("다른 계정이에요", `이미 @${esc(prev.bot)} 계정이 봇으로 연결돼 있어요. 지금 승인한 계정은 @${esc(name)} 이에요. 봇 계정을 바꾸려면 Firebase 콘솔의 Firestore에서 <code>xbot/auth</code> 문서를 지운 뒤 다시 해 주세요.`);
     await authRef().set({ botId: id, bot: name, access: r.json.access_token, refresh: r.json.refresh_token, exp: Date.now() + (Number(r.json.expires_in) || 7200) * 1000, broken: "", at: Date.now() });
     await pendingRef().delete().catch(() => {});
-    return page("연결됐어요", `@${esc(name)} 계정이 봇으로 연결됐어요. 이 창은 닫아도 돼요. 봇은 15분마다 움직이고, 처음 한 번은 기준점만 잡아요.`);
+    return page("연결됐어요", `@${esc(name)} 계정이 봇으로 연결됐어요. 이 창은 닫아도 돼요. 봇은 2분마다 움직이고(조용할 땐 15분), 처음 한 번은 기준점만 잡아요.`);
   }
 
   const fns = {
@@ -287,7 +294,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
       // 봇 계정은 하나라서, "앱이 꺼져 있어도 먼저 톡"을 켠 첫 번째 사용자의 캐릭터로 움직여요.
       const users = await db.collection("users").where("serverEnabled", "==", true).limit(1).get();
       for (const u of users.docs) {
-        try { console.log("xbot", u.id.slice(0, 6), JSON.stringify(await runXbot(u.id))); }
+        try { const r = await runXbot(u.id); if (!r.idle) console.log("xbot", u.id.slice(0, 6), JSON.stringify(r)); }
         catch (e) { console.error("xbot", u.id.slice(0, 6), String((e && e.message) || e)); }
       }
     }),
