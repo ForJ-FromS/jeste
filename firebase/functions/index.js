@@ -128,6 +128,17 @@ async function askGemini(srv, messages) {
   }
   return r;
 }
+// 설정된 AI(Claude 또는 Gemini)에 물어보고 { text } 또는 { error }를 돌려줘요.
+async function askModel(srv, messages) {
+  if (srv.provider === "gemini") return askGemini(srv, messages);
+  const body = { model: srv.model || "claude-opus-5-5", max_tokens: 1200, system: srv.system, messages, output_config: { effort: srv.effort || "low" } };
+  const headers = { "content-type": "application/json", "x-api-key": srv.apiKey, "anthropic-version": API_VERSION };
+  if (FALLBACK_MODELS.has(body.model)) { body.fallbacks = "default"; headers["anthropic-beta"] = FALLBACK_BETA; }
+  const res = await fetch(API_URL, { method: "POST", headers, body: JSON.stringify(body) });
+  if (!res.ok) return { error: `api ${res.status}: ${(await res.text()).slice(0, 200)}` };
+  const j = await res.json();
+  return { text: (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim() };
+}
 if (process.env.JESTE_TEST) exports._test = { gSteps, gFlatten, gText, askGemini, runInitiative: (...a) => runInitiative(...a) }; // 테스트에서만
 
 async function runInitiative(uid, force) {
@@ -162,20 +173,9 @@ async function runInitiative(uid, force) {
     : `(시스템 안내: ${user}가 ${gap} 동안 답이 없다. 지금 ${clock}. 네가 먼저 짧게 톡을 보낸다. 재촉일 수도, 딴 얘기일 수도, 그냥 생각난 말일 수도 있다. 한두 마디만.)`;
   const history = real.slice(-40).map((m) => ({ role: m.role, content: (textOf(m) || (m.imgs && m.imgs.length ? "(사진을 보냄)" : "…")).slice(0, 4000) }));
   while (history.length && history[0].role !== "user") history.shift();
-  let out;
-  if (srv.provider === "gemini") {
-    const r = await askGemini(srv, [...history, { role: "user", content: note }]);
-    if (r.error) return { error: r.error };
-    out = r.text;
-  } else {
-  const body = { model: srv.model || "claude-opus-5-5", max_tokens: 1200, system: srv.system, messages: [...history, { role: "user", content: note }], output_config: { effort: srv.effort || "low" } };
-  const headers = { "content-type": "application/json", "x-api-key": srv.apiKey, "anthropic-version": API_VERSION };
-  if (FALLBACK_MODELS.has(body.model)) { body.fallbacks = "default"; headers["anthropic-beta"] = FALLBACK_BETA; }
-  const res = await fetch(API_URL, { method: "POST", headers, body: JSON.stringify(body) });
-  if (!res.ok) return { error: `api ${res.status}: ${(await res.text()).slice(0, 200)}` };
-  const j = await res.json();
-  out = (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
-  }
+  const r = await askModel(srv, [...history, { role: "user", content: note }]);
+  if (r.error) return { error: r.error };
+  const out = r.text;
   if (!out) return { skip: "empty" };
   const ts = Date.now();
   chat.messages.push({ role: "user", content: note, ts, hidden: true });
@@ -205,3 +205,7 @@ exports.jesteCall = onCall({ timeoutSeconds: 120, memory: "512MiB" }, async (req
   if (action === "initiativeNow") return runInitiative(uid, true);
   throw new HttpsError("invalid-argument", "unknown action");
 });
+
+// 부가 기능: 같은 폴더에 xbot.js가 있을 때만(개인용 저장소에만 있어요) 트위터 봇 함수를 같이 올려요.
+const addon = require("path").join(__dirname, "xbot.js");
+if (require("fs").existsSync(addon)) Object.assign(exports, require(addon)({ db, readState, askModel, textOf, inQuiet }));

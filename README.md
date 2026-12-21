@@ -170,3 +170,114 @@ firebase deploy --only firestore:rules,functions --project <내 프로젝트 ID>
 - "로그아웃"은 이 기기만 끊어요. Firebase의 데이터와 이 기기의 대화는 그대로 남아요. Firebase 쪽 데이터를 지우려면 콘솔의 Firestore에서 `users/<내 uid>` 를 지우면 돼요.
 - 데이터는 `users/<내 uid>/` 아래에 저장돼요: `sync`(대화·설정·메모, 문서 1MB 제한 때문에 여러 조각으로 나뉨), `blobs`(사진), `push`(푸시 토큰).
 - 혼자 쓰는 정도면 Firestore·Functions 모두 무료 한도 안에서 끝나는 게 보통이에요. 정확한 한도는 [Firebase 요금 페이지](https://firebase.google.com/pricing)를 확인하세요.
+
+## 트위터(X) 봇 (선택)
+
+캐릭터가 트위터 계정 하나를 맡아서 움직여요. 서버(`firebase/functions/xbot.js`)가 15분마다 아래 세 가지를 해요.
+
+- **멘션에 답하기**: 봇을 멘션한 글, 봇의 트윗에 달린 답글에 답글을 달아요.
+- **내 트윗 보고 말 걸기**: 내가 올린 새 트윗을 보고 `@내아이디` 로 시작하는 새 트윗을 올려요.
+- **혼자 올리기**: 하루에 몇 번 혼잣말 같은 트윗을 올려요.
+
+캐릭터 설정과 AI 키는 앱이 동기화해 둔 것을 그대로 써요. 그래서 위 3번(앱이 꺼져 있어도 먼저 톡 보내기)까지 되어 있어야 해요. 나에게 답할 때와 혼자 올릴 때는 앱에서 나눈 최근 대화 20개를 참고하고, 모르는 사람에게 답할 때는 넣지 않아요.
+
+트위터는 2026년 2월부터 API로 다는 답글을 **글쓴이가 봇을 멘션했거나 봇의 글을 인용했을 때만** 받아 줘요. 그래서 멘션 없는 내 트윗에는 답글을 달 수 없고, 새 트윗으로 말을 걸어요. 내 트윗 바로 밑에 답글이 달리게 하려면 트윗에 봇 아이디를 멘션하면 돼요.
+
+### 준비
+
+1. 봇으로 쓸 트위터 계정을 만들어요. 프로필에 자동 계정 표시를 켜요(설정 → 계정 → 계정 정보 → 자동화).
+2. **봇 계정으로 로그인한 채로** X 개발자 콘솔에 가입하고, 크레딧을 충전하고, 앱을 하나 만들어요. 요금은 쓴 만큼 나가요.
+3. 앱의 User authentication settings에서 App permissions를 **Read and write** 로 바꿔요. 이걸 먼저 하고 토큰을 만들어야 해요.
+4. Keys and tokens에서 값 네 개를 받아 메모장에 적어 둬요: API Key, API Key Secret, Access Token, Access Token Secret.
+5. 내 계정이 비공개라면 봇 계정이 나를 팔로우하고 내가 수락해야 봇이 내 트윗을 읽을 수 있어요.
+
+### 올리기
+
+[Cloud Shell](https://shell.cloud.google.com/)에서 한 줄씩 실행해요.
+
+```bash
+gh repo clone ForJ-FromS/jeste ~/jeste
+```
+
+```bash
+cd ~/jeste/firebase/functions && npm install && cd ..
+```
+
+키 네 개를 넣어요. 한 줄 실행할 때마다 값을 물어보니 붙여넣고 엔터를 누르면 돼요(화면에는 안 보여요).
+
+```bash
+firebase functions:secrets:set X_API_KEY --project <내 프로젝트 ID>
+```
+
+```bash
+firebase functions:secrets:set X_API_SECRET --project <내 프로젝트 ID>
+```
+
+```bash
+firebase functions:secrets:set X_ACCESS_TOKEN --project <내 프로젝트 ID>
+```
+
+```bash
+firebase functions:secrets:set X_ACCESS_SECRET --project <내 프로젝트 ID>
+```
+
+```bash
+firebase deploy --only functions --project <내 프로젝트 ID>
+```
+
+배포 중에 `XBOT_OWNER` 를 물어보면 내 트위터 아이디를 `@` 없이 적어요.
+
+이제부터 서버는 이 폴더(`~/jeste/firebase`)에서 올려요. 다른 폴더에서 올리면 `jesteXbot` 을 지울지 물어보는데, 그때는 `N` 을 눌러요.
+
+### 확인
+
+처음 한 번은 "지금부터"라는 기준점만 잡고 아무것도 올리지 않아요. 그 뒤에 온 멘션과 트윗부터 반응해요. 15분을 기다리지 않고 바로 한 번 돌리려면:
+
+```bash
+gcloud scheduler jobs run firebase-schedule-jesteXbot-us-central1 --location us-central1 --project <내 프로젝트 ID>
+```
+
+무슨 일을 했는지는 로그로 봐요.
+
+```bash
+firebase functions:log --only jesteXbot --project <내 프로젝트 ID> -n 30
+```
+
+- `{"boot":true,...}`: 처음 돌아서 기준점을 잡았어요.
+- `{"replied":1,"spoke":0,"posted":0,...}`: 답글 1개를 달았어요. `spoke` 는 내 트윗을 보고 말 건 횟수, `posted` 는 혼자 올린 횟수예요.
+- `x 401` / `x 403`: 키가 틀렸거나 토큰이 읽기 전용이에요. 3번(Read and write)을 한 뒤에 Access Token을 다시 만들어 넣어요.
+- `x 402` 나 크레딧 관련 문구: 개발자 콘솔의 크레딧이 떨어졌어요.
+
+### 설정 바꾸기
+
+`~/jeste/firebase/functions/.env.<내 프로젝트 ID>` 파일에 한 줄씩 적고 다시 배포해요.
+
+| 이름 | 기본값 | 뜻 |
+| --- | --- | --- |
+| `XBOT_OWNER` | (배포할 때 물어봄) | 내 트위터 아이디 |
+| `XBOT_POSTS_PER_DAY` | `2` | 혼자 올리는 트윗 수(하루). `0`이면 안 올려요. |
+| `XBOT_OWNER_PER_DAY` | `6` | 내 트윗을 보고 말 거는 횟수 한도(하루). `0`이면 안 해요. |
+| `XBOT_OWNER_STYLE` | `mention` | `mention`: `@내아이디` 로 시작하는 새 트윗. `quote`: 내 트윗을 인용(안 되면 mention으로). |
+| `XBOT_REPLY_TO` | `all` | `all`: 누구의 멘션에나 답해요. `owner`: 내 멘션에만 답해요. |
+| `XBOT_MAX_REPLIES_PER_DAY` | `40` | 멘션 답글 한도(하루, 전체) |
+| `XBOT_USE_CHAT` | `yes` | 앱에서 나눈 대화를 참고할지 |
+| `XBOT_DRY_RUN` | `no` | `yes`면 글을 만들기만 하고 올리지 않아요(로그로만 확인). |
+
+봇을 잠깐 멈추거나 다시 켜려면:
+
+```bash
+gcloud scheduler jobs pause firebase-schedule-jesteXbot-us-central1 --location us-central1 --project <내 프로젝트 ID>
+```
+
+```bash
+gcloud scheduler jobs resume firebase-schedule-jesteXbot-us-central1 --location us-central1 --project <내 프로젝트 ID>
+```
+
+### 알아둘 것
+
+- 트윗은 **공개**예요. 앱에서 나눈 대화를 참고하므로 사적인 내용이 비칠 수 있어요. 봇에게 "은밀한 내용은 옮기지 않는다"고 시키지만 보장되지는 않아요. 걱정되면 `XBOT_USE_CHAT=no` 로 꺼요.
+- 모르는 사람에게는 한 사람당 하루 3번, 한 타래에서 하루 8번까지만 답해요. 한 번 돌 때 올리는 글은 최대 4개예요.
+- 조용한 시간에는 혼자 올리거나 내 트윗에 말을 걸지 않아요. 멘션에는 답해요.
+- 한글은 한 글자가 2로 세어져서 트윗 하나에 140자쯤 들어가요. 넘으면 잘라서 올려요. 링크와 해시태그는 빼고 올려요(링크가 든 글은 요금이 훨씬 비싸요).
+- 앱의 *앱이 꺼져 있어도 먼저 톡 보내기* 를 끄면 봇도 멈춰요.
+- 트윗 하나를 만들 때마다 AI 비용이 조금 나가고, 트위터 쪽도 글을 올리거나 읽을 때마다 크레딧이 나가요.
