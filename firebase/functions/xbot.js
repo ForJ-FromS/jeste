@@ -43,9 +43,10 @@ async function xFetch(access, method, path, query, body) {
   let j = null; const raw = await res.text(); try { j = JSON.parse(raw); } catch {}
   return { ok: res.ok, status: res.status, json: j || {}, err: res.ok ? "" : `x ${res.status}: ${raw.slice(0, 240)}` };
 }
+const clientId = () => String(X_CLIENT_ID.value() || "").trim(), clientSecret = () => String(X_CLIENT_SECRET.value() || "").trim(); // 붙여넣을 때 섞인 공백이나 줄바꿈은 빼요
 async function xToken(params) {
-  const basic = Buffer.from(`${X_CLIENT_ID.value()}:${X_CLIENT_SECRET.value()}`).toString("base64");
-  const res = await fetch(X_URL + "/2/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: `Basic ${basic}` }, body: new URLSearchParams(params).toString() });
+  const basic = Buffer.from(`${clientId()}:${clientSecret()}`).toString("base64");
+  const res = await fetch(X_URL + "/2/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: `Basic ${basic}` }, body: new URLSearchParams({ ...params, client_id: clientId() }).toString() });
   let j = null; const raw = await res.text(); try { j = JSON.parse(raw); } catch {}
   return { ok: res.ok, status: res.status, json: j || {}, err: res.ok ? "" : `x token ${res.status}: ${raw.slice(0, 240)}` };
 }
@@ -112,7 +113,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   const recentLog = (state, n = 8) => { const l = (state.log || []).slice(-n); return l.length ? `[최근 트위터에서 오간 글]\n${l.map((e) => `${e.who}: ${e.text}`).join("\n")}\n\n` : ""; };
 
   async function runXbot(uid, opts = {}) {
-    if (!X_CLIENT_ID.value() || !X_CLIENT_SECRET.value()) return { skip: "no x keys" };
+    if (!clientId() || !clientSecret()) return { skip: "no x keys" };
     let tk = await getAccess();
     if (tk.error) return tk.error === "x not connected" ? { skip: `x not connected: open ${callbackUrl()} while logged in as the bot account` } : { error: `${tk.error} (봇 계정으로 ${callbackUrl()} 을 열어 다시 연결해 주세요)` };
     // 토큰이 거절되면 한 번 새로 받아서 다시 불러요
@@ -256,19 +257,19 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   async function connect(req, res) {
     const page = (title, body) => res.status(200).set("content-type", "text/html; charset=utf-8").send(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><body style="font-family:system-ui,sans-serif;max-width:520px;margin:14vh auto;padding:0 22px;line-height:1.65"><h2>${esc(title)}</h2><p>${body}</p></body></html>`);
     const q = req.query || {}, again = `<a href="${esc(callbackUrl())}">다시 연결하기</a>`;
-    if (!X_CLIENT_ID.value() || !X_CLIENT_SECRET.value()) return page("아직 준비가 안 됐어요", "서버에 X_CLIENT_ID와 X_CLIENT_SECRET이 없어요.");
+    if (!clientId() || !clientSecret()) return page("아직 준비가 안 됐어요", "서버에 X_CLIENT_ID와 X_CLIENT_SECRET이 없어요.");
     if (q.error) return page("연결하지 않았어요", `트위터가 돌려준 답: ${esc(q.error_description || q.error)}<br>${again}`);
     if (!q.code) {
       const state = crypto.randomBytes(16).toString("hex"), verifier = b64url(crypto.randomBytes(48));
       await pendingRef().set({ state, verifier, t: Date.now() });
       const u = new URL(X_AUTHORIZE);
-      Object.entries({ response_type: "code", client_id: X_CLIENT_ID.value(), redirect_uri: callbackUrl(), scope: SCOPES, state, code_challenge: b64url(crypto.createHash("sha256").update(verifier).digest()), code_challenge_method: "S256" }).forEach(([n, v]) => u.searchParams.set(n, v));
+      Object.entries({ response_type: "code", client_id: clientId(), redirect_uri: callbackUrl(), scope: SCOPES, state, code_challenge: b64url(crypto.createHash("sha256").update(verifier).digest()), code_challenge_method: "S256" }).forEach(([n, v]) => u.searchParams.set(n, v));
       return res.redirect(302, u.toString());
     }
     const ps = await pendingRef().get(), p = ps.exists ? ps.data() : null;
     if (!p || p.state !== q.state || Date.now() - p.t > 15 * 60000) return page("처음부터 다시 해 주세요", `승인 화면에서 너무 오래 있었거나, 다른 창에서 시작한 연결이에요.<br>${again}`);
     const r = await xToken({ grant_type: "authorization_code", code: String(q.code), redirect_uri: callbackUrl(), code_verifier: p.verifier });
-    if (!r.ok || !r.json.access_token) return page("토큰을 받지 못했어요", `${esc(r.err)}<br>Client ID와 Client Secret, 그리고 트위터 앱에 적은 콜백 주소(<code>${esc(callbackUrl())}</code>)를 확인해 주세요.<br>${again}`);
+    if (!r.ok || !r.json.access_token) return page("토큰을 받지 못했어요", `${esc(r.err)}<br>Client ID와 Client Secret, 그리고 트위터 앱에 적은 콜백 주소(<code>${esc(callbackUrl())}</code>)를 확인해 주세요.<br>서버에 저장된 값: Client ID ${clientId().length}자(${esc(clientId().slice(0, 4))}…), Client Secret ${clientSecret().length}자(${esc(clientSecret().slice(0, 2))}…). 메모해 둔 값과 길이가 다르면 다시 넣어 주세요.<br>${again}`);
     if (!r.json.refresh_token) return page("권한이 모자라요", `계속 쓸 수 있는 토큰(offline.access)을 받지 못했어요. 트위터 앱 유형이 "웹 앱, 자동화 앱 또는 봇"인지 확인해 주세요.<br>${again}`);
     const me = await xFetch(r.json.access_token, "GET", "/2/users/me");
     if (!me.ok || !me.json.data) return page("계정을 확인하지 못했어요", `${esc(me.err)}<br>${again}`);
