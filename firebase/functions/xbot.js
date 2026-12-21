@@ -141,7 +141,11 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     if (!state.bootAt) { state.bootAt = new Date().toISOString().replace(/\.\d+Z$/, "Z"); await save(); return { boot: true, bot: state.bot, owner: state.owner || null }; }
 
     const day = localDay(srv.tz);
-    if (state.day !== day) { state.day = day; state.n = { post: 0, owner: 0, reply: 0, by: {}, thread: {} }; }
+    if (state.day !== day) {
+      state.day = day; state.n = { post: 0, owner: 0, reply: 0, by: {}, thread: {} };
+      // 하루에 한 번 봇 아이디를 다시 확인해요 (트위터에서 아이디를 바꿨을 수 있으니까)
+      if (state.bootAt) { const me = await xCall(k, "GET", "/2/users/me"); if (me.ok && me.json.data && me.json.data.id === state.botId && me.json.data.username) { state.bot = me.json.data.username; await authRef().set({ ...tk.auth, bot: state.bot }); } }
+    }
     const n = state.n; n.by = n.by || {}; n.thread = n.thread || {};
     const user = srv.user || "상대", me = srv.name || "캐릭터";
     const now = new Date(Date.now() + (srv.tz || 0) * 60000), clock = `${now.getUTCHours()}시 ${now.getUTCMinutes()}분`;
@@ -165,6 +169,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
       if (!r.ok) { if (r.status === 429) out.notes.push("mentions: rate limit"); else { await save(); return { error: r.err, ...out }; } }
       else {
         const users = new Map(((r.json.includes && r.json.includes.users) || []).map((u) => [u.id, u]));
+        const meNow = users.get(state.botId); if (meNow && meNow.username && meNow.username !== state.bot) state.bot = meNow.username;
         const list = (r.json.data || []).slice().sort((a, b) => (newer(a.id, b.id) ? 1 : -1)); // 오래된 것부터
         const handle1 = async (t) => {
           if (t.author_id === state.botId || done.has(t.id)) return;
