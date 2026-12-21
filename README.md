@@ -187,8 +187,12 @@ firebase deploy --only firestore:rules,functions --project <내 프로젝트 ID>
 
 1. 봇으로 쓸 트위터 계정을 만들어요. 프로필에 자동 계정 표시를 켜요(설정 → 계정 → 계정 정보 → 자동화).
 2. **봇 계정으로 로그인한 채로** X 개발자 콘솔에 가입하고, 크레딧을 충전하고, 앱을 하나 만들어요. 요금은 쓴 만큼 나가요.
-3. 앱의 User authentication settings에서 App permissions를 **Read and write** 로 바꿔요. 이걸 먼저 하고 토큰을 만들어야 해요.
-4. Keys and tokens에서 값 네 개를 받아 메모장에 적어 둬요: API Key, API Key Secret, Access Token, Access Token Secret.
+3. 앱의 사용자 인증 설정(User authentication settings)을 켜고 이렇게 적어요.
+   - 앱 권한: **읽기 및 쓰기**
+   - 앱 유형: **웹 앱, 자동화 앱 또는 봇** (기밀 클라이언트)
+   - 콜백 URI: `https://us-central1-<내 프로젝트 ID>.cloudfunctions.net/jestexauth`
+   - 웹사이트 URL: 아무 주소나(예: 내 GitHub 페이지)
+4. 저장하면 나오는 **Client ID** 와 **Client Secret** 을 메모장에 적어 둬요. Keys and tokens의 API Key, Bearer Token은 봇이 쓰지 않아요.
 5. 내 계정이 비공개라면 봇 계정이 나를 팔로우하고 내가 수락해야 봇이 내 트윗을 읽을 수 있어요.
 
 ### 올리기
@@ -203,22 +207,14 @@ gh repo clone ForJ-FromS/jeste ~/jeste
 cd ~/jeste/firebase/functions && npm install && cd ..
 ```
 
-키 네 개를 넣어요. 한 줄 실행할 때마다 값을 물어보니 붙여넣고 엔터를 누르면 돼요(화면에는 안 보여요).
+Client ID와 Client Secret을 넣어요. 한 줄 실행할 때마다 값을 물어보니 붙여넣고 엔터를 누르면 돼요(화면에는 안 보여요).
 
 ```bash
-firebase functions:secrets:set X_API_KEY --project <내 프로젝트 ID>
+firebase functions:secrets:set X_CLIENT_ID --project <내 프로젝트 ID>
 ```
 
 ```bash
-firebase functions:secrets:set X_API_SECRET --project <내 프로젝트 ID>
-```
-
-```bash
-firebase functions:secrets:set X_ACCESS_TOKEN --project <내 프로젝트 ID>
-```
-
-```bash
-firebase functions:secrets:set X_ACCESS_SECRET --project <내 프로젝트 ID>
+firebase functions:secrets:set X_CLIENT_SECRET --project <내 프로젝트 ID>
 ```
 
 ```bash
@@ -228,6 +224,16 @@ firebase deploy --only functions --project <내 프로젝트 ID>
 배포 중에 `XBOT_OWNER` 를 물어보면 내 트위터 아이디를 `@` 없이 적어요.
 
 이제부터 서버는 이 폴더(`~/jeste/firebase`)에서 올려요. 다른 폴더에서 올리면 `jesteXbot` 을 지울지 물어보는데, 그때는 `N` 을 눌러요.
+
+### 봇 계정 연결하기
+
+트위터에서 **봇 계정으로 로그인한 브라우저**로 아래 주소를 열어요(올린 뒤 한 번만).
+
+```
+https://us-central1-<내 프로젝트 ID>.cloudfunctions.net/jestexauth
+```
+
+트위터의 승인 화면이 나오면 "앱 승인하기"를 눌러요. "연결됐어요: @봇아이디"가 보이면 끝이에요. 다른 계정이 로그인돼 있었다면 그 계정이 봇이 되니, 화면에 뜬 아이디를 꼭 확인해요. 토큰은 두 시간짜리라서 서버가 알아서 새로 받아요. 봇 계정을 바꾸려면 Firebase 콘솔 → Firestore에서 `xbot/auth` 문서를 지우고 다시 연결해요.
 
 ### 확인
 
@@ -245,7 +251,9 @@ firebase functions:log --only jesteXbot --project <내 프로젝트 ID> -n 30
 
 - `{"boot":true,...}`: 처음 돌아서 기준점을 잡았어요.
 - `{"replied":1,"spoke":0,"posted":0,...}`: 답글 1개를 달았어요. `spoke` 는 내 트윗을 보고 말 건 횟수, `posted` 는 혼자 올린 횟수예요.
-- `x 401` / `x 403`: 키가 틀렸거나 토큰이 읽기 전용이에요. 3번(Read and write)을 한 뒤에 Access Token을 다시 만들어 넣어요.
+- `x not connected: open ...`: 아직 봇 계정을 연결하지 않았어요. 위 주소를 봇 계정으로 열어요.
+- `x token refresh failed`: 연결이 끊겼어요(비밀번호 변경, 앱 권한 회수 등). 위 주소를 다시 열어 연결해요.
+- `x 403`: 앱 권한이 읽기 전용이거나 트위터가 그 글을 거절했어요. 앱 권한을 **읽기 및 쓰기**로 바꾼 뒤 다시 연결해요.
 - `x 402` 나 크레딧 관련 문구: 개발자 콘솔의 크레딧이 떨어졌어요.
 
 ### 설정 바꾸기

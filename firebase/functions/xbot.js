@@ -2,15 +2,17 @@
 // jesteXbot: 15분마다 (1) 봇을 멘션한 글에 답하고 (2) 내 새 트윗을 보고 나에게 말을 걸고 (3) 가끔 혼자 트윗을 올려요.
 // 트위터는 2026년 2월부터 API로 다는 답글을 "글쓴이가 봇을 멘션했거나 봇의 글을 인용한 경우"로만 받아 줘요.
 // 그래서 (2)는 답글이 아니라 @내아이디 로 시작하는 새 트윗(또는 인용)으로 올려요.
-// 캐릭터 설정과 AI 키는 앱이 동기화해 둔 것(server)을 그대로 쓰고, 트위터 키 네 개는 Secret Manager에 넣어요.
+// jestexauth: 봇 계정을 연결하는 주소. 브라우저에서 한 번 열어 승인하면 돼요.
+// 캐릭터 설정과 AI 키는 앱이 동기화해 둔 것(server)을 그대로 쓰고, 트위터 앱의 Client ID와 Client Secret은 Secret Manager에 넣어요.
+// 로그인은 OAuth 2.0 (2026년 12월 이후에 만든 트위터 앱은 예전 방식인 OAuth 1.0a를 못 써요). 토큰은 xbot/auth 문서에 두고 두 시간마다 새로 받아요.
 // 봇이 어디까지 읽었는지는 users/<uid>/xbot/state 문서에 적어 둬요.
 
 const crypto = require("crypto");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { onRequest } = require("firebase-functions/v2/https");
 const { defineSecret, defineString, defineInt } = require("firebase-functions/params");
 
-const X_API_KEY = defineSecret("X_API_KEY"), X_API_SECRET = defineSecret("X_API_SECRET");
-const X_ACCESS_TOKEN = defineSecret("X_ACCESS_TOKEN"), X_ACCESS_SECRET = defineSecret("X_ACCESS_SECRET");
+const X_CLIENT_ID = defineSecret("X_CLIENT_ID"), X_CLIENT_SECRET = defineSecret("X_CLIENT_SECRET");
 // 처음 올릴 때 물어봐요. 나머지는 기본값이 있고, functions/.env.<프로젝트ID> 파일에 적으면 바뀌어요.
 const OWNER = defineString("XBOT_OWNER", { description: "내 트위터 아이디 (@ 없이). 봇이 이 계정의 새 트윗을 보고 말을 걸어요." });
 const POSTS_PER_DAY = defineInt("XBOT_POSTS_PER_DAY", { default: 2, description: "봇이 혼자 올리는 트윗 수 (하루). 0이면 안 올려요." });
@@ -22,30 +24,35 @@ const USE_CHAT = defineString("XBOT_USE_CHAT", { default: "yes", description: "y
 const DRY_RUN = defineString("XBOT_DRY_RUN", { default: "no", description: "yes: 글을 만들기만 하고 올리지 않아요 (로그로만 확인)." });
 
 const X_URL = process.env.JESTE_X_URL || "https://api.x.com";
+const X_AUTHORIZE = "https://x.com/i/oauth2/authorize";
+const SCOPES = "tweet.read tweet.write users.read offline.access"; // offline.access가 있어야 계속 새 토큰을 받을 수 있어요
+const AUTH_FN = "jestexauth"; // 트위터 앱의 콜백 주소에 들어가는 이름 (소문자만)
 const PER_RUN = 4; // 한 번 돌 때 올리는 글 수 한도 (시간 제한 안에 끝나도록)
 const STRANGER_PER_DAY = 3; // 내가 아닌 한 사람에게 하루에 답하는 한도
 const THREAD_PER_DAY = 8; // 한 타래에서 하루에 답하는 한도 (봇끼리 끝없이 주고받지 않게)
 const POST_GAP_MIN = 90; // 혼자 올리는 트윗 사이 최소 간격(분)
 const CRON_MINUTES = 15; // 아래 schedule과 같은 값
 
-// ---------- OAuth 1.0a (계정 자신의 Access Token으로 서명) ----------
-const enc = (s) => encodeURIComponent(String(s)).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
-function oauthHeader(method, url, params, k, fixed) {
-  const o = { oauth_consumer_key: k.key, oauth_nonce: crypto.randomBytes(16).toString("hex"), oauth_signature_method: "HMAC-SHA1", oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_token: k.token, oauth_version: "1.0", ...(fixed || {}) };
-  const all = Object.entries({ ...params, ...o }).map(([n, v]) => [enc(n), enc(v)]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1));
-  const base = [method.toUpperCase(), enc(url), enc(all.map((p) => p.join("=")).join("&"))].join("&");
-  o.oauth_signature = crypto.createHmac("sha1", `${enc(k.secret)}&${enc(k.tokenSecret)}`).update(base).digest("base64");
-  return "OAuth " + Object.keys(o).sort().map((n) => `${enc(n)}="${enc(o[n])}"`).join(", ");
-}
-async function xCall(k, method, path, query, body) {
-  const url = X_URL + path, q = query || {};
-  const qs = Object.entries(q).map(([n, v]) => `${enc(n)}=${enc(v)}`).join("&");
-  const headers = { authorization: oauthHeader(method, url, q, k) }; // JSON 본문은 서명에 들어가지 않아요
+// ---------- 트위터 API 부르기 (OAuth 2.0 사용자 토큰) ----------
+const enc = (s) => encodeURIComponent(String(s));
+async function xFetch(access, method, path, query, body) {
+  const qs = Object.entries(query || {}).map(([n, v]) => `${enc(n)}=${enc(v)}`).join("&");
+  const headers = { authorization: `Bearer ${access}` };
   if (body) headers["content-type"] = "application/json";
-  const res = await fetch(qs ? `${url}?${qs}` : url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(X_URL + path + (qs ? `?${qs}` : ""), { method, headers, body: body ? JSON.stringify(body) : undefined });
   let j = null; const raw = await res.text(); try { j = JSON.parse(raw); } catch {}
   return { ok: res.ok, status: res.status, json: j || {}, err: res.ok ? "" : `x ${res.status}: ${raw.slice(0, 240)}` };
 }
+async function xToken(params) {
+  const basic = Buffer.from(`${X_CLIENT_ID.value()}:${X_CLIENT_SECRET.value()}`).toString("base64");
+  const res = await fetch(X_URL + "/2/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", authorization: `Basic ${basic}` }, body: new URLSearchParams(params).toString() });
+  let j = null; const raw = await res.text(); try { j = JSON.parse(raw); } catch {}
+  return { ok: res.ok, status: res.status, json: j || {}, err: res.ok ? "" : `x token ${res.status}: ${raw.slice(0, 240)}` };
+}
+const projectId = () => { if (process.env.GCLOUD_PROJECT) return process.env.GCLOUD_PROJECT; try { return JSON.parse(process.env.FIREBASE_CONFIG || "{}").projectId || ""; } catch { return ""; } };
+const callbackUrl = () => `https://us-central1-${projectId()}.cloudfunctions.net/${AUTH_FN}`; // 트위터 앱에 등록한 콜백 주소와 글자 하나까지 같아야 해요
+const b64url = (buf) => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- 글 다듬기 ----------
 // 트위터 글자 수: 한글·한자·이모지 등은 2, 영문·숫자·기본 문장부호는 1. 합이 280까지.
@@ -70,6 +77,19 @@ const localDay = (tzMin) => new Date(Date.now() + (tzMin || 0) * 60000).toISOStr
 
 module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   const stateRef = (uid) => db.collection(`users/${uid}/xbot`).doc("state");
+  const authRef = () => db.collection("xbot").doc("auth"), pendingRef = () => db.collection("xbot").doc("pending"); // 앱에서는 읽을 수 없는 자리
+
+  // 쓸 수 있는 토큰을 돌려줘요. 두 시간짜리라서 끝나 가면 새로 받고, 같이 오는 새 refresh 토큰을 바로 저장해요(예전 것은 그 순간 못 쓰게 돼요).
+  async function getAccess(force) {
+    const snap = await authRef().get(), a = snap.exists ? snap.data() : null;
+    if (!a || !a.refresh) return { error: "x not connected" };
+    if (!force && a.access && (a.exp || 0) - Date.now() > 5 * 60000) return { access: a.access, auth: a };
+    const r = await xToken({ grant_type: "refresh_token", refresh_token: a.refresh });
+    if (!r.ok || !r.json.access_token) { await authRef().set({ ...a, access: "", exp: 0, broken: r.err.slice(0, 200), brokenAt: Date.now() }); return { error: `x token refresh failed: ${r.err}` }; }
+    const next = { ...a, access: r.json.access_token, refresh: r.json.refresh_token || a.refresh, exp: Date.now() + (Number(r.json.expires_in) || 7200) * 1000, broken: "", at: Date.now() };
+    await authRef().set(next);
+    return { access: next.access, auth: next };
+  }
 
   const rules = (bot, extra) => [
     "", "[트위터(X) 규칙 — 지금은 채팅방이 아니라 트위터입니다. 아래 규칙이 위의 채팅 규칙보다 우선합니다]",
@@ -92,8 +112,12 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   const recentLog = (state, n = 8) => { const l = (state.log || []).slice(-n); return l.length ? `[최근 트위터에서 오간 글]\n${l.map((e) => `${e.who}: ${e.text}`).join("\n")}\n\n` : ""; };
 
   async function runXbot(uid, opts = {}) {
-    const k = { key: X_API_KEY.value(), secret: X_API_SECRET.value(), token: X_ACCESS_TOKEN.value(), tokenSecret: X_ACCESS_SECRET.value() };
-    if (!k.key || !k.secret || !k.token || !k.tokenSecret) return { skip: "no x keys" };
+    if (!X_CLIENT_ID.value() || !X_CLIENT_SECRET.value()) return { skip: "no x keys" };
+    let tk = await getAccess();
+    if (tk.error) return tk.error === "x not connected" ? { skip: `x not connected: open ${callbackUrl()} while logged in as the bot account` } : { error: `${tk.error} (봇 계정으로 ${callbackUrl()} 을 열어 다시 연결해 주세요)` };
+    // 토큰이 거절되면 한 번 새로 받아서 다시 불러요
+    const xCall = async (_k, method, path, query, body) => { let r = await xFetch(tk.access, method, path, query, body); if (r.status === 401) { const t2 = await getAccess(true); if (!t2.error) { tk = t2; r = await xFetch(tk.access, method, path, query, body); } } return r; };
+    const k = null;
     const st = await readState(uid);
     if (!st || !st.data) return { skip: "no state" };
     const d = st.data, srv = d.server || {};
@@ -106,12 +130,8 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     const out = { replied: 0, spoke: 0, posted: 0, skipped: 0, notes: [] };
     const save = async () => { state.log = (state.log || []).slice(-30); state.mine = (state.mine || []).slice(-60); state.t = Date.now(); await stateRef(uid).set(state); };
 
-    // 계정 확인 (처음 한 번, 그리고 내 아이디를 바꿨을 때)
-    if (!state.botId) {
-      const r = await xCall(k, "GET", "/2/users/me");
-      if (!r.ok || !r.json.data) return { error: r.err || "x: /2/users/me gave no account" };
-      state.botId = r.json.data.id; state.bot = r.json.data.username;
-    }
+    // 계정 확인 (봇 계정은 연결할 때 적어 둔 것, 내 계정은 처음 한 번과 아이디를 바꿨을 때 찾아봐요)
+    if (state.botId !== tk.auth.botId) { state.botId = tk.auth.botId; state.bot = tk.auth.bot; }
     if (ownerName && (state.owner || "").toLowerCase() !== ownerName.toLowerCase()) {
       const r = await xCall(k, "GET", `/2/users/by/username/${ownerName}`);
       if (!r.ok || !r.json.data) { out.notes.push(`owner @${ownerName} not found: ${r.err}`); state.ownerId = ""; state.owner = ""; }
@@ -227,8 +247,37 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     return { ...out, dry: dry || undefined, me };
   }
 
+  // 봇 계정 연결: 그냥 열면 트위터의 승인 화면으로 보내고, 승인하고 돌아오면 토큰을 받아 저장해요.
+  async function connect(req, res) {
+    const page = (title, body) => res.status(200).set("content-type", "text/html; charset=utf-8").send(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><body style="font-family:system-ui,sans-serif;max-width:520px;margin:14vh auto;padding:0 22px;line-height:1.65"><h2>${esc(title)}</h2><p>${body}</p></body></html>`);
+    const q = req.query || {}, again = `<a href="${esc(callbackUrl())}">다시 연결하기</a>`;
+    if (!X_CLIENT_ID.value() || !X_CLIENT_SECRET.value()) return page("아직 준비가 안 됐어요", "서버에 X_CLIENT_ID와 X_CLIENT_SECRET이 없어요.");
+    if (q.error) return page("연결하지 않았어요", `트위터가 돌려준 답: ${esc(q.error_description || q.error)}<br>${again}`);
+    if (!q.code) {
+      const state = crypto.randomBytes(16).toString("hex"), verifier = b64url(crypto.randomBytes(48));
+      await pendingRef().set({ state, verifier, t: Date.now() });
+      const u = new URL(X_AUTHORIZE);
+      Object.entries({ response_type: "code", client_id: X_CLIENT_ID.value(), redirect_uri: callbackUrl(), scope: SCOPES, state, code_challenge: b64url(crypto.createHash("sha256").update(verifier).digest()), code_challenge_method: "S256" }).forEach(([n, v]) => u.searchParams.set(n, v));
+      return res.redirect(302, u.toString());
+    }
+    const ps = await pendingRef().get(), p = ps.exists ? ps.data() : null;
+    if (!p || p.state !== q.state || Date.now() - p.t > 15 * 60000) return page("처음부터 다시 해 주세요", `승인 화면에서 너무 오래 있었거나, 다른 창에서 시작한 연결이에요.<br>${again}`);
+    const r = await xToken({ grant_type: "authorization_code", code: String(q.code), redirect_uri: callbackUrl(), code_verifier: p.verifier });
+    if (!r.ok || !r.json.access_token) return page("토큰을 받지 못했어요", `${esc(r.err)}<br>Client ID와 Client Secret, 그리고 트위터 앱에 적은 콜백 주소(<code>${esc(callbackUrl())}</code>)를 확인해 주세요.<br>${again}`);
+    if (!r.json.refresh_token) return page("권한이 모자라요", `계속 쓸 수 있는 토큰(offline.access)을 받지 못했어요. 트위터 앱 유형이 "웹 앱, 자동화 앱 또는 봇"인지 확인해 주세요.<br>${again}`);
+    const me = await xFetch(r.json.access_token, "GET", "/2/users/me");
+    if (!me.ok || !me.json.data) return page("계정을 확인하지 못했어요", `${esc(me.err)}<br>${again}`);
+    const id = me.json.data.id, name = me.json.data.username, owner = String(OWNER.value() || "").replace(/^@/, "").trim();
+    if (owner && owner.toLowerCase() === String(name).toLowerCase()) return page("본계정으로 로그인돼 있어요", `지금 승인한 계정은 @${esc(name)} 이에요. 이 계정은 봇이 말을 걸 내 계정으로 적혀 있어요. 트위터에서 <b>봇 계정으로 바꿔 로그인한 다음</b> 다시 해 주세요.<br>${again}`);
+    const as = await authRef().get(), prev = as.exists ? as.data() : null;
+    if (prev && prev.botId && prev.botId !== id) return page("다른 계정이에요", `이미 @${esc(prev.bot)} 계정이 봇으로 연결돼 있어요. 지금 승인한 계정은 @${esc(name)} 이에요. 봇 계정을 바꾸려면 Firebase 콘솔의 Firestore에서 <code>xbot/auth</code> 문서를 지운 뒤 다시 해 주세요.`);
+    await authRef().set({ botId: id, bot: name, access: r.json.access_token, refresh: r.json.refresh_token, exp: Date.now() + (Number(r.json.expires_in) || 7200) * 1000, broken: "", at: Date.now() });
+    await pendingRef().delete().catch(() => {});
+    return page("연결됐어요", `@${esc(name)} 계정이 봇으로 연결됐어요. 이 창은 닫아도 돼요. 봇은 15분마다 움직이고, 처음 한 번은 기준점만 잡아요.`);
+  }
+
   const fns = {
-    jesteXbot: onSchedule({ schedule: `every ${CRON_MINUTES} minutes`, timeoutSeconds: 300, memory: "512MiB", secrets: [X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET] }, async () => {
+    jesteXbot: onSchedule({ schedule: `every ${CRON_MINUTES} minutes`, timeoutSeconds: 300, memory: "512MiB", secrets: [X_CLIENT_ID, X_CLIENT_SECRET] }, async () => {
       // 봇 계정은 하나라서, "앱이 꺼져 있어도 먼저 톡"을 켠 첫 번째 사용자의 캐릭터로 움직여요.
       const users = await db.collection("users").where("serverEnabled", "==", true).limit(1).get();
       for (const u of users.docs) {
@@ -236,7 +285,10 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
         catch (e) { console.error("xbot", u.id.slice(0, 6), String((e && e.message) || e)); }
       }
     }),
+    [AUTH_FN]: onRequest({ timeoutSeconds: 60, memory: "256MiB", secrets: [X_CLIENT_ID, X_CLIENT_SECRET] }, async (req, res) => {
+      try { await connect(req, res); } catch (e) { console.error("xauth", String((e && e.message) || e)); res.status(500).send("error"); }
+    }),
   };
-  if (process.env.JESTE_TEST) fns._xtest = { runXbot, tidy, xLength, oauthHeader };
+  if (process.env.JESTE_TEST) fns._xtest = { runXbot, connect, getAccess, tidy, xLength, callbackUrl };
   return fns;
 };
