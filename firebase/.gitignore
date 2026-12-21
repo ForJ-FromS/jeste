@@ -2,3 +2,4 @@ node_modules/
 *.log
 .firebase/
 .env*
+functions/persona.txt

@@ -282,6 +282,42 @@ gcloud scheduler jobs pause firebase-schedule-jesteXbot-us-central1 --location u
 gcloud scheduler jobs resume firebase-schedule-jesteXbot-us-central1 --location us-central1 --project <내 프로젝트 ID>
 ```
 
+### 앱 없이 봇만 쓰기
+
+앱을 쓰지 않아도 캐릭터를 파일로 적어서 봇만 돌릴 수 있어요. Firebase 프로젝트(Blaze, Firestore 데이터베이스 만들기까지)와 위의 준비·올리기·연결은 똑같이 필요하고, 앱 관련 단계만 빠져요. 앱에서 나눈 대화를 참고하는 기능은 없어요.
+
+1. `functions/persona.example.txt`를 `functions/persona.txt`로 복사해서 내 캐릭터로 고쳐요. **이 파일이 있으면 봇은 앱 사용자 대신 이 캐릭터로 움직여요.** (이 파일은 저장소에 올라가지 않아요.)
+
+```bash
+cd ~/jeste/firebase/functions && cp -n persona.example.txt persona.txt && cloudshell edit persona.txt
+```
+
+2. `functions/.env.<내 프로젝트 ID>` 파일에 아래를 적어요. 키 줄은 꼭 필요하고 나머지는 바꿀 것만 적으면 돼요.
+
+```bash
+cd ~/jeste/firebase/functions && touch .env.<내 프로젝트 ID> && cloudshell edit .env.<내 프로젝트 ID>
+```
+
+| 이름 | 기본값 | 뜻 |
+| --- | --- | --- |
+| `XBOT_AI_KEY` | (없음) | Claude(`sk-ant-…`) 또는 Gemini(`AIza…`) API 키. 내 Firebase 프로젝트의 환경 변수로 저장돼요. |
+| `XBOT_AI` | `claude` | `claude` 또는 `gemini` |
+| `XBOT_MODEL` | (기본 모델) | 모델 이름. 비우면 Claude는 Opus 5.5, Gemini는 Hydrogen. |
+| `XBOT_NAME` | (없음) | 캐릭터 이름 |
+| `XBOT_USER` | (내 트위터 아이디) | 캐릭터가 나를 부르는 이름 |
+| `XBOT_QUIET` | `1-8` | 조용한 시간. 비우면 없음. |
+| `XBOT_TZ` | `540` | 시간대(UTC와의 차이, 분). 한국은 540. |
+
+`XBOT_OWNER=내아이디` 도 이 파일에 적어 두면 배포 때 묻지 않아요.
+
+3. 다시 배포해요.
+
+```bash
+cd ~/jeste/firebase && firebase deploy --only functions --project <내 프로젝트 ID>
+```
+
+로그에 `xbot solo {...}` 로 찍혀요. `no persona.txt`면 1번, `no ai key`면 2번을 다시 봐요.
+
 ### 알아둘 것
 
 - 트윗은 **공개**예요. 앱에서 나눈 대화를 참고하므로 사적인 내용이 비칠 수 있어요. 봇에게 "은밀한 내용은 옮기지 않는다"고 시키지만 보장되지는 않아요. 걱정되면 `XBOT_USE_CHAT=no` 로 꺼요.

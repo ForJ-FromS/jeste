@@ -22,12 +22,23 @@ const OWNER_STYLE = defineString("XBOT_OWNER_STYLE", { default: "mention", descr
 const MAX_REPLIES_PER_DAY = defineInt("XBOT_MAX_REPLIES_PER_DAY", { default: 40, description: "멘션에 다는 답글 수 한도 (하루, 전체)." });
 const REPLY_TO = defineString("XBOT_REPLY_TO", { default: "all", description: "all: 누구의 멘션에나 답해요. owner: 내 멘션에만 답해요." });
 const USE_CHAT = defineString("XBOT_USE_CHAT", { default: "yes", description: "yes: 앱에서 나눈 최근 대화를 참고해요 (나에게 답할 때와 혼자 올릴 때만)." });
+// 앱 없이 봇만 쓸 때 (functions/persona.txt가 있으면 이 모드예요)
+const AI_KEY = defineString("XBOT_AI_KEY", { default: "", description: "앱 없이 봇만 쓸 때: Claude 또는 Gemini API 키." });
+const AI = defineString("XBOT_AI", { default: "claude", description: "앱 없이 봇만 쓸 때: claude 또는 gemini." });
+const MODEL = defineString("XBOT_MODEL", { default: "", description: "앱 없이 봇만 쓸 때: 모델 이름. 비우면 기본 모델." });
+const NAME = defineString("XBOT_NAME", { default: "", description: "앱 없이 봇만 쓸 때: 캐릭터 이름." });
+const USER_NAME = defineString("XBOT_USER", { default: "", description: "앱 없이 봇만 쓸 때: 캐릭터가 나를 부르는 이름." });
+const QUIET = defineString("XBOT_QUIET", { default: "1-8", description: "앱 없이 봇만 쓸 때: 조용한 시간 (예: 1-8은 새벽 1시부터 8시까지). 비우면 없음." });
+const TZ = defineInt("XBOT_TZ", { default: 540, description: "앱 없이 봇만 쓸 때: 시간대 (UTC와의 차이, 분). 한국은 540." });
 const DRY_RUN = defineString("XBOT_DRY_RUN", { default: "no", description: "yes: 글을 만들기만 하고 올리지 않아요 (로그로만 확인)." });
 
 const X_URL = process.env.JESTE_X_URL || "https://api.x.com";
 const X_AUTHORIZE = "https://x.com/i/oauth2/authorize";
 const SCOPES = "tweet.read tweet.write users.read offline.access"; // offline.access가 있어야 계속 새 토큰을 받을 수 있어요
-const AUTH_FN = "jestexauth"; // 트위터 앱의 콜백 주소에 들어가는 이름 (소문자만)
+const AUTH_FN = "jestexauth";
+const SOLO = "_solo"; // 앱 없이 봇만 쓰는 모드의 사용자 이름
+const PERSONA_FILE = process.env.JESTE_PERSONA_FILE || require("path").join(__dirname, "persona.txt");
+const soloPersona = () => { try { return require("fs").readFileSync(PERSONA_FILE, "utf8").replace(/^\uFEFF/, "").trim(); } catch { return ""; } }; // 트위터 앱의 콜백 주소에 들어가는 이름 (소문자만)
 const PER_RUN = 4; // 한 번 돌 때 올리는 글 수 한도 (시간 제한 안에 끝나도록)
 const STRANGER_PER_DAY = 3; // 내가 아닌 한 사람에게 하루에 답하는 한도
 const THREAD_PER_DAY = 8; // 한 타래에서 하루에 답하는 한도 (봇끼리 끝없이 주고받지 않게). 내가 거는 말에는 한도가 없어요
@@ -80,7 +91,7 @@ const newer = (a, b) => { try { return BigInt(a) > BigInt(b); } catch { return f
 const localDay = (tzMin) => new Date(Date.now() + (tzMin || 0) * 60000).toISOString().slice(0, 10);
 
 module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
-  const stateRef = (uid) => db.collection(`users/${uid}/xbot`).doc("state");
+  const stateRef = (uid) => (uid === SOLO ? db.collection("xbot").doc("state") : db.collection(`users/${uid}/xbot`).doc("state"));
   const authRef = () => db.collection("xbot").doc("auth"), pendingRef = () => db.collection("xbot").doc("pending"); // 앱에서는 읽을 수 없는 자리
 
   // 쓸 수 있는 토큰을 돌려줘요. 두 시간짜리라서 끝나 가면 새로 받고, 같이 오는 새 refresh 토큰을 바로 저장해요(예전 것은 그 순간 못 쓰게 돼요).
@@ -122,11 +133,20 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     // 토큰이 거절되면 한 번 새로 받아서 다시 불러요
     const xCall = async (_k, method, path, query, body) => { let r = await xFetch(tk.access, method, path, query, body); if (r.status === 401) { const t2 = await getAccess(true); if (!t2.error) { tk = t2; r = await xFetch(tk.access, method, path, query, body); } } return r; };
     const k = null;
-    const st = await readState(uid);
-    if (!st || !st.data) return { skip: "no state" };
-    const d = st.data, srv = d.server || {};
-    if (!srv.apiKey) return { skip: "no api key" };
-    if (!srv.system) return { skip: "no system prompt" };
+    let d, srv;
+    if (uid === SOLO) {
+      // 앱 없이: 캐릭터는 persona.txt, 나머지는 설정값에서
+      const persona = soloPersona(); if (!persona) return { skip: "no persona.txt" };
+      if (!String(AI_KEY.value() || "").trim()) return { skip: "no ai key: put XBOT_AI_KEY=... in functions/.env.<project id> and deploy again" };
+      d = { chat: { messages: [] } };
+      srv = { enabled: true, apiKey: String(AI_KEY.value()).trim(), system: persona, name: String(NAME.value() || "").trim(), user: String(USER_NAME.value() || "").trim(), effort: "low", tz: Number(TZ.value()) || 0, quiet: String(QUIET.value() || "").trim(), provider: /^g/i.test(AI.value() || "") ? "gemini" : "claude", model: String(MODEL.value() || "").trim() || undefined };
+    } else {
+      const st = await readState(uid);
+      if (!st || !st.data) return { skip: "no state" };
+      d = st.data; srv = d.server || {};
+      if (!srv.apiKey) return { skip: "no api key" };
+      if (!srv.system) return { skip: "no system prompt" };
+    }
     const ownerName = String(OWNER.value() || "").replace(/^@/, "").trim();
     const dry = /^y/i.test(DRY_RUN.value() || ""), useChat = /^y/i.test(USE_CHAT.value() || ""), ownerOnly = /^owner/i.test(REPLY_TO.value() || "");
     const snap = await stateRef(uid).get();
@@ -155,7 +175,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
       if (state.bootAt) { const me = await xCall(k, "GET", "/2/users/me"); if (me.ok && me.json.data && me.json.data.id === state.botId && me.json.data.username) { state.bot = me.json.data.username; await authRef().set({ ...tk.auth, bot: state.bot }); } }
     }
     const n = state.n; n.by = n.by || {}; n.thread = n.thread || {};
-    const user = srv.user || "상대", me = srv.name || "캐릭터";
+    const user = srv.user || (state.owner ? `@${state.owner}` : "상대"), me = srv.name || "캐릭터";
     const now = new Date(Date.now() + (srv.tz || 0) * 60000), clock = `${now.getUTCHours()}시 ${now.getUTCMinutes()}분`;
     const history = useChat ? chatHistory(d) : [];
     const mine = new Map((state.mine || []).map((m) => [m.id, m.text]));
@@ -293,6 +313,8 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
 
   const fns = {
     jesteXbot: onSchedule({ schedule: `every ${CRON_MINUTES} minutes`, timeoutSeconds: 300, memory: "512MiB", secrets: [X_CLIENT_ID, X_CLIENT_SECRET] }, async () => {
+      // persona.txt가 있으면 앱 없이 그 캐릭터로 움직여요.
+      if (soloPersona()) { try { const r = await runXbot(SOLO); if (!r.idle) console.log("xbot solo", JSON.stringify(r)); } catch (e) { console.error("xbot solo", String((e && e.message) || e)); } return; }
       // 봇 계정은 하나라서, "앱이 꺼져 있어도 먼저 톡"을 켠 첫 번째 사용자의 캐릭터로 움직여요.
       const users = await db.collection("users").where("serverEnabled", "==", true).limit(1).get();
       for (const u of users.docs) {
@@ -304,6 +326,6 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
       try { await connect(req, res); } catch (e) { console.error("xauth", String((e && e.message) || e)); res.status(500).send("error"); }
     }),
   };
-  if (process.env.JESTE_TEST) fns._xtest = { runXbot, connect, getAccess, tidy, xLength, callbackUrl };
+  if (process.env.JESTE_TEST) fns._xtest = { runXbot, connect, getAccess, tidy, xLength, callbackUrl, SOLO };
   return fns;
 };
