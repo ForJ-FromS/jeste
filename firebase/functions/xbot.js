@@ -38,6 +38,23 @@ const SCOPES = "tweet.read tweet.write users.read offline.access"; // offline.ac
 const AUTH_FN = "jestexauth";
 const SOLO = "_solo"; // 앱 없이 봇만 쓰는 모드의 사용자 이름
 const PERSONA_FILE = process.env.JESTE_PERSONA_FILE || require("path").join(__dirname, "persona.txt");
+const EVENTS_FILE = process.env.JESTE_EVENTS_FILE || require("path").join(__dirname, "events.txt");
+const EVENT_LATE_MIN = 90; // 이보다 늦게 발견한 예약 글은 올리지 않아요 (새벽 인사가 아침에 나가지 않게)
+// 예약 글 읽기: 한 줄에 "2026-12-25 00:00 | 상황 설명" (뒤에 "| solo"를 붙이면 나에게가 아니라 혼잣말로)
+function readEvents() {
+  let text = ""; try { text = require("fs").readFileSync(EVENTS_FILE, "utf8"); } catch { return []; }
+  const out = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith("#")) continue;
+    const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})\s*\|\s*(.+)$/.exec(line); if (!m) continue;
+    let parts = m[6].split("|").map((x) => x.trim()).filter(Boolean), solo = false;
+    parts = parts.filter((x) => { if (/^(solo|혼자)$/i.test(x)) { solo = true; return false; } return !/^(owner|나에게)$/i.test(x); });
+    if (!parts.length) continue;
+    const when = `${m[1]}-${m[2]}-${m[3]} ${m[4].padStart(2, "0")}:${m[5]}`;
+    out.push({ key: `${when} ${parts.join(" ").slice(0, 24)}`, at: Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]), note: parts.join(" "), solo });
+  }
+  return out;
+}
 const soloPersona = () => { try { return require("fs").readFileSync(PERSONA_FILE, "utf8").replace(/^\uFEFF/, "").trim(); } catch { return ""; } }; // 트위터 앱의 콜백 주소에 들어가는 이름 (소문자만)
 const PER_RUN = 4; // 한 번 돌 때 올리는 글 수 한도 (시간 제한 안에 끝나도록)
 const STRANGER_PER_DAY = 3; // 내가 아닌 한 사람에게 하루에 답하는 한도
@@ -154,7 +171,10 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     const out = { replied: 0, spoke: 0, posted: 0, skipped: 0, notes: [] };
     // 2분마다 돌지만, 최근 30분 안에 오간 글이 없으면 15분에 한 번만 트위터를 봐요 (읽기 요금과 호출 수를 아끼려고)
     const nowMs = Date.now(), active = nowMs < (state.lastActivity || 0) + ACTIVE_MINUTES * 60000;
-    if (!opts.force && state.bootAt && !active && nowMs - (state.lastFull || 0) < (FULL_MINUTES - 1) * 60000) return { idle: true };
+    // 예약 글: 시각은 내 시간대 기준. 때가 된 것만 고르고, 너무 늦게 본 것은 건너뛴 것으로 적어요
+    state.events = state.events || {};
+    const dueEvents = readEvents().filter((e) => { if (state.events[e.key]) return false; const local = nowMs + (srv.tz || 0) * 60000; if (local < e.at) return false; if (local - e.at > EVENT_LATE_MIN * 60000) { state.events[e.key] = "missed"; return false; } return true; });
+    if (!opts.force && !dueEvents.length && state.bootAt && !active && nowMs - (state.lastFull || 0) < (FULL_MINUTES - 1) * 60000) { if (Object.keys(state.events).length) await save(); return { idle: true }; }
     state.lastFull = nowMs;
     const save = async () => { state.log = (state.log || []).slice(-30); state.mine = (state.mine || []).slice(-60); state.t = Date.now(); await stateRef(uid).set(state); };
 
@@ -191,6 +211,18 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     };
     const remember = (id, text) => { state.mine = [...(state.mine || []), { id, text }]; mine.set(id, text); state.log = [...(state.log || []), { who: "나", text }]; };
     const from = (since) => (since ? { since_id: since } : { start_time: state.bootAt });
+
+    // ---------- 0) 예약 글 (events.txt) ----------
+    for (const e of dueEvents) {
+      const prefix = e.solo || !state.owner ? "" : `@${state.owner} `, room = 280 - xLength(prefix);
+      const note = `(시스템 안내: 지금은 트위터다. 지금 ${clock}.\n${recentLog(state)}미리 정해 둔 때가 됐다. 상황: ${e.note}\n\n${prefix ? `네가 이 상황에 맞춰 ${user}에게 말을 건다. 답글이 아니라 새 트윗이고, 맨 앞에 @${state.owner} 는 자동으로 붙는다` : "네가 이 상황에 맞춰 혼잣말처럼 트윗을 하나 올린다"}. 트윗 본문만 써라.)`;
+      const a = await say(srv.system + rules(state.bot), [...history, { role: "user", content: note }], room);
+      if (a.error || !a.text) { out.notes.push(`event ${e.key}: ${a.error || "empty"}`); continue; } // 다음 차례에 다시 (늦어지면 missed로)
+      const p = await post(prefix + a.text);
+      if (p.error) { out.notes.push(`event ${e.key}: ${p.error}`); continue; }
+      state.events[e.key] = p.id; out.events = (out.events || 0) + 1; remember(p.id, a.text); state.lastActivity = Date.now();
+      console.log("xbot event", e.key, dry ? "(dry)" : "", JSON.stringify(prefix + a.text));
+    }
 
     // ---------- 1) 멘션에 답하기 ----------
     {

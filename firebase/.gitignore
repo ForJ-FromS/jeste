@@ -3,3 +3,4 @@ node_modules/
 .firebase/
 .env*
 functions/persona.txt
+functions/events.txt

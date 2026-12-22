@@ -282,6 +282,24 @@ gcloud scheduler jobs pause firebase-schedule-jesteXbot-us-central1 --location u
 gcloud scheduler jobs resume firebase-schedule-jesteXbot-us-central1 --location us-central1 --project <내 프로젝트 ID>
 ```
 
+### 예약 글
+
+정해 둔 시각에 캐릭터가 글을 올리게 할 수 있어요(크리스마스 자정 인사 같은 것). `functions/events.txt`에 한 줄에 하나씩 적고 다시 배포해요. 본보기는 `functions/events.example.txt`에 있어요.
+
+```bash
+cd ~/jeste/firebase/functions && cp -n events.example.txt events.txt && cloudshell edit events.txt
+```
+
+```txt
+2026-12-25 00:00 | 크리스마스가 됐다. 자정이다. 메리 크리스마스 인사를 건넨다.
+2027-01-01 09:00 | 새해 첫 아침. 떡국은 먹었는지. | solo
+```
+
+- 시각은 앱(또는 `XBOT_TZ`)의 시간대 기준이에요. 글 내용은 그 시각에 캐릭터가 상황 설명을 보고 새로 써요. 나에게 답할 때처럼 앱의 최근 대화도 참고해요.
+- 기본은 `@내아이디` 로 시작하는, 나에게 거는 말이에요. 끝에 `| solo`를 붙이면 혼잣말로 올려요.
+- 그 시각이 지나고 처음 도는 차례(2분 안)에 올려요. 조용한 시간이어도 올려요. 90분 넘게 늦게 발견하면(서버가 멈춰 있었다든지) 올리지 않고 넘어가요.
+- 한 번 올린 글은 다시 올리지 않아요. 파일을 고친 뒤에는 배포를 다시 해야 해요. 로그에는 `"events":1` 로 찍혀요.
+
 ### 앱 없이 봇만 쓰기
 
 앱을 쓰지 않아도 캐릭터를 파일로 적어서 봇만 돌릴 수 있어요. Firebase 프로젝트(Blaze, Firestore 데이터베이스 만들기까지)와 위의 준비·올리기·연결은 똑같이 필요하고, 앱 관련 단계만 빠져요. 앱에서 나눈 대화를 참고하는 기능은 없어요.
