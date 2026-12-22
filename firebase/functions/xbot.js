@@ -23,13 +23,12 @@ const MAX_REPLIES_PER_DAY = defineInt("XBOT_MAX_REPLIES_PER_DAY", { default: 40,
 const REPLY_TO = defineString("XBOT_REPLY_TO", { default: "all", description: "all: 누구의 멘션에나 답해요. owner: 내 멘션에만 답해요." });
 const USE_CHAT = defineString("XBOT_USE_CHAT", { default: "yes", description: "yes: 앱에서 나눈 최근 대화를 참고해요 (나에게 답할 때와 혼자 올릴 때만)." });
 // 앱 없이 봇만 쓸 때 (functions/persona.txt가 있으면 이 모드예요)
-const AI_KEY = defineString("XBOT_AI_KEY", { default: "", description: "앱 없이 봇만 쓸 때: Claude 또는 Gemini API 키." });
-const AI = defineString("XBOT_AI", { default: "claude", description: "앱 없이 봇만 쓸 때: claude 또는 gemini." });
-const MODEL = defineString("XBOT_MODEL", { default: "", description: "앱 없이 봇만 쓸 때: 모델 이름. 비우면 기본 모델." });
-const NAME = defineString("XBOT_NAME", { default: "", description: "앱 없이 봇만 쓸 때: 캐릭터 이름." });
-const USER_NAME = defineString("XBOT_USER", { default: "", description: "앱 없이 봇만 쓸 때: 캐릭터가 나를 부르는 이름." });
-const QUIET = defineString("XBOT_QUIET", { default: "1-8", description: "앱 없이 봇만 쓸 때: 조용한 시간 (예: 1-8은 새벽 1시부터 8시까지). 비우면 없음." });
-const TZ = defineInt("XBOT_TZ", { default: 540, description: "앱 없이 봇만 쓸 때: 시간대 (UTC와의 차이, 분). 한국은 540." });
+// 이 값들은 .env 파일에서 바로 읽어요. (defineString에 빈 기본값을 주면 배포 때마다 물어봐서요)
+//   XBOT_AI_KEY: Claude 또는 Gemini API 키 (꼭 필요)   XBOT_AI: claude 또는 gemini (기본 claude)   XBOT_MODEL: 모델 이름 (비우면 기본 모델)
+//   XBOT_NAME: 캐릭터 이름   XBOT_USER: 캐릭터가 나를 부르는 이름   XBOT_QUIET: 조용한 시간, 예 1-8 (기본 1-8)   XBOT_TZ: 시간대, UTC와의 차이(분). 한국 540 (기본)
+const envStr = (name, dflt = "") => (name in process.env ? String(process.env[name]) : dflt).trim();
+const AI_KEY = { value: () => envStr("XBOT_AI_KEY") }, AI = { value: () => envStr("XBOT_AI", "claude") }, MODEL = { value: () => envStr("XBOT_MODEL") };
+const NAME = { value: () => envStr("XBOT_NAME") }, USER_NAME = { value: () => envStr("XBOT_USER") }, QUIET = { value: () => envStr("XBOT_QUIET", "1-8") }, TZ = { value: () => Number(envStr("XBOT_TZ", "540")) || 0 };
 const DRY_RUN = defineString("XBOT_DRY_RUN", { default: "no", description: "yes: 글을 만들기만 하고 올리지 않아요 (로그로만 확인)." });
 
 const X_URL = process.env.JESTE_X_URL || "https://api.x.com";
