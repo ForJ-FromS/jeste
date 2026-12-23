@@ -142,8 +142,18 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   }
   const recentLog = (state, n = 8) => { const l = (state.log || []).slice(-n); return l.length ? `[최근 트위터에서 오간 글]\n${l.map((e) => `${e.who}: ${e.text}`).join("\n")}\n\n` : ""; };
 
+  // 한 번에 하나만 돌아요. 앞 차례가 아직 끝나지 않았는데(답글 여러 개를 만드느라 2분을 넘기면) 다음 차례가 시작되면,
+  // 둘 다 같은 멘션을 보고 같은 글을 두 번 올리게 되니까요. 잠금은 상태 문서의 lock에 두고, 4분이 지나면 죽은 것으로 봐요.
+  const LOCK_MS = 4 * 60000;
   async function runXbot(uid, opts = {}) {
     if (!clientId() || !clientSecret()) return { skip: "no x keys" };
+    const ref = stateRef(uid), now0 = Date.now();
+    const first = await db.runTransaction(async (t) => { const sn = await t.get(ref); const cur = sn.exists ? sn.data() : {}; if (cur.lock && now0 - cur.lock < LOCK_MS) return null; t.set(ref, { ...cur, lock: now0 }); return cur; });
+    if (!first) return { skip: "another run is still going" };
+    try { return await runLocked(uid, opts, { ...first, lock: now0 }); }
+    finally { try { const sn = await ref.get(); if (sn.exists) await ref.set({ ...sn.data(), lock: 0 }); } catch (e) { console.error("xbot unlock", String((e && e.message) || e)); } }
+  }
+  async function runLocked(uid, opts, state) {
     let tk = await getAccess();
     if (tk.error) return tk.error === "x not connected" ? { skip: `x not connected: open ${callbackUrl()} while logged in as the bot account` } : { error: `${tk.error} (봇 계정으로 ${callbackUrl()} 을 열어 다시 연결해 주세요)` };
     // 토큰이 거절되면 한 번 새로 받아서 다시 불러요
@@ -165,8 +175,6 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
     }
     const ownerName = String(OWNER.value() || "").replace(/^@/, "").trim();
     const dry = /^y/i.test(DRY_RUN.value() || ""), useChat = /^y/i.test(USE_CHAT.value() || ""), ownerOnly = /^owner/i.test(REPLY_TO.value() || "");
-    const snap = await stateRef(uid).get();
-    const state = snap.exists ? snap.data() : {};
     const out = { replied: 0, spoke: 0, posted: 0, skipped: 0, notes: [] };
     // 2분마다 돌지만, 최근 30분 안에 오간 글이 없으면 15분에 한 번만 트위터를 봐요 (읽기 요금과 호출 수를 아끼려고)
     const nowMs = Date.now(), active = nowMs < (state.lastActivity || 0) + ACTIVE_MINUTES * 60000;
@@ -343,7 +351,7 @@ module.exports = ({ db, readState, askModel, textOf, inQuiet }) => {
   }
 
   const fns = {
-    jesteXbot: onSchedule({ schedule: `every ${CRON_MINUTES} minutes`, timeoutSeconds: 300, memory: "512MiB", secrets: [X_CLIENT_ID, X_CLIENT_SECRET] }, async () => {
+    jesteXbot: onSchedule({ schedule: `every ${CRON_MINUTES} minutes`, timeoutSeconds: 300, memory: "512MiB", maxInstances: 1, secrets: [X_CLIENT_ID, X_CLIENT_SECRET] }, async () => {
       // persona.txt가 있으면 앱 없이 그 캐릭터로 움직여요.
       if (soloPersona()) { try { const r = await runXbot(SOLO); if (!r.idle) console.log("xbot solo", JSON.stringify(r)); } catch (e) { console.error("xbot solo", String((e && e.message) || e)); } return; }
       // 봇 계정은 하나라서, "앱이 꺼져 있어도 먼저 톡"을 켠 첫 번째 사용자의 캐릭터로 움직여요.
